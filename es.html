@@ -579,7 +579,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
 
       <section class="panel" id="latcher-gene">
-        <div class="bar-title"><h2>Gen del latcher</h2></div>
+        <div class="bar-title"><h2>Gen del latcher <span class="off">desactivado temporalmente</span></h2></div>
+        <p class="txt offnote">Este gen está desactivado temporalmente en la 0.0.7 y no aparece en el juego hasta que se corrija.</p>
         <p class="txt">Aparece al investigar material genético sin identificar en la estación de investigación, igual que los genes normales. Colócalo en un empalmador genético y al portador le crecerá una lengua larga con ganchos.</p>
         <p class="txt">La tecla de ataque (<kbd>R</kbd> por defecto) dispara la lengua hasta 10 m. Atraviesa al objetivo (hasta tres partes del cuerpo), causa laceraciones, sangrado y conmoción, lo aturde y lo sujeta 2,5 segundos arrastrándolo hacia el portador; luego se recoge. Recarga: <b>8 segundos</b>. Al portador le crece un pequeño apéndice de husk en la cabeza. Este gen no necesita LuaCs.</p>
       </section>
@@ -623,7 +624,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>Gebira</h2></div>
         <div class="gebira-art"><img src="img/gebira.webp" alt="Gebira" width="1200" height="359" loading="lazy"></div>
         <p class="txt">Una larga serpiente marina del abismo con aletas en forma de cinta. Rodea los submarinos en las profundidades y atrapa a los buceadores que salen al exterior.</p>
-        <p class="txt">De su cadáver se obtiene sangre alienígena, vejigas natatorias y material genético sin investigar, que al investigarse puede dar el gen del enganchador.</p>
+        <p class="txt">De su cadáver se obtiene sangre alienígena, vejigas natatorias y material genético sin investigar.</p>
       </section>
 
       <section class="panel" id="kramer">
@@ -636,20 +637,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>Cronología de actualizaciones</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Biotraje de buceo y recetas de armas</h3><time datetime="2026-11-22">22.11.2026</time> <span class="cur">actual</span></div>
+            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Biotraje de buceo y recetas de armas</h3><time datetime="2026-11-29">29.11.2026</time> <span class="cur">actual</span></div>
             <ul class="tl-list">
               <li><span class="k add">Añadido</span><span>Biotraje de buceo: un traje azul oscuro de tejido vivo. Mientras tiene sangre, su portador nada tan rápido como un reptador.</span></li>
               <li><span class="k add">Añadido</span><span>Recetas de fabricador para el Aguijón simbionte y el Lanzaagujas.</span></li>
               <li><span class="k add">Añadido</span><span>Botín de la Gebira: sangre alienígena, vejigas natatorias y material genético sin investigar.</span></li>
               <li><span class="k chg">Cambiado</span><span>La Glándula de agujas cae de aproximadamente uno de cada cinco bacalaos espinados. Cada aguja cuesta 2 de sangre del vial del traje.</span></li>
               <li><span class="k chg">Cambiado</span><span>Los aliados del gen de Tálamo viven de 2 a 5 minutos según la calidad del gen.</span></li>
-              <li><span class="k chg">Cambiado</span><span>La lengua del enganchador atraviesa al objetivo y causa laceraciones, sangrado y conmoción; al portador le crece un apéndice de husk en la cabeza.</span></li>
               <li><span class="k chg">Cambiado</span><span>El Embrión del biotraje no recibe daño externo y suelta la sangre sobrante al madurar.</span></li>
-              <li><span class="k fix">Corregido</span><span>Gen del enganchador: la lengua ya no llena la consola de errores, se recoge entera y desaparece.</span></li>
               <li><span class="k add">Añadido</span><span>Leviatán: un exotraje vivo de aguas profundas que funciona con un Corazón abisal y sangre, con sus propias armas orgánicas: Andanada de agujas y Escupitajo ácido.</span></li>
               <li><span class="k add">Añadido</span><span>Prototipo de Kramer: una criatura pálida sobre patas como cuchillas, con 900 de vida. Por ahora solo aparece mediante comando.</span></li>
               <li><span class="k add">Añadido</span><span>Corazón abisal: el combustible del Leviatán, botín raro de la Gebira.</span></li>
               <li><span class="k chg">Cambiado</span><span>El Aguijón simbionte y la Espina Ósea están desactivados temporalmente mientras se rehace su posición en la mano.</span></li>
+              <li><span class="k chg">Cambiado</span><span>El gen del enganchador está desactivado temporalmente hasta que se corrija.</span></li>
             </ul>
           </li>
           <li>
@@ -747,7 +747,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <ul class="dots">
           <li><b>Alfa temprana.</b> Puede haber errores y cambios de equilibrio; avísalos en los comentarios del mod</li>
           <li><b>Modifica el Cerebro de Tálamo y los bacalaos espinados</b> (añade botín). Puede chocar con mods que también los cambien</li>
-          <li><b>El Biotraje de buceo y la lengua del enganchador</b> son nuevos; su equilibrio aún puede cambiar</li>
+          <li><b>El Biotraje de buceo y el Leviatán</b> son nuevos; su equilibrio aún puede cambiar</li>
         </ul>
       </section>
 
@@ -756,8 +756,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="log">
           <div class="entry">
             <b>0.0.7 alpha</b>
-            <time datetime="2026-11-22">22.11.2026</time>
-            <p>Biotraje de buceo, recetas de armas y un gen del enganchador mejorado.</p>
+            <time datetime="2026-11-29">29.11.2026</time>
+            <p>Biotraje de buceo, Leviatán y Prototipo de Kramer.</p>
           </div>
         </div>
         <a class="more" href="#changelog">Cronología completa</a>
