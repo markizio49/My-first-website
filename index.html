@@ -348,6 +348,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .tl-list .k.add { color: var(--amber); } .tl-list .k.chg { color: var(--bone); } .tl-list .k.fix { color: var(--flesh-soft); }
 @media (max-width: 560px) { .tl-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .gebira-art img { display: block; width: 100%; height: auto; }
+.beast { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.bar-title + .beast { border-top: 0; padding-top: 0; }
+.beast img { display: block; margin: 0 auto; max-width: 100%; max-height: 260px; width: auto; height: auto; filter: brightness(1.25) drop-shadow(0 0 14px rgba(234,223,205,.10)); }
+.beast h3 { margin: 0; }
+.beast .txt { margin: 0; }
+.beast .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.beast .tags span { padding: 2px 8px; border: 1px solid var(--line); background: var(--strip); color: var(--flesh-soft); font-size: 13px; }
+.cmd code { white-space: normal; overflow-wrap: anywhere; }
+.contracts { margin-bottom: 12px; }
+.kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kits figure { margin: 0; text-align: center; }
+.kits img { height: 300px; width: auto; max-width: 100%; object-fit: contain; }
+.kits figcaption { font-size: 14px; color: var(--muted); }
+.kits figcaption b { display: block; color: var(--bone); }
+.lead-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.organ { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
+.organ .txt { margin: 0; }
+@media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 </style>
 </head>
 <body>
@@ -360,7 +379,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <small>for Barotrauma</small>
     </a>
     <div class="banner-art" aria-hidden="true">
-      <img class="b-needler" src="img/needler.png" alt="" width="166" height="109">
+      <img class="b-needler" src="img/needler.png" alt="" width="164" height="64">
       <img class="b-suit" src="img/suit.png" alt="" width="128" height="128">
     </div>
   </div>
@@ -394,6 +413,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#breath">Дыхание и кровь</a>
       <a href="#slipsuit">Биогидрокостюм</a>
       <a href="#leviathan">Левиафан</a>
+      <a href="#organs">Органы и протезы</a>
       <a href="#grow">Зародыш</a>
       <a href="#thalamus-gene">Ген Таламуса</a>
       <a href="#latcher-gene">Ген блокиратора</a>
@@ -405,10 +425,18 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#weapons">Игольная железа</a>
       <a href="#bonespike">Костошип</a>
     </nav>
+    <nav aria-label="Мир">
+      <h4>Мир</h4>
+      <a href="#righteous">Праведники</a>
+      <a href="#hunter">Охотник за головами</a>
+    </nav>
     <nav aria-label="Существа">
       <h4>Существа</h4>
+      <a href="#lurker">Скрытень</a>
+      <a href="#angler">Удильщик</a>
+      <a href="#carrier">Носитель таламуса</a>
       <a href="#gebira">Гебира</a>
-      <a href="#kramer">Крамер</a>
+      <a href="#kramer">Прототип Крамера</a>
     </nav>
     <nav aria-label="Крафт">
       <h4>Крафт</h4>
@@ -434,8 +462,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
     <div class="col">
       <section class="panel welcome">
         <h1>Добро пожаловать в <span>Biopunk for Barotrauma</span></h1>
-        <p>Биопанк на дне Европы: живой костюм, который питается инопланетной кровью, оружие из плоти и кости, гены таламуса и блокиратора и Гебира, змей из бездны.</p>
-        <p class="ver">Текущая версия мода: <b>0.0.7 alpha</b> · игра <b>1.13.5.0</b></p>
+        <p>Биопанк на дне Европы: живые костюмы и оружие на инопланетной крови, выращенные конечности, фракция Праведников, охотники за головами и чудовища, которых не видит сонар.</p>
+        <p class="ver">Текущая версия мода: <b>0.0.9 alpha</b> · игра <b>1.15.41.0</b></p>
       </section>
 
       <section class="panel" id="suit">
@@ -443,10 +471,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Биокостюм</b></a>
           <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Биогидрокостюм</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="127" height="100" style="width:76px;height:auto"></span><b>Левиафан</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Левиафан</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Зародыш</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Основа костюма</b></a>
           <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Ген Таламуса</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Жаберная маска</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Биопротезы</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Питательная смесь</b></a>
         </div>
         <div class="strip">
           <a href="#suit-stats">Характеристики</a>
@@ -459,10 +490,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <section class="panel" id="weapons">
         <div class="bar-title"><h2>Оружие симбионта</h2></div>
         <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="198" height="46"></span><b>Жало симбионта</b> <span class="off">временно отключено</span></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="166" height="109"></span><b>Иглострел</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Жало симбионта</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Иглострел</b></a>
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Игольная железа</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="248" height="53"></span><b>Костошип</b> <span class="off">временно отключено</span></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Костошип</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Костяной клинок</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Игольный залп</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Кислотный плевок</b></a>
         </div>
         <div class="strip">
           <a href="#weapons-table">Урон</a>
@@ -539,12 +573,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <thead><tr><th>Оружие</th><th>Урон</th><th>Особенности</th></tr></thead>
             <tbody>
               <tr>
-                <td><a href="#bonespike"><b>Костошип</b></a> <span class="off">временно отключено</span><br>ближний бой</td>
+                <td><a href="#bonespike"><b>Костошип</b></a><br>ближний бой</td>
                 <td><div class="tags"><span>рваные раны 16</span><span>кровотечение 10</span><span>пробивание брони 22%</span><span>замедление 10</span></div></td>
                 <td>Пробивает часть брони и ненадолго замедляет цель. Биокостюм ему не нужен.</td>
               </tr>
               <tr>
-                <td><b>Жало симбионта</b> <span class="off">временно отключено</span><br>ближний бой</td>
+                <td><b>Жало симбионта</b><br>ближний бой</td>
                 <td><div class="tags"><span>рваные раны 10</span><span>кровотечение 6</span><span>оглушение 0.2</span></div></td>
                 <td>В руках носителя сытого биокостюма бьёт в <b>2,5 раза</b> сильнее (25 / 15) и с каждым ударом перекачивает кровь жертвы во флакон костюма.</td>
               </tr>
@@ -562,13 +596,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
           </table>
         </div>
         <div class="bar-sub"><h3>Обычный фабрикатор</h3></div>
-        <p class="txt">Жало хаска + органическое волокно + инопланетная кровь → <em>Жало симбионта</em> <span class="off">временно отключено</span><br><small>40 с · Оружие 40</small></p>
+        <p class="txt">Жало хаска + органическое волокно + инопланетная кровь → <em>Жало симбионта</em><br><small>40 с · Оружие 40</small></p>
         <p class="txt">2 шипа шипостая + 2 органических волокна + инопланетная кровь → <em>Иглострел</em><br><small>50 с · Оружие 50</small></p>
+        <p class="txt">Рецепты Иглострела и органов-оружия открывает талант <a href="#hunter">охотника за головами</a> «Живое оружие», рецепт Левиафана — «Сверхорганизм». В одиночной игре достаточно, чтобы талант был у любого члена экипажа, в мультиплеере — у того, кто собирает.</p>
       </section>
 
       <section class="panel" id="bonespike">
         <div class="bar-title"><h2>Костошип</h2></div>
-        <p class="txt offnote"><b>Временно отключено: хват в руках дорабатывается, в версии 0.0.7 предмета нет в игре.</b></p>
         <p class="txt">Изогнутый костяной клинок на волокнистой рукояти. Пробивает часть брони, а вязкий секрет на лезвии ненадолго замедляет цель. Симбиоз ему не нужен: костошип одинаково бьёт в любых руках.</p>
         <div class="bar-sub"><h3>Обычный фабрикатор</h3></div>
         <p class="txt">2 кальция + 1 органическое волокно + 1 инопланетная кровь → <em>Костошип</em><br><small>30 с · Оружие 35 (рекомендуемый навык)</small></p>
@@ -582,8 +616,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
 
       <section class="panel" id="latcher-gene">
-        <div class="bar-title"><h2>Ген блокиратора <span class="off">временно отключено</span></h2></div>
-        <p class="txt offnote">Ген временно отключён в версии 0.0.7 и не появляется в игре, пока не будет исправлен.</p>
+        <div class="bar-title"><h2>Ген блокиратора</h2></div>
         <p class="txt">Попадается при исследовании неопознанного генетического материала на исследовательском терминале, как и обычные гены. Вставьте его в спайщик генов, и во рту носителя вырастет длинный язык с крючьями.</p>
         <p class="txt">Клавиша атаки (<kbd>R</kbd> по умолчанию) выстреливает языком на 10 м. Он пробивает цель насквозь (до трёх частей тела), наносит рваные раны, кровотечение и контузию, оглушает и 2,5 секунды держит её, подтягивая к носителю. Потом язык сматывается обратно. Перезарядка <b>8 секунд</b>. На голове носителя растёт маленький отросток хаска. LuaCs для этого гена не нужен.</p>
       </section>
@@ -606,7 +639,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="leviathan">
         <div class="bar-title"><h2>Левиафан</h2></div>
-        <p class="txt">Живой глубоководный экзокостюм, выращенный поверх ванильного: тёмный панцирь, голубые железы, плавники. Вместо топливного стержня в нём бьётся <b>Сердце бездны</b> (около 30 минут на одно), а инопланетная кровь даёт кислород и питает органы-оружие.</p>
+        <div class="lead-row"><img src="img/leviathan_full.webp" alt="Левиафан" width="130" height="278" loading="lazy"><p class="txt">Живой глубоководный костюм в облике бледного безликого человека, выращенный поверх экзокостюма. Вместо топливного стержня в нём бьётся <b>Сердце бездны</b> (около 30 минут на одно), а инопланетная кровь даёт кислород и питает органы-оружие.</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>защита от давления</dd>
           <dt>−70%</dt><dd>физического урона</dd>
@@ -615,12 +648,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </dl>
         <p class="txt">Без сердца костюм встаёт, без крови начинает питаться носителем: <b>2 ед. внутреннего урона каждые 2 секунды</b>.</p>
         <div class="bar-sub"><h3>Органы-оружие</h3></div>
-        <p class="txt"><img src="img/levi_volley.png" alt="" width="140" height="65" loading="lazy"><br><b>Игольный залп</b> — около 10 костяных игл в секунду.</p>
-        <p class="txt"><img src="img/levi_acid.png" alt="" width="130" height="65" loading="lazy"><br><b>Кислотный плевок</b> — струя кислоты на ~3 м, разъедает плоть и броню.</p>
+        <p class="txt"><img src="img/levi_blade.png" alt="" width="160" height="34" loading="lazy"><br><b>Костяной клинок</b> — лезвие на живой рукояти. В руках носителя Левиафана бьёт <b>втрое сильнее</b> и отсекает конечности.</p>
+        <p class="txt"><img src="img/levi_volley.png" alt="" width="170" height="62" loading="lazy"><br><b>Игольный залп</b> — около 10 костяных игл в секунду.</p>
+        <p class="txt"><img src="img/levi_acid.png" alt="" width="160" height="60" loading="lazy"><br><b>Кислотный плевок</b> — струя кислоты на ~3 м, разъедает плоть и броню.</p>
         <p class="txt">Запас залпа и плевка сам отрастает, пока на носителе надет Левиафан с кровью, и стоит около 1 ед. крови в секунду.</p>
         <div class="bar-sub"><h3>Рецепты</h3></div>
         <p class="txt">Экзокостюм + основа биокостюма + 4 инопланетной крови → <em>Левиафан</em><br><small>Фабрикатор · Медицина 50, Механика 40</small></p>
         <p class="txt">3 инопланетной крови + плавательный пузырь + неизвестный генматериал → <em>Сердце бездны</em><br><small>Медфабрикатор · Медицина 40</small></p>
+        <p class="txt">4 кальция + 2 органических волокна + инопланетная кровь → <em>Костяной клинок</em><br><small>45 с · Оружие 40</small></p>
+        <p class="txt">3 шипа шипостая + 2 органических волокна + 2 инопланетной крови → <em>Игольный залп</em><br><small>60 с · Оружие 50</small></p>
+        <p class="txt">Плавательный пузырь + 2 органических волокна + 2 инопланетной крови → <em>Кислотный плевок</em><br><small>50 с · Оружие 45</small></p>
+        <p class="txt">Рецепты Иглострела и органов-оружия открывает талант <a href="#hunter">охотника за головами</a> «Живое оружие», рецепт Левиафана — «Сверхорганизм». В одиночной игре достаточно, чтобы талант был у любого члена экипажа, в мультиплеере — у того, кто собирает.</p>
+      </section>
+
+      <section class="panel" id="organs">
+        <div class="bar-title"><h2>Органы и протезы</h2></div>
+        <p class="txt">Биопротезы приживаются вместо ампутированной руки или ноги.</p>
+        <div class="bar-sub"><h3>Медицинский фабрикатор</h3></div>
+        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Жаберная маска</b> — Живая маска с жабрами. Позволяет дышать под водой без баллона. От давления не защищает.</p><p class="txt">Плавательный пузырь + 2 органических волокна + инопланетная кровь → <em>Жаберная маска</em><br><small>30 с · Медицина 30</small></p></div></div>
+        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Питательная смесь</b> — 5 минут медленно заживляет раны и ожоги и снижает получаемый от них урон на 15%.</p><p class="txt">Молоко молоха + инопланетная кровь + 2 инопланетного мяса → <em>Питательная смесь</em><br><small>20 с · Медицина 25</small></p></div></div>
+        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Инопланетная биорука</b> — Бьёт в ближнем бою на 25% сильнее, но плохо держит оружие: прицел дрожит.</p><p class="txt">2 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная биорука</em><br><small>45 с · Медицина 40</small></p></div></div>
+        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Инопланетная бионога</b> — Плавание на 20% быстрее, на суше чуть медленнее обычной ноги.</p><p class="txt">3 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная бионога</em><br><small>45 с · Медицина 40</small></p></div></div>
+        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Выращенная рука</b> — Работает как родная, без штрафов.</p><p class="txt">2 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная рука</em><br><small>45 с · Медицина 50</small></p></div></div>
+        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Выращенная нога</b> — Работает как родная, без штрафов.</p><p class="txt">3 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная нога</em><br><small>45 с · Медицина 50</small></p></div></div>
+      </section>
+
+      <section class="panel" id="righteous">
+        <div class="bar-title"><h2>Праведники</h2></div>
+        <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">Братство учёных и фанатиков биотехнологий, которые выращивают костюмы, органы и конечности. Делят с хозяевами примерно треть аванпостов и враждуют с Культом хаска. Среди них есть торговец и адепты с мелкими поручениями: сдать кровь, принести образцы, очистить станцию от хасков. С репутацией от <b>30</b> они дарят жаберную маску.</p></div>
+        <div class="bar-sub"><h3>Контракты</h3></div>
+        <div class="wtab contracts">
+          <table>
+            <thead><tr><th>Контракт</th><th>Задача</th><th>Награда</th><th>Сложность</th></tr></thead>
+            <tbody>
+              <tr><td><b>Кровь для садов</b></td><td>доставить ящики с инопланетной кровью</td><td>600</td><td>любая</td></tr>
+              <tr><td><b>Паломники плоти</b></td><td>довезти адептов до следующей станции</td><td>1500</td><td>любая</td></tr>
+              <tr><td><b>Живой образец</b></td><td>найти образец в затонувшей лодке</td><td>2500</td><td>любая</td></tr>
+              <tr><td><b>Очищение</b></td><td>уничтожить хасков</td><td>2500</td><td>от 20</td></tr>
+              <tr><td><b>Старая кровь</b></td><td>убить матёрого скрытня</td><td>1800</td><td>от 30</td></tr>
+              <tr><td><b>Свет в темноте</b></td><td>убить удильщика</td><td>2000</td><td>от 30</td></tr>
+              <tr><td><b>Неверная плоть</b></td><td>уничтожить таламус в обломке</td><td>4500</td><td>от 50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt">Чтобы видеть на карте, где есть Праведники, поставьте мой отдельный мод <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>.</p>
+      </section>
+
+      <section class="panel" id="hunter">
+        <div class="bar-title"><h2>Охотник за головами</h2></div>
+        <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">Роль и наёмник, которому платят за чужие головы, будь то люди или чудовища. Стреляет лучше охраны, крепче остальных и приходит со своим оружием.</p></div>
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Охотник за головами" width="300" height="927" loading="lazy"><figcaption><b>Охотник за головами</b>лётная куртка и дробовик</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Ищейка" width="300" height="1000" loading="lazy"><figcaption><b>Ищейка</b>разгрузка и пистолет-пулемёт</figcaption></figure></div>
+        <div class="bar-sub"><h3>Три ветки талантов</h3></div>
+        <ul class="dots">
+          <li><b>Гроза чудовищ</b> — урон по монстрам, трофеи с туш и плавание</li>
+          <li><b>Охотник на людей</b> — бой с людьми вблизи, стойкость и награды за убитых</li>
+          <li><b>Высший хищник</b> — живое оружие, биокостюмы и гены; здесь же открываются их рецепты</li>
+        </ul>
+        <div class="bar-sub"><h3>Как получить</h3></div>
+        <p class="txt">В мультиплеере роль выбирается при создании персонажа. В кампании охотников можно нанять на аванпостах, где есть <a href="#righteous">Праведники</a>, при репутации с ними от <b>20</b>.</p>
+      </section>
+
+      <section class="panel" id="monsters">
+        <div class="bar-title"><h2>Существа</h2></div>
+        <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Скрытень" width="760" height="435" loading="lazy"><h3>Скрытень</h3><div class="tags"><span>130 здоровья</span><span>Сложность от 15</span></div><p class="txt">Чёрный ребристый охотник с руками-серпами. Сонар его не видит. Если ранить, уйдёт в темноту, залечит раны и вернётся.</p></div>
+        <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Матёрый скрытень" width="760" height="460" loading="lazy"><h3>Матёрый скрытень</h3><div class="tags"><span>320 здоровья</span><span>Сложность от 35</span></div><p class="txt">Старая особь, багровая от возраста: четыре серпа и толстый панцирь. Уже не прячется.</p></div>
+        <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="Хаск-скрытень" width="760" height="436" loading="lazy"><h3>Хаск-скрытень</h3><div class="tags"><span>170 здоровья</span><span>Сложность от 15</span></div><p class="txt">Оболочка скрытня, которой управляет хаск. Раны от него могут заразить.</p></div>
+        <div class="beast" id="angler"><img src="img/angler.webp" alt="Удильщик" width="1100" height="232" loading="lazy"><h3>Удильщик</h3><div class="tags"><span>350 здоровья</span><span>Сложность от 35</span></div><p class="txt">Приманивает огоньком и не виден на сонаре. Из глотки вылетает вторая пара челюстей и тащит водолаза в пасть; язык можно перерубить.</p></div>
+        <div class="beast" id="carrier"><img src="img/carrier.webp" alt="Носитель таламуса" width="1200" height="375" loading="lazy"><h3>Носитель таламуса</h3><div class="tags"><span>1500 здоровья</span><span>Сложность от 35</span></div><p class="txt">Обломок лодки, в котором пророс таламус. Таранит корпус костяным шипом и выпускает клетки. Обшивка держит удар, а мозг на корме нет. На аванпостах на него дают охоту за 3000 марок.</p></div>
       </section>
 
       <section class="panel" id="gebira">
@@ -632,6 +726,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="kramer">
         <div class="bar-title"><h2>Прототип Крамера</h2></div>
+        <div class="beast"><img src="img/kramer.webp" alt="Прототип Крамера" width="760" height="470" loading="lazy"></div>
         <p class="txt">Неудачный эксперимент по выращиванию живого снаряжения: бледный костяной череп и плечи, тёмное ребристое тело, длинные ноги-клинки и шипы вдоль хребта. Выносливее химеры хаска (<b>900 здоровья</b>), но хаском не заражает и с хасками не дружит.</p>
         <p class="txt">С туши — инопланетная кровь, неизвестный генматериал. В кампании пока не появляется: <code>spawn KramerPrototype cursor</code>.</p>
       </section>
@@ -640,7 +735,20 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>Хронология обновлений</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Биогидрокостюм и рецепты оружия</h3><time datetime="2026-11-29">29.11.2026</time> <span class="cur">текущая</span></div>
+            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>Праведники, охотники за головами и новые чудовища</h3><time datetime="2026-12-30">30.12.2026</time> <span class="cur">текущая</span></div>
+            <ul class="tl-list">
+              <li><span class="k add">Добавлено</span><span>Фракция «Праведники»: адепты и торговец на аванпостах, поручения и семь контрактов.</span></li>
+              <li><span class="k add">Добавлено</span><span>Охотник за головами: новая роль с двумя наборами снаряжения и тремя ветками талантов. Охотников можно нанять у Праведников.</span></li>
+              <li><span class="k add">Добавлено</span><span>Пять чудовищ: Скрытень, Матёрый скрытень, Хаск-скрытень, Удильщик и Носитель таламуса с отдельным заданием на охоту.</span></li>
+              <li><span class="k add">Добавлено</span><span>Биопротезы: инопланетные и выращенные человеческие руки и ноги.</span></li>
+              <li><span class="k add">Добавлено</span><span>Жаберная маска, Питательная смесь и Костяной клинок.</span></li>
+              <li><span class="k chg">Изменено</span><span>Жало симбионта, Костошип и Ген блокиратора снова в игре.</span></li>
+              <li><span class="k chg">Изменено</span><span>Новый облик Левиафана, его оружия, Сердца бездны и Прототипа Крамера.</span></li>
+              <li><span class="k chg">Изменено</span><span>Рецепты Левиафана, его оружия и Иглострела теперь открывают таланты охотника.</span></li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Биогидрокостюм и рецепты оружия</h3><time datetime="2026-11-29">29.11.2026</time></div>
             <ul class="tl-list">
               <li><span class="k add">Добавлено</span><span>Биогидрокостюм: тёмно-синий гидрокостюм из живой ткани. Пока сыт кровью, носитель плавает наравне с ползуном.</span></li>
               <li><span class="k add">Добавлено</span><span>Рецепты Жала симбионта и Иглострела в фабрикаторе.</span></li>
@@ -702,19 +810,34 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <div class="cmd"><div><code>spawnitem bioexo_embryo inventory</code><small>Зародыш биокостюма</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_suitbase inventory</code><small>Основа биокостюма</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_thalamusgene inventory</code><small>Ген Таламуса</small></div><button class="copy" type="button">Копировать</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Костошип — временно отключено</small></div><button class="copy" type="button">Копировать</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Жало симбионта — временно отключено</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Костошип</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Жало симбионта</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needler inventory</code><small>Иглострел</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needlegland inventory</code><small>Игольная железа</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_slip inventory</code><small>Биогидрокостюм</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_leviathan inventory</code><small>Левиафан</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_abyssheart inventory</code><small>Сердце бездны</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_blade inventory</code><small>Костяной клинок</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_volley inventory</code><small>Игольный залп</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_acid inventory</code><small>Кислотный плевок</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_gillmask inventory</code><small>Жаберная маска</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_nutrientmix inventory</code><small>Питательная смесь</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienarm inventory</code><small>Инопланетная биорука</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienleg inventory</code><small>Инопланетная бионога</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanarm inventory</code><small>Выращенная рука</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanleg inventory</code><small>Выращенная нога</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawn KramerPrototype cursor</code><small>Прототип Крамера</small></div><button class="copy" type="button">Копировать</button></div>
           </div>
           <div>
             <div class="bar-sub"><h3>Ингредиенты и тесты</h3></div>
             <div class="cmd"><div><code>spawnitem alienblood inventory</code><small>Инопланетная кровь</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem genesplicer inventory</code><small>Спайщик генов</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn biopunk_bountyhunter inside</code><small>Охотник за головами</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker outside</code><small>Скрытень</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker_elder outside</code><small>Матёрый скрытень</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurkerhusk outside</code><small>Хаск-скрытень</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn Biopunkangler outside</code><small>Удильщик</small></div><button class="copy" type="button">Копировать</button></div>
+            <div class="cmd"><div><code>spawn Biopunkcarrier outside</code><small>Носитель таламуса</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawn gebira cursor</code><small>Гебира</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawn crawler outside</code><small>Ползун за бортом</small></div><button class="copy" type="button">Копировать</button></div>
             <div class="cmd"><div><code>spawnitem stabilozine inventory</code><small>Стабилоцин</small></div><button class="copy" type="button">Копировать</button></div>
@@ -733,7 +856,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">О моде</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="Шлем и торс Биокостюма: багровая органическая броня" width="128" height="128"></div>
         <p class="txt">Мод добавляет в Barotrauma живое снаряжение. Биокостюм выращивают из генетического материала таламуса и кормят инопланетной кровью, а он взамен даёт кислород, скорость и защиту. Оружие симбионта раскрывается только в руках носителя сытого костюма.</p>
-        <p class="txt">Для воскрешения врагов <a href="#thalamus-gene">геном Таламуса</a> нужен LuaCs. Всё остальное работает без него.</p>
+        <p class="txt">Для воскрешения врагов <a href="#thalamus-gene">геном Таламуса</a> и значка охотника в списке найма нужен LuaCs. Всё остальное работает без него.</p>
         <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Подписаться в Steam Workshop</a>
         <a class="more" href="#grow">Как начать</a>
       </section>
@@ -750,7 +873,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <ul class="dots">
           <li><b>Ранняя альфа.</b> Возможны баги и правки баланса, пишите о них в комментариях к моду</li>
           <li><b>Меняет мозг таламуса и шипостаев</b> (добавляет добычу). Может конфликтовать с модами, которые меняют их же</li>
-          <li><b>Биогидрокостюм и Левиафан</b> новые, их баланс ещё может меняться</li>
+          <li><b>Добавляет Праведников на аванпосты.</b> Может конфликтовать с модами, которые меняют генерацию аванпостов</li>
+          <li><b>Охотник, Праведники и новые чудовища</b> добавлены недавно, их баланс ещё может меняться</li>
         </ul>
       </section>
 
@@ -758,9 +882,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">Последняя версия</h3>
         <div class="log">
           <div class="entry">
-            <b>0.0.7 alpha</b>
-            <time datetime="2026-11-29">29.11.2026</time>
-            <p>Биогидрокостюм, Левиафан и Прототип Крамера.</p>
+            <b>0.0.9 alpha</b>
+            <time datetime="2026-12-30">30.12.2026</time>
+            <p>Праведники, охотники за головами, пять чудовищ и биопротезы.</p>
           </div>
         </div>
         <a class="more" href="#changelog">Вся хронология</a>
@@ -794,7 +918,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="foot-line">
     <div class="gutter">
-      <span>Biopunk for Barotrauma · альфа 0.0.7</span>
+      <span>Biopunk for Barotrauma · альфа 0.0.9</span>
       <span>Фанатский мод. Barotrauma принадлежит FakeFish и Undertow Games.</span>
     </div>
   </div>

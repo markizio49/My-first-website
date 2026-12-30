@@ -348,6 +348,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .tl-list .k.add { color: var(--amber); } .tl-list .k.chg { color: var(--bone); } .tl-list .k.fix { color: var(--flesh-soft); }
 @media (max-width: 560px) { .tl-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .gebira-art img { display: block; width: 100%; height: auto; }
+.beast { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.bar-title + .beast { border-top: 0; padding-top: 0; }
+.beast img { display: block; margin: 0 auto; max-width: 100%; max-height: 260px; width: auto; height: auto; filter: brightness(1.25) drop-shadow(0 0 14px rgba(234,223,205,.10)); }
+.beast h3 { margin: 0; }
+.beast .txt { margin: 0; }
+.beast .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.beast .tags span { padding: 2px 8px; border: 1px solid var(--line); background: var(--strip); color: var(--flesh-soft); font-size: 13px; }
+.cmd code { white-space: normal; overflow-wrap: anywhere; }
+.contracts { margin-bottom: 12px; }
+.kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kits figure { margin: 0; text-align: center; }
+.kits img { height: 300px; width: auto; max-width: 100%; object-fit: contain; }
+.kits figcaption { font-size: 14px; color: var(--muted); }
+.kits figcaption b { display: block; color: var(--bone); }
+.lead-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.organ { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
+.organ .txt { margin: 0; }
+@media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 </style>
 </head>
 <body>
@@ -363,7 +382,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <small>for Barotrauma</small>
     </a>
     <div class="banner-art" aria-hidden="true">
-      <img class="b-needler" src="img/needler.png" alt="" width="166" height="109">
+      <img class="b-needler" src="img/needler.png" alt="" width="164" height="64">
       <img class="b-suit" src="img/suit.png" alt="" width="128" height="128">
     </div>
   </div>
@@ -397,6 +416,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#breath">呼吸与血液</a>
       <a href="#slipsuit">生物潜水服</a>
       <a href="#leviathan">利维坦</a>
+      <a href="#organs">器官与义肢</a>
       <a href="#grow">胚胎</a>
       <a href="#thalamus-gene">丘脑基因</a>
       <a href="#latcher-gene">Latcher 基因</a>
@@ -407,8 +427,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#weapons">针刺枪</a>
       <a href="#weapons">针腺</a>
       <a href="#bonespike">骨棘刃</a>
+    </nav>
+    <nav aria-label="世界">
+      <h4>世界</h4>
+      <a href="#righteous">正义者</a>
+      <a href="#hunter">赏金猎人</a>
+    </nav>
+    <nav aria-label="生物">
+      <h4>生物</h4>
+      <a href="#lurker">潜伏者</a>
+      <a href="#angler">诱光鱼</a>
+      <a href="#carrier">丘脑载体</a>
       <a href="#gebira">格比拉</a>
-      <a href="#kramer">克雷默</a>
+      <a href="#kramer">克雷默原型</a>
     </nav>
     <nav aria-label="制作">
       <h4>制作</h4>
@@ -434,8 +465,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
     <div class="col">
       <section class="panel welcome">
         <h1>欢迎来到 <span>Biopunk for Barotrauma</span></h1>
-        <p>模组加入了以异星血浆为食的活体生物服、共生武器、丘脑基因，以及来自深渊的海蛇格比拉。</p>
-        <p class="ver">当前模组版本： <b>0.0.7 alpha</b> · 游戏 <b>1.13.5.0</b></p>
+        <p>木卫二深海的生物朋克：以异星血浆为食的活体服装与武器、培育的肢体、正义者派系、赏金猎人，以及声呐看不见的怪物。</p>
+        <p class="ver">当前模组版本： <b>0.0.9 alpha</b> · 游戏 <b>1.15.41.0</b></p>
       </section>
 
       <section class="panel" id="suit">
@@ -443,10 +474,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>生物服</b></a>
           <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>生物潜水服</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="127" height="100" style="width:76px;height:auto"></span><b>利维坦</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>利维坦</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>胚胎</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>生物服基底</b></a>
           <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>丘脑基因</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>鳃面罩</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>生物义肢</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>营养混合物</b></a>
         </div>
         <div class="strip">
           <a href="#suit-stats">属性</a>
@@ -459,10 +493,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <section class="panel" id="weapons">
         <div class="bar-title"><h2>共生武器</h2></div>
         <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="198" height="46"></span><b>共生毒刺</b> <span class="off">暂时停用</span></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="166" height="109"></span><b>针刺枪</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>共生毒刺</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>针刺枪</b></a>
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>针腺</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="248" height="53"></span><b>骨棘刃</b> <span class="off">暂时停用</span></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>骨棘刃</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>骨刃</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>针雨</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>酸液喷吐</b></a>
         </div>
         <div class="strip">
           <a href="#weapons-table">伤害</a>
@@ -527,7 +564,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <li><b>潜水员的遗骸</b>：储物柜和矿物柜</li>
             <li><b>异星血浆</b>：怪物、丘脑器官</li>
             <li><b>针腺</b>：脊刺尸体的物品栏，约每五只一个</li>
-            <li><b>戈比拉</b>：异星血浆、鱼鳔、未研究的遗传物质</li>
+            <li><b>格比拉</b>：异星血浆、鱼鳔、未研究的遗传物质</li>
           </ul>
         </section>
       </div>
@@ -539,12 +576,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <thead><tr><th>武器</th><th>伤害</th><th>特殊效果</th></tr></thead>
             <tbody>
               <tr>
-                <td><a href="#bonespike"><b>骨棘刃</b></a> <span class="off">暂时停用</span><br>近战</td>
+                <td><a href="#bonespike"><b>骨棘刃</b></a><br>近战</td>
                 <td><div class="tags"><span>撕裂伤 16</span><span>流血 10</span><span>护甲穿透 22%</span></div></td>
                 <td>活体近战刀刃，可部分穿透护甲并短暂减缓目标。不需要装备生物服。</td>
               </tr>
               <tr>
-                <td><b>共生毒刺</b> <span class="off">暂时停用</span><br>近战</td>
+                <td><b>共生毒刺</b><br>近战</td>
                 <td><div class="tags"><span>撕裂伤 10</span><span>出血 6</span><span>眩晕 0.2</span></div></td>
                 <td>在穿着已喂饱生物服的人手中，伤害提高到 <b>2.5 倍</b>（25 / 15），每次命中都会把受害者的血液抽入生物服的血瓶。</td>
               </tr>
@@ -562,13 +599,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
           </table>
         </div>
         <div class="bar-sub"><h3>加工台</h3></div>
-        <p class="txt">尸壳毒刺 + 有机纤维 + 异星血浆 → <em>共生毒刺</em> <span class="off">暂时停用</span><br><small>40 秒 · 武器 40</small></p>
+        <p class="txt">画皮毒刺 + 有机纤维 + 异星血浆 → <em>共生毒刺</em><br><small>40 秒 · 武器 40</small></p>
         <p class="txt">2 脊刺之刺 + 2 有机纤维 + 异星血浆 → <em>针刺枪</em><br><small>50 秒 · 武器 50</small></p>
+        <p class="txt">针刺枪和器官武器的配方由<a href="#hunter">赏金猎人</a>天赋“活体武器”解锁，利维坦的配方由“超级生物”解锁。单人模式中任意船员拥有该天赋即可，多人模式中必须是制作者本人。</p>
       </section>
 
       <section class="panel" id="bonespike">
         <div class="bar-title"><h2>骨棘刃</h2></div>
-        <p class="txt offnote"><b>暂时停用：持握位置正在重做，0.0.7 版本中游戏内没有此物品。</b></p>
         <p class="txt">活体近战刀刃，可部分穿透护甲并短暂减缓目标。不需要装备生物服。</p>
         <div class="bar-sub"><h3>加工台</h3></div>
         <p class="txt">2 份钙 + 1 份有机纤维 + 1 份异星血浆 → <em>骨棘刃</em><br><small>30 秒 · 建议武器技能 35</small></p>
@@ -582,10 +619,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
 
       <section class="panel" id="latcher-gene">
-        <div class="bar-title"><h2>Latcher 基因 <span class="off">暂时停用</span></h2></div>
-        <p class="txt offnote">该基因在 0.0.7 中暂时停用，修复前不会出现在游戏中。</p>
+        <div class="bar-title"><h2>Latcher 基因</h2></div>
         <p class="txt">与普通基因一样，在研究站研究未鉴定的遗传物质时有机会获得。将它装入基因拼接器后，携带者口中会长出一条带钩的长舌。</p>
-        <p class="txt">按攻击键（默认 <kbd>R</kbd>）向前射出舌头，射程 10 米。舌头会贯穿目标（最多三个部位），造成撕裂伤、出血和脑震荡，击晕目标并拖住 2.5 秒、拉向携带者，然后收回。冷却时间 <b>8 秒</b>。携带者头上会长出一根小尸壳触须。该基因不需要 LuaCs。</p>
+        <p class="txt">按攻击键（默认 <kbd>R</kbd>）向前射出舌头，射程 10 米。舌头会贯穿目标（最多三个部位），造成撕裂伤、出血和脑震荡，击晕目标并拖住 2.5 秒、拉向携带者，然后收回。冷却时间 <b>8 秒</b>。携带者头上会长出一根小画皮触须。该基因不需要 LuaCs。</p>
       </section>
 
       <section class="panel" id="slipsuit">
@@ -606,7 +642,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="leviathan">
         <div class="bar-title"><h2>利维坦</h2></div>
-        <p class="txt">在原版外骨骼上培育出的深海活体外骨骼：深色甲壳、发光的蓝色腺体和鳍。原本放燃料棒的位置跳动着一颗<b>深渊之心</b>（每颗约 30 分钟），外星血液提供氧气并为器官武器供能。</p>
+        <div class="lead-row"><img src="img/leviathan_full.webp" alt="利维坦" width="130" height="278" loading="lazy"><p class="txt">形如苍白无面人的深海活体服，在外骨骼上培育而成。原本放燃料棒的位置跳动着一颗<b>深渊之心</b>（每颗约 30 分钟），异星血浆提供氧气并为器官武器供能。</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>抗压深度</dd>
           <dt>−70%</dt><dd>物理伤害</dd>
@@ -615,12 +651,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </dl>
         <p class="txt">没有心脏会瘫痪，没有血液则会吞噬穿戴者：<b>每 2 秒造成 2 点内伤</b>。</p>
         <div class="bar-sub"><h3>器官武器</h3></div>
-        <p class="txt"><img src="img/levi_volley.png" alt="" width="140" height="65" loading="lazy"><br><b>针雨</b>：每秒约 10 根骨针。</p>
-        <p class="txt"><img src="img/levi_acid.png" alt="" width="130" height="65" loading="lazy"><br><b>酸液喷吐</b>：约 3 米的酸液，腐蚀血肉与护甲。</p>
+        <p class="txt"><img src="img/levi_blade.png" alt="" width="160" height="34" loading="lazy"><br><b>骨刃</b>：活体握柄上的骨刃。在利维坦穿戴者手中伤害提高到<b>三倍</b>，并能斩断肢体。</p>
+        <p class="txt"><img src="img/levi_volley.png" alt="" width="170" height="62" loading="lazy"><br><b>针雨</b>：每秒约 10 根骨针。</p>
+        <p class="txt"><img src="img/levi_acid.png" alt="" width="160" height="60" loading="lazy"><br><b>酸液喷吐</b>：约 3 米的酸液，腐蚀血肉与护甲。</p>
         <p class="txt">穿戴有血液的利维坦时，针雨和酸液喷吐的储备会自行再生，每秒约消耗 1 点血液。</p>
         <div class="bar-sub"><h3>配方</h3></div>
         <p class="txt">外骨骼 + 生物服基底 + 4 异星血浆 → <em>利维坦</em><br><small>加工台 · 医疗 50，机械 40</small></p>
         <p class="txt">3 异星血浆 + 鱼鳔 + 未研究的遗传物质 → <em>深渊之心</em><br><small>医疗加工台 · 医疗 40</small></p>
+        <p class="txt">4 钙 + 2 有机纤维 + 异星血浆 → <em>骨刃</em><br><small>45 秒 · 武器 40</small></p>
+        <p class="txt">3 脊刺之刺 + 2 有机纤维 + 2 异星血浆 → <em>针雨</em><br><small>60 秒 · 武器 50</small></p>
+        <p class="txt">鱼鳔 + 2 有机纤维 + 2 异星血浆 → <em>酸液喷吐</em><br><small>50 秒 · 武器 45</small></p>
+        <p class="txt">针刺枪和器官武器的配方由<a href="#hunter">赏金猎人</a>天赋“活体武器”解锁，利维坦的配方由“超级生物”解锁。单人模式中任意船员拥有该天赋即可，多人模式中必须是制作者本人。</p>
+      </section>
+
+      <section class="panel" id="organs">
+        <div class="bar-title"><h2>器官与义肢</h2></div>
+        <p class="txt">生物义肢可移植到截肢的手臂或腿上。</p>
+        <div class="bar-sub"><h3>医疗加工台</h3></div>
+        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>鳃面罩</b>：带鳃的活体面罩。无需氧气瓶即可在水下呼吸，不能抵御水压。</p><p class="txt">鱼鳔 + 2 有机纤维 + 异星血浆 → <em>鳃面罩</em><br><small>30 秒 · 医疗 30</small></p></div></div>
+        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>营养混合物</b>：5 分钟内缓慢治愈创伤和烧伤，并使其伤害降低 15%。</p><p class="txt">莫洛克奶 + 异星血浆 + 2 异星肉 → <em>营养混合物</em><br><small>20 秒 · 医疗 25</small></p></div></div>
+        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>异星生物手臂</b>：近战伤害提高 25%，但持枪不稳：瞄准会晃动。</p><p class="txt">2 异星肉 + 2 钙 + 异星血浆 → <em>异星生物手臂</em><br><small>45 秒 · 医疗 40</small></p></div></div>
+        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>异星生物腿</b>：游泳速度提高 20%，在陆地上比正常腿稍慢。</p><p class="txt">3 异星肉 + 2 钙 + 异星血浆 → <em>异星生物腿</em><br><small>45 秒 · 医疗 40</small></p></div></div>
+        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>培育手臂</b>：与原来的手臂一样使用，没有惩罚。</p><p class="txt">2 人肉 + 2 钙 + 血袋 → <em>培育手臂</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>培育腿</b>：与原来的腿一样使用，没有惩罚。</p><p class="txt">3 人肉 + 2 钙 + 血袋 → <em>培育腿</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+      </section>
+
+      <section class="panel" id="righteous">
+        <div class="bar-title"><h2>正义者</h2></div>
+        <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">由生物技术学者和狂热者组成的兄弟会，培育服装、器官和肢体。他们出现在约三分之一的前哨站，与画皮教会为敌。其中有商人，也有发布小委托的信徒：献血、带来样本、清除站内的画皮。声望达到 <b>30</b> 时，他们会赠送一副鳃面罩。</p></div>
+        <div class="bar-sub"><h3>合约</h3></div>
+        <div class="wtab contracts">
+          <table>
+            <thead><tr><th>合约</th><th>任务</th><th>报酬</th><th>难度</th></tr></thead>
+            <tbody>
+              <tr><td><b>花园之血</b></td><td>运送装有异星血浆的货箱</td><td>600</td><td>任意</td></tr>
+              <tr><td><b>血肉朝圣者</b></td><td>护送信徒前往下一站</td><td>1500</td><td>任意</td></tr>
+              <tr><td><b>活体样本</b></td><td>从沉船中找回样本</td><td>2500</td><td>任意</td></tr>
+              <tr><td><b>净化</b></td><td>消灭画皮</td><td>2500</td><td>20+</td></tr>
+              <tr><td><b>古老之血</b></td><td>击杀年长潜伏者</td><td>1800</td><td>30+</td></tr>
+              <tr><td><b>黑暗中的光</b></td><td>击杀诱光鱼</td><td>2000</td><td>30+</td></tr>
+              <tr><td><b>虚假血肉</b></td><td>摧毁残骸中的丘脑</td><td>4500</td><td>50+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt">想在地图上看到哪里有正义者，可以安装我的另一个模组 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>。</p>
+      </section>
+
+      <section class="panel" id="hunter">
+        <div class="bar-title"><h2>赏金猎人</h2></div>
+        <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">既是职业，也是可雇佣的佣兵，靠取人或怪物的首级领赏。枪法胜过安保人员，比其他人更结实，并自带武器。</p></div>
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="赏金猎人" width="300" height="927" loading="lazy"><figcaption><b>赏金猎人</b>飞行夹克与霰弹枪</figcaption></figure><figure><img src="img/hunter_b.webp" alt="追猎者" width="300" height="1000" loading="lazy"><figcaption><b>追猎者</b>战术背心与冲锋枪</figcaption></figure></div>
+        <div class="bar-sub"><h3>三条天赋分支</h3></div>
+        <ul class="dots">
+          <li><b>屠兽者</b>：对怪物的伤害、尸体战利品和游泳</li>
+          <li><b>猎人者</b>：对人近战、韧性和击杀奖金</li>
+          <li><b>顶级掠食者</b>：活体武器、生物服和基因；相关配方也在此解锁</li>
+        </ul>
+        <div class="bar-sub"><h3>如何获得</h3></div>
+        <p class="txt">多人模式中在创建角色时选择该职业。战役中，可在有<a href="#righteous">正义者</a>的前哨站雇佣猎人，需要与他们的声望达到 <b>20</b>。</p>
+      </section>
+
+      <section class="panel" id="monsters">
+        <div class="bar-title"><h2>生物</h2></div>
+        <div class="beast" id="lurker"><img src="img/lurker.webp" alt="潜伏者" width="760" height="435" loading="lazy"><h3>潜伏者</h3><div class="tags"><span>130 生命值</span><span>最低难度 15</span></div><p class="txt">长有镰刀状手臂的黑色棱纹猎手。声呐无法发现它。受伤后它会遁入黑暗，愈合后再度归来。</p></div>
+        <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="年长潜伏者" width="760" height="460" loading="lazy"><h3>年长潜伏者</h3><div class="tags"><span>320 生命值</span><span>最低难度 35</span></div><p class="txt">因年老而变得深红的个体：四把镰刀，厚重的外壳。它已不再躲藏。</p></div>
+        <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="画皮潜伏者" width="760" height="436" loading="lazy"><h3>画皮潜伏者</h3><div class="tags"><span>170 生命值</span><span>最低难度 15</span></div><p class="txt">被画皮操控的潜伏者躯壳。它造成的伤口可能会感染。</p></div>
+        <div class="beast" id="angler"><img src="img/angler.webp" alt="诱光鱼" width="1100" height="232" loading="lazy"><h3>诱光鱼</h3><div class="tags"><span>350 生命值</span><span>最低难度 35</span></div><p class="txt">用光点引诱猎物，声呐看不见它。第二副颌会从喉咙中弹出，把潜水员拖入口中；舌头可以被砍断。</p></div>
+        <div class="beast" id="carrier"><img src="img/carrier.webp" alt="丘脑载体" width="1200" height="375" loading="lazy"><h3>丘脑载体</h3><div class="tags"><span>1500 生命值</span><span>最低难度 35</span></div><p class="txt">被丘脑长满的漂流残骸。它用骨刺撞击船体并释放细胞。外壳十分坚固，但尾部的大脑很脆弱。前哨站提供 3000 马克的猎杀任务。</p></div>
       </section>
 
       <section class="panel" id="gebira">
@@ -632,7 +729,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="kramer">
         <div class="bar-title"><h2>克雷默原型</h2></div>
-        <p class="txt">培育活体装备的失败实验：苍白的骨质头骨与肩部、深色带棱纹的身体、刀刃般的长腿和脊背上的尖刺。比尸壳奇美拉更耐打（<b>生命值 900</b>），但不会传播尸壳感染，也不与尸壳为友。</p>
+        <div class="beast"><img src="img/kramer.webp" alt="克雷默原型" width="760" height="470" loading="lazy"></div>
+        <p class="txt">培育活体装备的失败实验：苍白的骨质头骨与肩部、深色带棱纹的身体、刀刃般的长腿和脊背上的尖刺。比画皮奇美拉更耐打（<b>生命值 900</b>），但不会传播画皮感染，也不与画皮为友。</p>
         <p class="txt">它的尸体可以取得异星血浆、未研究的遗传物质。目前不会在战役中出现：<code>spawn KramerPrototype cursor</code>。</p>
       </section>
 
@@ -640,17 +738,30 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>更新时间线</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>生物潜水服与武器配方</h3><time datetime="2026-11-29">2026-11-29</time> <span class="cur">当前版本</span></div>
+            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>正义者、赏金猎人与新怪物</h3><time datetime="2026-12-30">2026-12-30</time> <span class="cur">当前版本</span></div>
+            <ul class="tl-list">
+              <li><span class="k add">新增</span><span>正义者派系：前哨站中的信徒与商人、小委托和七份合约。</span></li>
+              <li><span class="k add">新增</span><span>赏金猎人：拥有两套装备和三条天赋分支的新职业。可从正义者处雇佣。</span></li>
+              <li><span class="k add">新增</span><span>五种怪物：潜伏者、年长潜伏者、画皮潜伏者、诱光鱼，以及带有专属猎杀任务的丘脑载体。</span></li>
+              <li><span class="k add">新增</span><span>生物义肢：异星的和培育的人类手臂与腿。</span></li>
+              <li><span class="k add">新增</span><span>鳃面罩、营养混合物和骨刃。</span></li>
+              <li><span class="k chg">调整</span><span>共生毒刺、骨棘刃和 Latcher 基因重新回到游戏中。</span></li>
+              <li><span class="k chg">调整</span><span>利维坦及其武器、深渊之心和克雷默原型换上新外观。</span></li>
+              <li><span class="k chg">调整</span><span>利维坦、其武器和针刺枪的配方现在由猎人天赋解锁。</span></li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>生物潜水服与武器配方</h3><time datetime="2026-11-29">2026-11-29</time></div>
             <ul class="tl-list">
               <li><span class="k add">新增</span><span>生物潜水服：由活体组织构成的深蓝色潜水服。以血液喂饱时，穿戴者游得和爬行者一样快。</span></li>
               <li><span class="k add">新增</span><span>共生毒刺和针刺枪的加工台配方。</span></li>
-              <li><span class="k add">新增</span><span>戈比拉尸体掉落：异星血浆、鱼鳔和未研究的遗传物质。</span></li>
+              <li><span class="k add">新增</span><span>格比拉尸体掉落：异星血浆、鱼鳔和未研究的遗传物质。</span></li>
               <li><span class="k chg">调整</span><span>约每五只脊刺掉落一个针腺。每长出一根针消耗潜水服血瓶中的 2 点血液。</span></li>
               <li><span class="k chg">调整</span><span>丘脑基因的盟友存活 2–5 分钟，取决于基因品质。</span></li>
               <li><span class="k chg">调整</span><span>生物服胚胎不会受到外部伤害，成熟时会掉落剩余的血液。</span></li>
               <li><span class="k add">新增</span><span>利维坦：以深渊之心和血液驱动的深海活体外骨骼，配有专属器官武器：针雨和酸液喷吐。</span></li>
               <li><span class="k add">新增</span><span>克雷默原型：立在刀刃般长腿上的苍白生物，生命值 900。目前只能用指令生成。</span></li>
-              <li><span class="k add">新增</span><span>深渊之心：利维坦的燃料，戈比拉的稀有掉落。</span></li>
+              <li><span class="k add">新增</span><span>深渊之心：利维坦的燃料，格比拉的稀有掉落。</span></li>
               <li><span class="k chg">调整</span><span>共生毒刺和骨棘刃暂时停用，正在重做持握位置。</span></li>
               <li><span class="k chg">调整</span><span>钩舌兽基因暂时停用，等待修复。</span></li>
             </ul>
@@ -702,19 +813,34 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <div class="cmd"><div><code>spawnitem bioexo_embryo inventory</code><small>生物服胚胎</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_suitbase inventory</code><small>生物服基底</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_thalamusgene inventory</code><small>丘脑基因</small></div><button class="copy" type="button">复制</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>骨棘刃 — 暂时停用</small></div><button class="copy" type="button">复制</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>共生毒刺 — 暂时停用</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>骨棘刃</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>共生毒刺</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needler inventory</code><small>针刺枪</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needlegland inventory</code><small>针腺</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_slip inventory</code><small>生物潜水服</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_leviathan inventory</code><small>利维坦</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_abyssheart inventory</code><small>深渊之心</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_blade inventory</code><small>骨刃</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_volley inventory</code><small>针雨</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_acid inventory</code><small>酸液喷吐</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_gillmask inventory</code><small>鳃面罩</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_nutrientmix inventory</code><small>营养混合物</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienarm inventory</code><small>异星生物手臂</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienleg inventory</code><small>异星生物腿</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanarm inventory</code><small>培育手臂</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanleg inventory</code><small>培育腿</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawn KramerPrototype cursor</code><small>克雷默原型</small></div><button class="copy" type="button">复制</button></div>
           </div>
           <div>
             <div class="bar-sub"><h3>材料与测试</h3></div>
             <div class="cmd"><div><code>spawnitem alienblood inventory</code><small>异星血浆</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem genesplicer inventory</code><small>基因拼接器</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn biopunk_bountyhunter inside</code><small>赏金猎人</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker outside</code><small>潜伏者</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker_elder outside</code><small>年长潜伏者</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurkerhusk outside</code><small>画皮潜伏者</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn Biopunkangler outside</code><small>诱光鱼</small></div><button class="copy" type="button">复制</button></div>
+            <div class="cmd"><div><code>spawn Biopunkcarrier outside</code><small>丘脑载体</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawn gebira cursor</code><small>格比拉</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawn crawler outside</code><small>艇外爬行者</small></div><button class="copy" type="button">复制</button></div>
             <div class="cmd"><div><code>spawnitem stabilozine inventory</code><small>疗素</small></div><button class="copy" type="button">复制</button></div>
@@ -733,7 +859,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">关于模组</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="生物服头盔和躯干：深红色的有机装甲" width="128" height="128"></div>
         <p class="txt">在木卫二，活体护甲由遗传物质培育，骨棘刃则由钙、有机纤维和异星血浆制成。</p>
-        <p class="txt"><a href="#thalamus-gene">丘脑基因</a> · 丘脑基因的能力需要 LuaCs。激活方法见基因章节。</p>
+        <p class="txt">用<a href="#thalamus-gene">丘脑基因</a>复活敌人，以及雇佣列表中的猎人图标需要 LuaCs。其余内容无需它即可运行。</p>
         <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">在 Steam 创意工坊订阅</a>
         <a class="more" href="#grow">如何开始</a>
       </section>
@@ -750,7 +876,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <ul class="dots">
           <li><b>早期 Alpha。</b> 可能存在漏洞和平衡调整，请在模组评论区反馈</li>
           <li><b>修改了丘脑核心和脊刺</b> （增加掉落物）。可能与修改同样内容的模组冲突</li>
-          <li><b>生物潜水服和利维坦</b>为新内容，平衡仍可能调整</li>
+          <li><b>在前哨站中加入正义者。</b> 可能与修改前哨站生成的模组冲突</li>
+          <li><b>赏金猎人、正义者和新怪物</b>为新内容，平衡仍可能调整</li>
         </ul>
       </section>
 
@@ -758,9 +885,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">最新版本</h3>
         <div class="log">
           <div class="entry">
-            <b>0.0.7 alpha</b>
-            <time datetime="2026-11-29">2026-11-29</time>
-            <p>生物潜水服、利维坦和克雷默原型。</p>
+            <b>0.0.9 alpha</b>
+            <time datetime="2026-12-30">2026-12-30</time>
+            <p>正义者、赏金猎人、五种怪物和生物义肢。</p>
           </div>
         </div>
         <a class="more" href="#changelog">完整时间线</a>
@@ -794,7 +921,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="foot-line">
     <div class="gutter">
-      <span>Biopunk for Barotrauma · alpha 0.0.7</span>
+      <span>Biopunk for Barotrauma · alpha 0.0.9</span>
       <span>粉丝自制模组。Barotrauma 归 FakeFish 和 Undertow Games 所有。</span>
     </div>
   </div>

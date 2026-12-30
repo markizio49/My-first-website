@@ -348,6 +348,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .tl-list .k.add { color: var(--amber); } .tl-list .k.chg { color: var(--bone); } .tl-list .k.fix { color: var(--flesh-soft); }
 @media (max-width: 560px) { .tl-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .gebira-art img { display: block; width: 100%; height: auto; }
+.beast { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.bar-title + .beast { border-top: 0; padding-top: 0; }
+.beast img { display: block; margin: 0 auto; max-width: 100%; max-height: 260px; width: auto; height: auto; filter: brightness(1.25) drop-shadow(0 0 14px rgba(234,223,205,.10)); }
+.beast h3 { margin: 0; }
+.beast .txt { margin: 0; }
+.beast .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.beast .tags span { padding: 2px 8px; border: 1px solid var(--line); background: var(--strip); color: var(--flesh-soft); font-size: 13px; }
+.cmd code { white-space: normal; overflow-wrap: anywhere; }
+.contracts { margin-bottom: 12px; }
+.kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kits figure { margin: 0; text-align: center; }
+.kits img { height: 300px; width: auto; max-width: 100%; object-fit: contain; }
+.kits figcaption { font-size: 14px; color: var(--muted); }
+.kits figcaption b { display: block; color: var(--bone); }
+.lead-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.organ { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
+.organ .txt { margin: 0; }
+@media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 </style>
 </head>
 <body>
@@ -360,7 +379,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <small>for Barotrauma</small>
     </a>
     <div class="banner-art" aria-hidden="true">
-      <img class="b-needler" src="img/needler.png" alt="" width="166" height="109">
+      <img class="b-needler" src="img/needler.png" alt="" width="164" height="64">
       <img class="b-suit" src="img/suit.png" alt="" width="128" height="128">
     </div>
   </div>
@@ -394,6 +413,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#breath">Respiración y sangre</a>
       <a href="#slipsuit">Biotraje de buceo</a>
       <a href="#leviathan">Leviatán</a>
+      <a href="#organs">Órganos y prótesis</a>
       <a href="#grow">Embrión</a>
       <a href="#thalamus-gene">Gen de Tálamo</a>
       <a href="#latcher-gene">Gen del latcher</a>
@@ -404,8 +424,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#weapons">Lanzaagujas</a>
       <a href="#weapons">Glándula de agujas</a>
       <a href="#bonespike">Espina Ósea</a>
+    </nav>
+    <nav aria-label="Mundo">
+      <h4>Mundo</h4>
+      <a href="#righteous">Los Justos</a>
+      <a href="#hunter">Cazarrecompensas</a>
+    </nav>
+    <nav aria-label="Criaturas">
+      <h4>Criaturas</h4>
+      <a href="#lurker">Acechador</a>
+      <a href="#angler">Pez señuelo</a>
+      <a href="#carrier">Portador del tálamo</a>
       <a href="#gebira">Gebira</a>
-      <a href="#kramer">Kramer</a>
+      <a href="#kramer">Prototipo de Kramer</a>
     </nav>
     <nav aria-label="Fabricación">
       <h4>Fabricación</h4>
@@ -431,8 +462,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
     <div class="col">
       <section class="panel welcome">
         <h1>Bienvenido a <span>Biopunk for Barotrauma</span></h1>
-        <p>Un Biotraje vivo que se alimenta de sangre alienígena, armas simbiontes, el Gen de Tálamo y Gebira, una serpiente marina del abismo.</p>
-        <p class="ver">Versión actual del mod: <b>0.0.7 alpha</b> · juego <b>1.13.5.0</b></p>
+        <p>Biopunk en el fondo de Europa: trajes y armas vivas que se alimentan de sangre alienígena, extremidades cultivadas, la facción de Los Justos, cazarrecompensas y monstruos que el sonar no ve.</p>
+        <p class="ver">Versión actual del mod: <b>0.0.9 alpha</b> · juego <b>1.15.41.0</b></p>
       </section>
 
       <section class="panel" id="suit">
@@ -440,10 +471,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Biotraje</b></a>
           <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Biotraje de buceo</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="127" height="100" style="width:76px;height:auto"></span><b>Leviatán</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Leviatán</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Embrión</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Base del traje</b></a>
           <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Gen de Tálamo</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Máscara de branquias</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Bioprótesis</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Mezcla nutritiva</b></a>
         </div>
         <div class="strip">
           <a href="#suit-stats">Características</a>
@@ -456,10 +490,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <section class="panel" id="weapons">
         <div class="bar-title"><h2>Armas simbiontes</h2></div>
         <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="198" height="46"></span><b>Aguijón simbionte</b> <span class="off">desactivado temporalmente</span></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="166" height="109"></span><b>Lanzaagujas</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Aguijón simbionte</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Lanzaagujas</b></a>
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Glándula de agujas</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="248" height="53"></span><b>Espina Ósea</b> <span class="off">desactivado temporalmente</span></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Espina Ósea</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Hoja de hueso</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Andanada de agujas</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Escupitajo ácido</b></a>
         </div>
         <div class="strip">
           <a href="#weapons-table">Daño</a>
@@ -536,12 +573,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <thead><tr><th>Armas</th><th>Daño</th><th>Propiedades especiales</th></tr></thead>
             <tbody>
               <tr>
-                <td><a href="#bonespike"><b>Espina Ósea</b></a> <span class="off">desactivado temporalmente</span><br>cuerpo a cuerpo</td>
+                <td><a href="#bonespike"><b>Espina Ósea</b></a><br>cuerpo a cuerpo</td>
                 <td><div class="tags"><span>laceraciones 16</span><span>hemorragia 10</span><span>penetración de armadura 22%</span></div></td>
                 <td>Hoja viva de combate cuerpo a cuerpo. Penetra parcialmente la armadura y ralentiza brevemente al objetivo. Funciona sin Biotraje.</td>
               </tr>
               <tr>
-                <td><b>Aguijón simbionte</b> <span class="off">desactivado temporalmente</span><br>cuerpo a cuerpo</td>
+                <td><b>Aguijón simbionte</b><br>cuerpo a cuerpo</td>
                 <td><div class="tags"><span>laceraciones 10</span><span>hemorragia 6</span><span>aturdimiento 0.2</span></div></td>
                 <td>En manos del portador de un biotraje alimentado golpea <b>2,5 veces</b> más fuerte (25 / 15) y cada golpe bombea la sangre de la víctima al frasco del traje.</td>
               </tr>
@@ -559,13 +596,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
           </table>
         </div>
         <div class="bar-sub"><h3>Fabricador</h3></div>
-        <p class="txt">Aguijón de husk + fibra orgánica + sangre alienígena → <em>Aguijón simbionte</em> <span class="off">desactivado temporalmente</span><br><small>40 s · Armas 40</small></p>
+        <p class="txt">Aguijón de husk + fibra orgánica + sangre alienígena → <em>Aguijón simbionte</em><br><small>40 s · Armas 40</small></p>
         <p class="txt">2 púas de bacalao espinado + 2 fibras orgánicas + sangre alienígena → <em>Lanzaagujas</em><br><small>50 s · Armas 50</small></p>
+        <p class="txt">Las recetas del Lanzaagujas y de las armas orgánicas se desbloquean con el talento «Arma viva» del <a href="#hunter">Cazarrecompensas</a>; la del Leviatán, con «Superorganismo». En solitario basta con que lo tenga alguien de la tripulación; en multijugador, quien fabrica.</p>
       </section>
 
       <section class="panel" id="bonespike">
         <div class="bar-title"><h2>Espina Ósea</h2></div>
-        <p class="txt offnote"><b>Desactivado temporalmente: se está rehaciendo el agarre, así que este objeto no está en el juego en la 0.0.7.</b></p>
         <p class="txt">Hoja viva de combate cuerpo a cuerpo. Penetra parcialmente la armadura y ralentiza brevemente al objetivo. Funciona sin Biotraje.</p>
         <div class="bar-sub"><h3>Fabricador</h3></div>
         <p class="txt">2 de calcio + 1 de fibra orgánica + 1 de sangre alienígena → <em>Espina Ósea</em><br><small>30 s · habilidad Armas 35 recomendada</small></p>
@@ -579,8 +616,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
 
       <section class="panel" id="latcher-gene">
-        <div class="bar-title"><h2>Gen del latcher <span class="off">desactivado temporalmente</span></h2></div>
-        <p class="txt offnote">Este gen está desactivado temporalmente en la 0.0.7 y no aparece en el juego hasta que se corrija.</p>
+        <div class="bar-title"><h2>Gen del latcher</h2></div>
         <p class="txt">Aparece al investigar material genético sin identificar en la estación de investigación, igual que los genes normales. Colócalo en un empalmador genético y al portador le crecerá una lengua larga con ganchos.</p>
         <p class="txt">La tecla de ataque (<kbd>R</kbd> por defecto) dispara la lengua hasta 10 m. Atraviesa al objetivo (hasta tres partes del cuerpo), causa laceraciones, sangrado y conmoción, lo aturde y lo sujeta 2,5 segundos arrastrándolo hacia el portador; luego se recoge. Recarga: <b>8 segundos</b>. Al portador le crece un pequeño apéndice de husk en la cabeza. Este gen no necesita LuaCs.</p>
       </section>
@@ -603,7 +639,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="leviathan">
         <div class="bar-title"><h2>Leviatán</h2></div>
-        <p class="txt">Un exotraje vivo de aguas profundas cultivado sobre uno normal: caparazón oscuro, glándulas azules, aletas. Donde iría la barra de combustible late un <b>Corazón abisal</b> (unos 30 minutos cada uno), y la sangre alienígena da oxígeno y alimenta sus armas orgánicas.</p>
+        <div class="lead-row"><img src="img/leviathan_full.webp" alt="Leviatán" width="130" height="278" loading="lazy"><p class="txt">Un traje vivo de aguas profundas con forma de hombre pálido y sin rostro, cultivado sobre un exotraje. Donde iría la barra de combustible late un <b>Corazón abisal</b> (unos 30 minutos cada uno), y la sangre alienígena da oxígeno y alimenta sus armas orgánicas.</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>protección contra la presión</dd>
           <dt>−70%</dt><dd>de daño físico</dd>
@@ -612,12 +648,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </dl>
         <p class="txt">Sin corazón el traje se detiene; sin sangre se alimenta de su portador: <b>2 de daño interno cada 2 segundos</b>.</p>
         <div class="bar-sub"><h3>Armas orgánicas</h3></div>
-        <p class="txt"><img src="img/levi_volley.png" alt="" width="140" height="65" loading="lazy"><br><b>Andanada de agujas</b>: unas 10 agujas de hueso por segundo.</p>
-        <p class="txt"><img src="img/levi_acid.png" alt="" width="130" height="65" loading="lazy"><br><b>Escupitajo ácido</b>: un chorro de ácido de ~3 m que corroe carne y blindaje.</p>
+        <p class="txt"><img src="img/levi_blade.png" alt="" width="160" height="34" loading="lazy"><br><b>Hoja de hueso</b>: una hoja con empuñadura viva. En manos del portador del Leviatán golpea <b>tres veces más fuerte</b> y cercena extremidades.</p>
+        <p class="txt"><img src="img/levi_volley.png" alt="" width="170" height="62" loading="lazy"><br><b>Andanada de agujas</b>: unas 10 agujas de hueso por segundo.</p>
+        <p class="txt"><img src="img/levi_acid.png" alt="" width="160" height="60" loading="lazy"><br><b>Escupitajo ácido</b>: un chorro de ácido de ~3 m que corroe carne y blindaje.</p>
         <p class="txt">La reserva de la andanada y del escupitajo se regenera sola mientras el portador lleva un Leviatán con sangre, por aproximadamente 1 de sangre por segundo.</p>
         <div class="bar-sub"><h3>Recetas</h3></div>
         <p class="txt">Exotraje + base de biotraje + 4 sangre alienígena → <em>Leviatán</em><br><small>Fabricador · Medicina 50, Mecánica 40</small></p>
         <p class="txt">3 sangre alienígena + vejiga natatoria + material genético sin investigar → <em>Corazón abisal</em><br><small>Fabricador médico · Medicina 40</small></p>
+        <p class="txt">4 calcio + 2 fibras orgánicas + sangre alienígena → <em>Hoja de hueso</em><br><small>45 s · Armas 40</small></p>
+        <p class="txt">3 púas de bacalao espinado + 2 fibras orgánicas + 2 sangre alienígena → <em>Andanada de agujas</em><br><small>60 s · Armas 50</small></p>
+        <p class="txt">Vejiga natatoria + 2 fibras orgánicas + 2 sangre alienígena → <em>Escupitajo ácido</em><br><small>50 s · Armas 45</small></p>
+        <p class="txt">Las recetas del Lanzaagujas y de las armas orgánicas se desbloquean con el talento «Arma viva» del <a href="#hunter">Cazarrecompensas</a>; la del Leviatán, con «Superorganismo». En solitario basta con que lo tenga alguien de la tripulación; en multijugador, quien fabrica.</p>
+      </section>
+
+      <section class="panel" id="organs">
+        <div class="bar-title"><h2>Órganos y prótesis</h2></div>
+        <p class="txt">Las bioprótesis se injertan en lugar de un brazo o una pierna amputados.</p>
+        <div class="bar-sub"><h3>Fabricador médico</h3></div>
+        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Máscara de branquias</b>: Una máscara viva con branquias. Permite respirar bajo el agua sin bombona. No protege contra la presión.</p><p class="txt">Vejiga natatoria + 2 fibras orgánicas + sangre alienígena → <em>Máscara de branquias</em><br><small>30 s · Medicina 30</small></p></div></div>
+        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Mezcla nutritiva</b>: Durante 5 minutos cura poco a poco heridas y quemaduras y reduce su daño un 15%.</p><p class="txt">Leche de moloch + sangre alienígena + 2 carne alienígena → <em>Mezcla nutritiva</em><br><small>20 s · Medicina 25</small></p></div></div>
+        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Biobrazo alienígena</b>: Golpea un 25% más fuerte cuerpo a cuerpo, pero sujeta mal las armas: la mira tiembla.</p><p class="txt">2 carne alienígena + 2 calcio + sangre alienígena → <em>Biobrazo alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
+        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Biopierna alienígena</b>: Nada un 20% más rápido y camina algo más lento que una pierna normal.</p><p class="txt">3 carne alienígena + 2 calcio + sangre alienígena → <em>Biopierna alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
+        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Brazo cultivado</b>: Funciona como el original, sin penalizaciones.</p><p class="txt">2 carne humana + 2 calcio + bolsa de sangre → <em>Brazo cultivado</em><br><small>45 s · Medicina 50</small></p></div></div>
+        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Pierna cultivada</b>: Funciona como la original, sin penalizaciones.</p><p class="txt">3 carne humana + 2 calcio + bolsa de sangre → <em>Pierna cultivada</em><br><small>45 s · Medicina 50</small></p></div></div>
+      </section>
+
+      <section class="panel" id="righteous">
+        <div class="bar-title"><h2>Los Justos</h2></div>
+        <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">Una hermandad de estudiosos y fanáticos de la biotecnología que cultivan trajes, órganos y extremidades. Comparten cerca de un tercio de los puestos avanzados con sus dueños y están enfrentados a la Iglesia de la Vaina. Tienen un mercader y adeptos con pequeños encargos: donar sangre, llevar muestras, limpiar la estación de husks. Con reputación <b>30</b> regalan una Máscara de branquias.</p></div>
+        <div class="bar-sub"><h3>Contratos</h3></div>
+        <div class="wtab contracts">
+          <table>
+            <thead><tr><th>Contrato</th><th>Tarea</th><th>Pago</th><th>Dificultad</th></tr></thead>
+            <tbody>
+              <tr><td><b>Sangre para los jardines</b></td><td>entregar cajas de sangre alienígena</td><td>600</td><td>cualquiera</td></tr>
+              <tr><td><b>Peregrinos de la carne</b></td><td>escoltar adeptos hasta la siguiente estación</td><td>1500</td><td>cualquiera</td></tr>
+              <tr><td><b>Espécimen vivo</b></td><td>recuperar un espécimen de un pecio</td><td>2500</td><td>cualquiera</td></tr>
+              <tr><td><b>Purificación</b></td><td>destruir husks</td><td>2500</td><td>20+</td></tr>
+              <tr><td><b>Sangre vieja</b></td><td>matar a un Acechador anciano</td><td>1800</td><td>30+</td></tr>
+              <tr><td><b>Luz en la oscuridad</b></td><td>matar a un Pez señuelo</td><td>2000</td><td>30+</td></tr>
+              <tr><td><b>Carne falsa</b></td><td>destruir un tálamo en un pecio</td><td>4500</td><td>50+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt">Para ver en el mapa dónde están, instala mi otro mod, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>.</p>
+      </section>
+
+      <section class="panel" id="hunter">
+        <div class="bar-title"><h2>Cazarrecompensas</h2></div>
+        <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">Un rol y un mercenario contratable al que pagan por cabezas, humanas o de monstruo. Dispara mejor que seguridad, es más resistente que el resto y trae su propia arma.</p></div>
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Cazarrecompensas" width="300" height="927" loading="lazy"><figcaption><b>Cazarrecompensas</b>cazadora de aviador y escopeta</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Sabueso" width="300" height="1000" loading="lazy"><figcaption><b>Sabueso</b>chaleco táctico y subfusil</figcaption></figure></div>
+        <div class="bar-sub"><h3>Tres ramas de talentos</h3></div>
+        <ul class="dots">
+          <li><b>Matabestias</b>: daño a monstruos, trofeos de los cadáveres y natación</li>
+          <li><b>Cazador de hombres</b>: combate cercano contra humanos, resistencia y pago por bajas</li>
+          <li><b>Superdepredador</b>: armas vivas, biotrajes y genes; aquí se desbloquean sus recetas</li>
+        </ul>
+        <div class="bar-sub"><h3>Cómo conseguirlo</h3></div>
+        <p class="txt">En multijugador, elige el rol al crear el personaje. En la campaña se pueden contratar cazadores en los puestos donde estén <a href="#righteous">Los Justos</a>, con reputación de <b>20</b> o más con ellos.</p>
+      </section>
+
+      <section class="panel" id="monsters">
+        <div class="bar-title"><h2>Criaturas</h2></div>
+        <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Acechador" width="760" height="435" loading="lazy"><h3>Acechador</h3><div class="tags"><span>130 de vida</span><span>Dificultad desde 15</span></div><p class="txt">Un cazador negro y acanalado con brazos como guadañas. El sonar no lo detecta. Si lo hieres, se desvanece en la oscuridad, se cura y vuelve.</p></div>
+        <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Acechador anciano" width="760" height="460" loading="lazy"><h3>Acechador anciano</h3><div class="tags"><span>320 de vida</span><span>Dificultad desde 35</span></div><p class="txt">Un viejo ejemplar, carmesí por la edad: cuatro guadañas y un caparazón grueso. Ya no se molesta en esconderse.</p></div>
+        <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="Acechador husk" width="760" height="436" loading="lazy"><h3>Acechador husk</h3><div class="tags"><span>170 de vida</span><span>Dificultad desde 15</span></div><p class="txt">El cascarón de un acechador controlado por un husk. Sus heridas pueden infectar.</p></div>
+        <div class="beast" id="angler"><img src="img/angler.webp" alt="Pez señuelo" width="1100" height="232" loading="lazy"><h3>Pez señuelo</h3><div class="tags"><span>350 de vida</span><span>Dificultad desde 35</span></div><p class="txt">Atrae con una luz y no aparece en el sonar. De su garganta sale un segundo par de mandíbulas que arrastra a los buceadores; la lengua se puede cortar.</p></div>
+        <div class="beast" id="carrier"><img src="img/carrier.webp" alt="Portador del tálamo" width="1200" height="375" loading="lazy"><h3>Portador del tálamo</h3><div class="tags"><span>1500 de vida</span><span>Dificultad desde 35</span></div><p class="txt">Un pecio a la deriva invadido por un tálamo. Embiste los cascos con una púa de hueso y libera células. El blindaje aguanta los golpes; el cerebro de la popa, no. Los puestos avanzados ofrecen 3000 marcos por cazarlo.</p></div>
       </section>
 
       <section class="panel" id="gebira">
@@ -629,6 +726,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="kramer">
         <div class="bar-title"><h2>Prototipo de Kramer</h2></div>
+        <div class="beast"><img src="img/kramer.webp" alt="Prototipo de Kramer" width="760" height="470" loading="lazy"></div>
         <p class="txt">Un experimento fallido de cultivo de equipo vivo: cráneo y hombros pálidos y huesudos, cuerpo oscuro y estriado, largas patas como cuchillas y púas a lo largo de la columna. Más resistente que una quimera husk (<b>900 de vida</b>), pero no transmite la infección husk ni es amigo de los husks.</p>
         <p class="txt">De su cadáver se obtiene sangre alienígena, material genético sin investigar. Aún no aparece en la campaña: <code>spawn KramerPrototype cursor</code>.</p>
       </section>
@@ -637,7 +735,20 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>Cronología de actualizaciones</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Biotraje de buceo y recetas de armas</h3><time datetime="2026-11-29">29.11.2026</time> <span class="cur">actual</span></div>
+            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>Los Justos, cazarrecompensas y nuevos monstruos</h3><time datetime="2026-12-30">30.12.2026</time> <span class="cur">actual</span></div>
+            <ul class="tl-list">
+              <li><span class="k add">Añadido</span><span>Facción de Los Justos: adeptos y un mercader en los puestos avanzados, encargos y siete contratos.</span></li>
+              <li><span class="k add">Añadido</span><span>Cazarrecompensas: un nuevo rol con dos equipamientos y tres ramas de talentos. Se pueden contratar a través de Los Justos.</span></li>
+              <li><span class="k add">Añadido</span><span>Cinco monstruos: Acechador, Acechador anciano, Acechador husk, Pez señuelo y Portador del tálamo, este con su propia misión de caza.</span></li>
+              <li><span class="k add">Añadido</span><span>Bioprótesis: brazos y piernas alienígenas y humanos cultivados.</span></li>
+              <li><span class="k add">Añadido</span><span>Máscara de branquias, Mezcla nutritiva y Hoja de hueso.</span></li>
+              <li><span class="k chg">Cambiado</span><span>El Aguijón simbionte, la Espina Ósea y el gen del latcher vuelven al juego.</span></li>
+              <li><span class="k chg">Cambiado</span><span>Nuevo aspecto del Leviatán, sus armas, el Corazón abisal y el Prototipo de Kramer.</span></li>
+              <li><span class="k chg">Cambiado</span><span>Las recetas del Leviatán, sus armas y el Lanzaagujas ahora se desbloquean con talentos de cazador.</span></li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Biotraje de buceo y recetas de armas</h3><time datetime="2026-11-29">29.11.2026</time></div>
             <ul class="tl-list">
               <li><span class="k add">Añadido</span><span>Biotraje de buceo: un traje azul oscuro de tejido vivo. Mientras tiene sangre, su portador nada tan rápido como un reptador.</span></li>
               <li><span class="k add">Añadido</span><span>Recetas de fabricador para el Aguijón simbionte y el Lanzaagujas.</span></li>
@@ -691,7 +802,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="commands">
         <div class="bar-title"><h2>Comandos de consola</h2></div>
-        <p class="txt">La consola se abre con <kbd>F3</kbd>. Cambia <code class="inline">inventory</code> por <code class="inline">cursor</code>para que el objeto aparezca bajo el cursor.</p>
+        <p class="txt">La consola se abre con <kbd>F3</kbd>. Cambia <code class="inline">inventory</code> por <code class="inline">cursor</code> para que el objeto aparezca bajo el cursor.</p>
         <div class="cmds">
           <div>
             <div class="bar-sub"><h3>Objetos del mod</h3></div>
@@ -699,19 +810,34 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <div class="cmd"><div><code>spawnitem bioexo_embryo inventory</code><small>Embrión de biotraje</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_suitbase inventory</code><small>Base de biotraje</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_thalamusgene inventory</code><small>Gen de Tálamo</small></div><button class="copy" type="button">Copiar</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Espina Ósea — desactivado temporalmente</small></div><button class="copy" type="button">Copiar</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Aguijón simbionte — desactivado temporalmente</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Espina Ósea</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Aguijón simbionte</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needler inventory</code><small>Lanzaagujas</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needlegland inventory</code><small>Glándula de agujas</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_slip inventory</code><small>Biotraje de buceo</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_leviathan inventory</code><small>Leviatán</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_abyssheart inventory</code><small>Corazón abisal</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_blade inventory</code><small>Hoja de hueso</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_volley inventory</code><small>Andanada de agujas</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_acid inventory</code><small>Escupitajo ácido</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_gillmask inventory</code><small>Máscara de branquias</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_nutrientmix inventory</code><small>Mezcla nutritiva</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienarm inventory</code><small>Biobrazo alienígena</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienleg inventory</code><small>Biopierna alienígena</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanarm inventory</code><small>Brazo cultivado</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanleg inventory</code><small>Pierna cultivada</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawn KramerPrototype cursor</code><small>Prototipo de Kramer</small></div><button class="copy" type="button">Copiar</button></div>
           </div>
           <div>
             <div class="bar-sub"><h3>Ingredientes y pruebas</h3></div>
             <div class="cmd"><div><code>spawnitem alienblood inventory</code><small>Sangre alienígena</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem genesplicer inventory</code><small>Empalmador genético</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn biopunk_bountyhunter inside</code><small>Cazarrecompensas</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker outside</code><small>Acechador</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker_elder outside</code><small>Acechador anciano</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurkerhusk outside</code><small>Acechador husk</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn Biopunkangler outside</code><small>Pez señuelo</small></div><button class="copy" type="button">Copiar</button></div>
+            <div class="cmd"><div><code>spawn Biopunkcarrier outside</code><small>Portador del tálamo</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawn gebira cursor</code><small>Gebira</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawn crawler outside</code><small>Reptador fuera del submarino</small></div><button class="copy" type="button">Copiar</button></div>
             <div class="cmd"><div><code>spawnitem stabilozine inventory</code><small>Estabilocina</small></div><button class="copy" type="button">Copiar</button></div>
@@ -730,7 +856,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">Sobre el mod</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="Casco y torso del Biotraje: armadura orgánica carmesí" width="128" height="128"></div>
         <p class="txt">En Europa, las armaduras vivas se cultivan a partir de material genético, y la Espina Ósea se fabrica con calcio, fibra orgánica y sangre alienígena.</p>
-        <p class="txt"><a href="#thalamus-gene">Gen de Tálamo</a> · La habilidad del Gen de Tálamo requiere LuaCs. Consulta la sección del gen para saber cómo activarlo.</p>
+        <p class="txt">Reanimar enemigos con el <a href="#thalamus-gene">Gen de Tálamo</a> y el icono del cazador en la lista de contratación requieren LuaCs. Todo lo demás funciona sin él.</p>
         <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Suscribirse en Steam Workshop</a>
         <a class="more" href="#grow">Cómo empezar</a>
       </section>
@@ -747,7 +873,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <ul class="dots">
           <li><b>Alfa temprana.</b> Puede haber errores y cambios de equilibrio; avísalos en los comentarios del mod</li>
           <li><b>Modifica el Cerebro de Tálamo y los bacalaos espinados</b> (añade botín). Puede chocar con mods que también los cambien</li>
-          <li><b>El Biotraje de buceo y el Leviatán</b> son nuevos; su equilibrio aún puede cambiar</li>
+          <li><b>Añade a Los Justos a los puestos avanzados.</b> Puede chocar con mods que cambien su generación</li>
+          <li><b>El Cazarrecompensas, Los Justos y los nuevos monstruos</b> son recientes; su equilibrio aún puede cambiar</li>
         </ul>
       </section>
 
@@ -755,9 +882,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">Última versión</h3>
         <div class="log">
           <div class="entry">
-            <b>0.0.7 alpha</b>
-            <time datetime="2026-11-29">29.11.2026</time>
-            <p>Biotraje de buceo, Leviatán y Prototipo de Kramer.</p>
+            <b>0.0.9 alpha</b>
+            <time datetime="2026-12-30">30.12.2026</time>
+            <p>Los Justos, cazarrecompensas, cinco monstruos y bioprótesis.</p>
           </div>
         </div>
         <a class="more" href="#changelog">Cronología completa</a>
@@ -791,7 +918,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="foot-line">
     <div class="gutter">
-      <span>Biopunk for Barotrauma · alfa 0.0.7</span>
+      <span>Biopunk for Barotrauma · alfa 0.0.9</span>
       <span>Mod hecho por fans. Barotrauma pertenece a FakeFish y Undertow Games.</span>
     </div>
   </div>

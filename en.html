@@ -348,6 +348,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .tl-list .k.add { color: var(--amber); } .tl-list .k.chg { color: var(--bone); } .tl-list .k.fix { color: var(--flesh-soft); }
 @media (max-width: 560px) { .tl-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .gebira-art img { display: block; width: 100%; height: auto; }
+.beast { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.bar-title + .beast { border-top: 0; padding-top: 0; }
+.beast img { display: block; margin: 0 auto; max-width: 100%; max-height: 260px; width: auto; height: auto; filter: brightness(1.25) drop-shadow(0 0 14px rgba(234,223,205,.10)); }
+.beast h3 { margin: 0; }
+.beast .txt { margin: 0; }
+.beast .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.beast .tags span { padding: 2px 8px; border: 1px solid var(--line); background: var(--strip); color: var(--flesh-soft); font-size: 13px; }
+.cmd code { white-space: normal; overflow-wrap: anywhere; }
+.contracts { margin-bottom: 12px; }
+.kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kits figure { margin: 0; text-align: center; }
+.kits img { height: 300px; width: auto; max-width: 100%; object-fit: contain; }
+.kits figcaption { font-size: 14px; color: var(--muted); }
+.kits figcaption b { display: block; color: var(--bone); }
+.lead-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.organ { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
+.organ .txt { margin: 0; }
+@media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 </style>
 </head>
 <body>
@@ -360,7 +379,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <small>for Barotrauma</small>
     </a>
     <div class="banner-art" aria-hidden="true">
-      <img class="b-needler" src="img/needler.png" alt="" width="166" height="109">
+      <img class="b-needler" src="img/needler.png" alt="" width="164" height="64">
       <img class="b-suit" src="img/suit.png" alt="" width="128" height="128">
     </div>
   </div>
@@ -394,6 +413,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#breath">Breathing and blood</a>
       <a href="#slipsuit">Bio-Slipsuit</a>
       <a href="#leviathan">Leviathan</a>
+      <a href="#organs">Organs and prosthetics</a>
       <a href="#grow">Embryo</a>
       <a href="#thalamus-gene">Thalamus Gene</a>
       <a href="#latcher-gene">Latcher Gene</a>
@@ -404,8 +424,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#weapons">Needler</a>
       <a href="#weapons">Needle Gland</a>
       <a href="#bonespike">Bonespike</a>
+    </nav>
+    <nav aria-label="World">
+      <h4>World</h4>
+      <a href="#righteous">The Righteous</a>
+      <a href="#hunter">Bounty Hunter</a>
+    </nav>
+    <nav aria-label="Creatures">
+      <h4>Creatures</h4>
+      <a href="#lurker">Lurker</a>
+      <a href="#angler">Lurefish</a>
+      <a href="#carrier">Thalamus Carrier</a>
       <a href="#gebira">Gebira</a>
-      <a href="#kramer">Kramer</a>
+      <a href="#kramer">Kramer Prototype</a>
     </nav>
     <nav aria-label="Crafting">
       <h4>Crafting</h4>
@@ -431,8 +462,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
     <div class="col">
       <section class="panel welcome">
         <h1>Welcome to <span>Biopunk for Barotrauma</span></h1>
-        <p>A living Biosuit fed on alien blood, symbiote weapons, the Thalamus Gene, and Gebira, a sea serpent from the Abyss.</p>
-        <p class="ver">Current mod version: <b>0.0.7 alpha</b> · game <b>1.13.5.0</b></p>
+        <p>Biopunk at the bottom of Europa: living suits and weapons fed on alien blood, grown limbs, the Righteous faction, bounty hunters, and monsters that sonar cannot see.</p>
+        <p class="ver">Current mod version: <b>0.0.9 alpha</b> · game <b>1.15.41.0</b></p>
       </section>
 
       <section class="panel" id="suit">
@@ -440,10 +471,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Biosuit</b></a>
           <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Bio-Slipsuit</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="127" height="100" style="width:76px;height:auto"></span><b>Leviathan</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Leviathan</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Embryo</b></a>
           <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Suit base</b></a>
           <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Thalamus Gene</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Gill Mask</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Bioprosthetics</b></a>
+          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Nutrient Mix</b></a>
         </div>
         <div class="strip">
           <a href="#suit-stats">Stats</a>
@@ -456,10 +490,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <section class="panel" id="weapons">
         <div class="bar-title"><h2>Symbiote weapons</h2></div>
         <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="198" height="46"></span><b>Symbiote Stinger</b> <span class="off">temporarily disabled</span></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="166" height="109"></span><b>Needler</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Symbiote Stinger</b></a>
+          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Needler</b></a>
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Needle Gland</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="248" height="53"></span><b>Bonespike</b> <span class="off">temporarily disabled</span></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Bonespike</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Bone Blade</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Needle Volley</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Acid Spit</b></a>
         </div>
         <div class="strip">
           <a href="#weapons-table">Damage</a>
@@ -536,12 +573,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <thead><tr><th>Weapons</th><th>Damage</th><th>Special properties</th></tr></thead>
             <tbody>
               <tr>
-                <td><a href="#bonespike"><b>Bonespike</b></a> <span class="off">temporarily disabled</span><br>melee</td>
+                <td><a href="#bonespike"><b>Bonespike</b></a><br>melee</td>
                 <td><div class="tags"><span>lacerations 16</span><span>bleeding 10</span><span>armor penetration 22%</span></div></td>
                 <td>A living melee blade that partially penetrates armor and briefly slows the target. It works without a Biosuit.</td>
               </tr>
               <tr>
-                <td><b>Symbiote Stinger</b> <span class="off">temporarily disabled</span><br>melee</td>
+                <td><b>Symbiote Stinger</b><br>melee</td>
                 <td><div class="tags"><span>lacerations 10</span><span>bleeding 6</span><span>stun 0.2</span></div></td>
                 <td>Wielded by the wearer of a fed Biosuit it hits <b>2.5 times</b> harder (25 / 15), and every strike pumps the victim's blood into the suit's vial.</td>
               </tr>
@@ -559,13 +596,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
           </table>
         </div>
         <div class="bar-sub"><h3>Fabricator</h3></div>
-        <p class="txt">Husk Stinger + Organic Fiber + Alien Blood → <em>Symbiont Stinger</em> <span class="off">temporarily disabled</span><br><small>40 s · Weapons 40</small></p>
+        <p class="txt">Husk Stinger + Organic Fiber + Alien Blood → <em>Symbiont Stinger</em><br><small>40 s · Weapons 40</small></p>
         <p class="txt">2 Spineling Spikes + 2 Organic Fiber + Alien Blood → <em>Needler</em><br><small>50 s · Weapons 50</small></p>
+        <p class="txt">The Needler and organ weapon recipes are unlocked by the <a href="#hunter">Bounty Hunter</a> talent Living Weapon, the Leviathan recipe by Superorganism. In single player anyone in the crew can have the talent; in multiplayer it must be the person crafting.</p>
       </section>
 
       <section class="panel" id="bonespike">
         <div class="bar-title"><h2>Bonespike</h2></div>
-        <p class="txt offnote"><b>Temporarily disabled: the grip is being reworked, so this item is not in the game in 0.0.7.</b></p>
         <p class="txt">A living melee blade that partially penetrates armor and briefly slows the target. It works without a Biosuit.</p>
         <div class="bar-sub"><h3>Fabricator</h3></div>
         <p class="txt">2 Calcium + 1 Organic Fiber + 1 Alien Blood → <em>Bonespike</em><br><small>30 s · Weapons 35 recommended</small></p>
@@ -579,8 +616,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
 
       <section class="panel" id="latcher-gene">
-        <div class="bar-title"><h2>Latcher Gene <span class="off">temporarily disabled</span></h2></div>
-        <p class="txt offnote">This gene is temporarily disabled in 0.0.7 and does not appear in the game until it is fixed.</p>
+        <div class="bar-title"><h2>Latcher Gene</h2></div>
         <p class="txt">Found when researching unidentified genetic material at a research station, like the regular genes. Load it into a gene splicer and the carrier grows a long, barbed tongue.</p>
         <p class="txt">The attack key (<kbd>R</kbd> by default) shoots the tongue up to 10 m. It pierces the target (up to three limbs), causes lacerations, bleeding and concussion, stuns it and holds it for 2.5 seconds, dragging it towards the carrier, then reels back. Cooldown: <b>8 seconds</b>. A small husk appendage grows on the carrier’s head. This gene does not need LuaCs.</p>
       </section>
@@ -603,7 +639,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="leviathan">
         <div class="bar-title"><h2>Leviathan</h2></div>
-        <p class="txt">A living deep-sea exosuit grown over a vanilla one: dark carapace, glowing blue glands, fins. An <b>Abyssal Heart</b> beats where the fuel rod would go (about 30 minutes each), and alien blood provides oxygen and feeds its organ weapons.</p>
+        <div class="lead-row"><img src="img/leviathan_full.webp" alt="Leviathan" width="130" height="278" loading="lazy"><p class="txt">A living deep-sea suit in the shape of a pale, faceless man, grown over an exosuit. An <b>Abyssal Heart</b> beats where the fuel rod would go (about 30 minutes each), and alien blood provides oxygen and feeds its organ weapons.</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>pressure protection</dd>
           <dt>−70%</dt><dd>physical damage</dd>
@@ -612,12 +648,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </dl>
         <p class="txt">Without a heart the suit freezes; without blood it feeds on its wearer: <b>2 internal damage every 2 seconds</b>.</p>
         <div class="bar-sub"><h3>Organ weapons</h3></div>
-        <p class="txt"><img src="img/levi_volley.png" alt="" width="140" height="65" loading="lazy"><br><b>Needle Volley</b> — about 10 bone needles per second.</p>
-        <p class="txt"><img src="img/levi_acid.png" alt="" width="130" height="65" loading="lazy"><br><b>Acid Spit</b> — a ~3 m stream of acid that eats through flesh and armor.</p>
+        <p class="txt"><img src="img/levi_blade.png" alt="" width="160" height="34" loading="lazy"><br><b>Bone Blade</b> — a blade on a living hilt. In a Leviathan wearer’s hands it hits <b>three times harder</b> and severs limbs.</p>
+        <p class="txt"><img src="img/levi_volley.png" alt="" width="170" height="62" loading="lazy"><br><b>Needle Volley</b> — about 10 bone needles per second.</p>
+        <p class="txt"><img src="img/levi_acid.png" alt="" width="160" height="60" loading="lazy"><br><b>Acid Spit</b> — a ~3 m stream of acid that eats through flesh and armor.</p>
         <p class="txt">The Volley and Spit regrow their reserve on their own while the wearer has a Leviathan with blood on, costing about 1 blood per second.</p>
         <div class="bar-sub"><h3>Recipes</h3></div>
         <p class="txt">Exosuit + Biosuit Base + 4 Alien Blood → <em>Leviathan</em><br><small>Fabricator · Medical 50, Mechanical 40</small></p>
         <p class="txt">3 Alien Blood + Swim Bladder + Unresearched Genetic Material → <em>Abyssal Heart</em><br><small>Medical Fabricator · Medical 40</small></p>
+        <p class="txt">4 Calcium + 2 Organic Fiber + Alien Blood → <em>Bone Blade</em><br><small>45 s · Weapons 40</small></p>
+        <p class="txt">3 Spineling Spikes + 2 Organic Fiber + 2 Alien Blood → <em>Needle Volley</em><br><small>60 s · Weapons 50</small></p>
+        <p class="txt">Swim Bladder + 2 Organic Fiber + 2 Alien Blood → <em>Acid Spit</em><br><small>50 s · Weapons 45</small></p>
+        <p class="txt">The Needler and organ weapon recipes are unlocked by the <a href="#hunter">Bounty Hunter</a> talent Living Weapon, the Leviathan recipe by Superorganism. In single player anyone in the crew can have the talent; in multiplayer it must be the person crafting.</p>
+      </section>
+
+      <section class="panel" id="organs">
+        <div class="bar-title"><h2>Organs and prosthetics</h2></div>
+        <p class="txt">Bioprosthetics graft on in place of an amputated arm or leg.</p>
+        <div class="bar-sub"><h3>Medical Fabricator</h3></div>
+        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Gill Mask</b> — A living mask with gills. Lets you breathe underwater without a tank. Does not protect against pressure.</p><p class="txt">Swim Bladder + 2 Organic Fiber + Alien Blood → <em>Gill Mask</em><br><small>30 s · Medical 30</small></p></div></div>
+        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Nutrient Mix</b> — For 5 minutes it slowly heals wounds and burns and reduces damage from them by 15%.</p><p class="txt">Moloch Milk + Alien Blood + 2 Alien Meat → <em>Nutrient Mix</em><br><small>20 s · Medical 25</small></p></div></div>
+        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Alien Bio-Arm</b> — Hits 25% harder in melee, but holds weapons poorly: aiming wobbles.</p><p class="txt">2 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Arm</em><br><small>45 s · Medical 40</small></p></div></div>
+        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Alien Bio-Leg</b> — Swims 20% faster, walks slightly slower than a natural leg.</p><p class="txt">3 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Leg</em><br><small>45 s · Medical 40</small></p></div></div>
+        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Grown Arm</b> — Works like the original, with no penalties.</p><p class="txt">2 Human Meat + 2 Calcium + Blood Pack → <em>Grown Arm</em><br><small>45 s · Medical 50</small></p></div></div>
+        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Grown Leg</b> — Works like the original, with no penalties.</p><p class="txt">3 Human Meat + 2 Calcium + Blood Pack → <em>Grown Leg</em><br><small>45 s · Medical 50</small></p></div></div>
+      </section>
+
+      <section class="panel" id="righteous">
+        <div class="bar-title"><h2>The Righteous</h2></div>
+        <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">A brotherhood of biotech scholars and zealots who grow suits, organs and limbs. They share about a third of outposts with the owners and feud with the Church of Husk. They have a merchant, and adepts with small errands: donate blood, bring samples, clear husks from the station. At reputation <b>30</b> they give you a Gill Mask.</p></div>
+        <div class="bar-sub"><h3>Contracts</h3></div>
+        <div class="wtab contracts">
+          <table>
+            <thead><tr><th>Contract</th><th>Task</th><th>Reward</th><th>Difficulty</th></tr></thead>
+            <tbody>
+              <tr><td><b>Blood for the Gardens</b></td><td>deliver crates of alien blood</td><td>600</td><td>any</td></tr>
+              <tr><td><b>Pilgrims of the Flesh</b></td><td>escort adepts to the next station</td><td>1500</td><td>any</td></tr>
+              <tr><td><b>Living Specimen</b></td><td>recover a specimen from a wreck</td><td>2500</td><td>any</td></tr>
+              <tr><td><b>Purification</b></td><td>destroy husks</td><td>2500</td><td>20+</td></tr>
+              <tr><td><b>Old Blood</b></td><td>kill an Elder Lurker</td><td>1800</td><td>30+</td></tr>
+              <tr><td><b>Light in the Dark</b></td><td>kill a Lurefish</td><td>2000</td><td>30+</td></tr>
+              <tr><td><b>False Flesh</b></td><td>destroy a thalamus in a wreck</td><td>4500</td><td>50+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="txt">To see on the map where the Righteous are, install my separate mod <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>.</p>
+      </section>
+
+      <section class="panel" id="hunter">
+        <div class="bar-title"><h2>Bounty Hunter</h2></div>
+        <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">A role and a hireable mercenary paid for heads, human or monster. Shoots better than security, is tougher than the rest, and brings his own gun.</p></div>
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Bounty Hunter" width="300" height="927" loading="lazy"><figcaption><b>Bounty Hunter</b>flight jacket and shotgun</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Bloodhound" width="300" height="1000" loading="lazy"><figcaption><b>Bloodhound</b>tactical vest and SMG</figcaption></figure></div>
+        <div class="bar-sub"><h3>Three talent branches</h3></div>
+        <ul class="dots">
+          <li><b>Beast Slayer</b> — damage to monsters, trophies from carcasses, and swimming</li>
+          <li><b>Manhunter</b> — close combat against humans, toughness, and pay for kills</li>
+          <li><b>Apex Predator</b> — living weapons, biosuits and genes; their recipes are unlocked here</li>
+        </ul>
+        <div class="bar-sub"><h3>How to get one</h3></div>
+        <p class="txt">In multiplayer, pick the role when creating a character. In the campaign, hunters can be hired at outposts where <a href="#righteous">the Righteous</a> are present, once your reputation with them reaches <b>20</b>.</p>
+      </section>
+
+      <section class="panel" id="monsters">
+        <div class="bar-title"><h2>Creatures</h2></div>
+        <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Lurker" width="760" height="435" loading="lazy"><h3>Lurker</h3><div class="tags"><span>130 health</span><span>Difficulty from 15</span></div><p class="txt">A black, ribbed hunter with scythe arms. Sonar cannot see it. Wound it and it slips into the dark, heals, and comes back.</p></div>
+        <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Elder Lurker" width="760" height="460" loading="lazy"><h3>Elder Lurker</h3><div class="tags"><span>320 health</span><span>Difficulty from 35</span></div><p class="txt">An old specimen, crimson with age: four scythes and a thick shell. It no longer bothers to hide.</p></div>
+        <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="Husked Lurker" width="760" height="436" loading="lazy"><h3>Husked Lurker</h3><div class="tags"><span>170 health</span><span>Difficulty from 15</span></div><p class="txt">The shell of a lurker, driven by a husk. Its wounds can infect.</p></div>
+        <div class="beast" id="angler"><img src="img/angler.webp" alt="Lurefish" width="1100" height="232" loading="lazy"><h3>Lurefish</h3><div class="tags"><span>350 health</span><span>Difficulty from 35</span></div><p class="txt">Lures you with a light and stays off the sonar. A second pair of jaws shoots from its throat to drag divers in; the tongue can be cut.</p></div>
+        <div class="beast" id="carrier"><img src="img/carrier.webp" alt="Thalamus Carrier" width="1200" height="375" loading="lazy"><h3>Thalamus Carrier</h3><div class="tags"><span>1500 health</span><span>Difficulty from 35</span></div><p class="txt">A drifting wreck with a thalamus grown through it. It rams hulls with a bone spike and releases cells. The plating shrugs off hits; the brain at the stern does not. Outposts offer a 3000 mk hunt for it.</p></div>
       </section>
 
       <section class="panel" id="gebira">
@@ -629,6 +726,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="kramer">
         <div class="bar-title"><h2>Kramer Prototype</h2></div>
+        <div class="beast"><img src="img/kramer.webp" alt="Kramer Prototype" width="760" height="470" loading="lazy"></div>
         <p class="txt">A failed experiment in growing living gear: a pale bony skull and shoulders, a dark ribbed body, long blade-like legs and spikes along its spine. Tougher than a husk chimera (<b>900 health</b>), but it doesn't carry the husk infection and isn't friendly with husks.</p>
         <p class="txt">Its carcass yields alien blood, unresearched genetic material. It doesn't appear in the campaign yet: <code>spawn KramerPrototype cursor</code>.</p>
       </section>
@@ -637,7 +735,20 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <div class="bar-title"><h2>Update timeline</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Bio-Slipsuit and weapon recipes</h3><time datetime="2026-11-29">29 Nov 2026</time> <span class="cur">current</span></div>
+            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>The Righteous, bounty hunters and new monsters</h3><time datetime="2026-12-30">30 Dec 2026</time> <span class="cur">current</span></div>
+            <ul class="tl-list">
+              <li><span class="k add">Added</span><span>The Righteous faction: adepts and a merchant at outposts, errands and seven contracts.</span></li>
+              <li><span class="k add">Added</span><span>Bounty Hunter: a new role with two loadouts and three talent branches. Hunters can be hired from the Righteous.</span></li>
+              <li><span class="k add">Added</span><span>Five monsters: Lurker, Elder Lurker, Husked Lurker, Lurefish, and the Thalamus Carrier with its own hunt mission.</span></li>
+              <li><span class="k add">Added</span><span>Bioprosthetics: alien and grown human arms and legs.</span></li>
+              <li><span class="k add">Added</span><span>Gill Mask, Nutrient Mix and Bone Blade.</span></li>
+              <li><span class="k chg">Changed</span><span>The Symbiote Stinger, the Bonespike and the Latcher Gene are back in the game.</span></li>
+              <li><span class="k chg">Changed</span><span>New look for the Leviathan, its weapons, the Abyssal Heart and the Kramer Prototype.</span></li>
+              <li><span class="k chg">Changed</span><span>Recipes for the Leviathan, its weapons and the Needler are now unlocked by hunter talents.</span></li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Bio-Slipsuit and weapon recipes</h3><time datetime="2026-11-29">29 Nov 2026</time></div>
             <ul class="tl-list">
               <li><span class="k add">Added</span><span>Bio-Slipsuit: a dark blue slipsuit of living tissue. While fed with blood, its wearer swims as fast as a crawler.</span></li>
               <li><span class="k add">Added</span><span>Fabricator recipes for the Symbiont Stinger and the Needler.</span></li>
@@ -691,7 +802,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 
       <section class="panel" id="commands">
         <div class="bar-title"><h2>Console commands</h2></div>
-        <p class="txt">Open the console with <kbd>F3</kbd>. Replace <code class="inline">inventory</code> with <code class="inline">cursor</code>to spawn the item under your cursor.</p>
+        <p class="txt">Open the console with <kbd>F3</kbd>. Replace <code class="inline">inventory</code> with <code class="inline">cursor</code> to spawn the item under your cursor.</p>
         <div class="cmds">
           <div>
             <div class="bar-sub"><h3>Mod items</h3></div>
@@ -699,19 +810,34 @@ footer { border-top: 1px solid var(--line); background: #060304; }
             <div class="cmd"><div><code>spawnitem bioexo_embryo inventory</code><small>Biosuit Embryo</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_suitbase inventory</code><small>Biosuit Base</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_thalamusgene inventory</code><small>Thalamus Gene</small></div><button class="copy" type="button">Copy</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Bonespike — temporarily disabled</small></div><button class="copy" type="button">Copy</button></div>
-            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Symbiote Stinger — temporarily disabled</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_bonespike inventory</code><small>Bonespike</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_stinger inventory</code><small>Symbiote Stinger</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needler inventory</code><small>Needler</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_needlegland inventory</code><small>Needle Gland</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_slip inventory</code><small>Bio-Slipsuit</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_leviathan inventory</code><small>Leviathan</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem bioexo_abyssheart inventory</code><small>Abyssal Heart</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_blade inventory</code><small>Bone Blade</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_volley inventory</code><small>Needle Volley</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_levi_acid inventory</code><small>Acid Spit</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_gillmask inventory</code><small>Gill Mask</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_nutrientmix inventory</code><small>Nutrient Mix</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienarm inventory</code><small>Alien Bio-Arm</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_alienleg inventory</code><small>Alien Bio-Leg</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanarm inventory</code><small>Grown Arm</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawnitem bioexo_prost_humanleg inventory</code><small>Grown Leg</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawn KramerPrototype cursor</code><small>Kramer Prototype</small></div><button class="copy" type="button">Copy</button></div>
           </div>
           <div>
             <div class="bar-sub"><h3>Ingredients and tests</h3></div>
             <div class="cmd"><div><code>spawnitem alienblood inventory</code><small>Alien Blood</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem genesplicer inventory</code><small>Gene Splicer</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn biopunk_bountyhunter inside</code><small>Bounty Hunter</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker outside</code><small>Lurker</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurker_elder outside</code><small>Elder Lurker</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn Biopunklurkerhusk outside</code><small>Husked Lurker</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn Biopunkangler outside</code><small>Lurefish</small></div><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><div><code>spawn Biopunkcarrier outside</code><small>Thalamus Carrier</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawn gebira cursor</code><small>Gebira</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawn crawler outside</code><small>Crawler outside the sub</small></div><button class="copy" type="button">Copy</button></div>
             <div class="cmd"><div><code>spawnitem stabilozine inventory</code><small>Stabilozine</small></div><button class="copy" type="button">Copy</button></div>
@@ -730,7 +856,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">About</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="Biosuit helmet and torso: crimson organic armour" width="128" height="128"></div>
         <p class="txt">On Europa, living armor grows from genetic material, and Bonespike is fabricated from calcium, organic fiber, and alien blood.</p>
-        <p class="txt"><a href="#thalamus-gene">Thalamus Gene</a> · The Thalamus Gene’s ability requires LuaCs. The gene section explains how to activate it.</p>
+        <p class="txt">Reviving enemies with the <a href="#thalamus-gene">Thalamus Gene</a> and the hunter’s icon in the hire list need LuaCs. Everything else works without it.</p>
         <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Subscribe on Steam Workshop</a>
         <a class="more" href="#grow">How to start</a>
       </section>
@@ -747,7 +873,8 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <ul class="dots">
           <li><b>Early alpha.</b> Expect bugs and balance changes; report them in the mod comments</li>
           <li><b>Changes the Thalamus Brain and spinelings</b> (adds loot). May conflict with mods that change them too</li>
-          <li><b>The Bio-Slipsuit and the Leviathan</b> are new; their balance may still change</li>
+          <li><b>Adds the Righteous to outposts.</b> May conflict with mods that change outpost generation</li>
+          <li><b>The Bounty Hunter, the Righteous and the new monsters</b> are recent; their balance may still change</li>
         </ul>
       </section>
 
@@ -755,9 +882,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <h3 class="panel-title">Latest version</h3>
         <div class="log">
           <div class="entry">
-            <b>0.0.7 alpha</b>
-            <time datetime="2026-11-29">29 Nov 2026</time>
-            <p>Bio-Slipsuit, Leviathan and Kramer Prototype.</p>
+            <b>0.0.9 alpha</b>
+            <time datetime="2026-12-30">30 Dec 2026</time>
+            <p>The Righteous, bounty hunters, five monsters and bioprosthetics.</p>
           </div>
         </div>
         <a class="more" href="#changelog">Full timeline</a>
@@ -791,7 +918,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="foot-line">
     <div class="gutter">
-      <span>Biopunk for Barotrauma · alpha 0.0.7</span>
+      <span>Biopunk for Barotrauma · alpha 0.0.9</span>
       <span>Fan-made mod. Barotrauma belongs to FakeFish and Undertow Games.</span>
     </div>
   </div>
