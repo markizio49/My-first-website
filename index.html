@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>if (!location.hash) document.documentElement.dataset.v = "home";</script>
 <style>
 .off{display:inline-block;margin-left:.35em;padding:.05em .45em;border:1px solid #8a6a2a;border-radius:3px;color:#d7b25a;font-size:.72em;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
 .offnote{color:#d7b25a}
@@ -36,7 +37,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--abyss); scroll-behavior: smooth; }
+html { background: var(--abyss); }
 body {
   margin: 0;
   background: var(--water);
@@ -367,6 +368,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
+/* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="home"] [data-view]:not([data-view="home"]),
+html[data-v="suits"] [data-view]:not([data-view="suits"]),
+html[data-v="arms"] [data-view]:not([data-view="arms"]),
+html[data-v="organs"] [data-view]:not([data-view="organs"]),
+html[data-v="world"] [data-view]:not([data-view="world"]),
+html[data-v="beasts"] [data-view]:not([data-view="beasts"]),
+html[data-v="log"] [data-view]:not([data-view="log"]),
+html[data-v="cmd"] [data-view]:not([data-view="cmd"]) { display: none; }
+html[data-v]:not([data-v="home"]) .content { grid-template-columns: minmax(0, 1fr); }
+.tabbar { flex-wrap: nowrap; }
+.tabs { flex-wrap: wrap; }
+.langs { flex: none; }
+.panel p.txt { max-width: 88ch; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.flow { columns: 2; column-gap: 32px; }
+.flow > * { break-inside: avoid; }
+.flow > .bar-sub { break-after: avoid; }
+.flow > .txt, .flow > .kv, .flow > .lead-row { margin-bottom: 10px; }
+.panel .flow > p.txt + p.txt { margin-top: 0; }
+.organs-grid, .beasts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.beasts-grid { gap: 18px 28px; }
+.beasts-grid .beast { align-content: start; padding: 0; border-top: 0; }
+.beasts-grid .beast img { height: 170px; object-fit: contain; }
+#gebira img, #kramer img { height: 170px; object-fit: contain; }
+.hunt { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: center; }
+.tl-list { margin-top: 6px; }
+.timeline { gap: 12px; }
+details > summary.tl-head { cursor: pointer; list-style: none; margin-bottom: 0; }
+details > summary.tl-head::-webkit-details-marker { display: none; }
+details > summary.tl-head::after { content: "+"; margin-left: auto; font: 600 15px/1 var(--mono); color: var(--amber); }
+details[open] > summary.tl-head::after { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.cmds { grid-template-columns: minmax(0, 1fr); }
+.cmds > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 24px; align-content: start; }
+.cmds .bar-sub { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .duo, .organs-grid, .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow { columns: 1; }
+  .hunt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .side { display: none; }
+  .tabbar { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .banner, .banner .gutter:first-child { min-height: 96px; }
+  .beasts-grid .beast img, #gebira img, #kramer img { height: auto; max-height: 170px; }
+}
+.banner .tabbar { min-height: 0; padding-block: 0; }
+.beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.beasts-grid .beast { grid-column: span 2; }
+.beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
+#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ico img { max-width: 100%; }
+.social-band { padding-block: 22px 18px; gap: 12px; }
+@media (max-width: 900px) {
+  .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .beasts-grid .beast:nth-child(n) { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .icons .ico b { font-size: 12px; hyphens: auto; }
+  #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
+  #weapons-table thead { display: none; }
+  #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #weapons-table td { padding: 3px 0; border: 0; }
+}
 </style>
 </head>
 <body>
@@ -385,8 +453,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="gutter tabbar">
     <div class="tabs">
-      <a class="on" href="#top">Главная</a>
-      <a href="#commands">Команды</a>
+      <a class="on" href="#top" data-tab="home">Главная</a>
+      <a href="#suit-stats" data-tab="suits">Костюмы</a>
+      <a href="#weapons-table" data-tab="arms">Оружие</a>
+      <a href="#organs" data-tab="organs">Гены и органы</a>
+      <a href="#righteous" data-tab="world">Мир</a>
+      <a href="#monsters" data-tab="beasts">Существа</a>
+      <a href="#changelog" data-tab="log">Версии</a>
+      <a href="#commands" data-tab="cmd">Команды</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
     </div>
     <nav class="langs" aria-label="Language">
@@ -438,35 +512,17 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#gebira">Гебира</a>
       <a href="#kramer">Прототип Крамера</a>
     </nav>
-    <nav aria-label="Крафт">
-      <h4>Крафт</h4>
-      <a href="#grow">Цепочка выращивания</a>
-      <a href="#materials">Где брать материалы</a>
-    </nav>
-    <nav aria-label="Инструменты">
-      <h4>Инструменты</h4>
-      <a href="#commands">Консольные команды</a>
-      <a href="#alpha">Совместимость</a>
-      <a href="#changelog">Журнал версий</a>
-    </nav>
-    <nav aria-label="Автор">
-      <h4>Автор</h4>
-      <a href="https://t.me/markizio49" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://www.youtube.com/@Markizio49" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://github.com/markizio49" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://x.com/markizio49" target="_blank" rel="noopener">X (Twitter)</a>
-    </nav>
   </aside>
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome">
+      <section class="panel welcome" data-view="home">
         <h1>Добро пожаловать в <span>Biopunk for Barotrauma</span></h1>
         <p>Биопанк на дне Европы: живые костюмы и оружие на инопланетной крови, выращенные конечности, фракция Праведников, охотники за головами и чудовища, которых не видит сонар.</p>
         <p class="ver">Текущая версия мода: <b>0.0.9 alpha</b> · игра <b>1.15.41.0</b></p>
       </section>
 
-      <section class="panel" id="suit">
+      <section class="panel" id="suit" data-view="home">
         <div class="bar-title"><h2>Снаряжение</h2></div>
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Биокостюм</b></a>
@@ -487,7 +543,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="weapons">
+      <section class="panel" id="weapons" data-view="home">
         <div class="bar-title"><h2>Оружие симбионта</h2></div>
         <div class="icons">
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Жало симбионта</b></a>
@@ -505,7 +561,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="grow">
+      <section class="panel" id="grow" data-view="home">
         <div class="bar-title"><h2>Выращивание</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>Мозг таламуса</b><small>выпадает генматериал</small></a>
@@ -521,7 +577,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <div class="trio">
+      <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">Биокостюм</h3>
           <div class="bar-sub"><h3>Характеристики</h3></div>
@@ -566,7 +622,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </section>
       </div>
 
-      <section class="panel" id="weapons-table">
+      <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>Урон и свойства</h2></div>
         <div class="wtab">
           <table>
@@ -601,13 +657,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Рецепты Иглострела и органов-оружия открывает талант <a href="#hunter">охотника за головами</a> «Живое оружие», рецепт Левиафана — «Сверхорганизм». В одиночной игре достаточно, чтобы талант был у любого члена экипажа, в мультиплеере — у того, кто собирает.</p>
       </section>
 
-      <section class="panel" id="bonespike">
+      <section class="panel" id="bonespike" data-view="arms">
         <div class="bar-title"><h2>Костошип</h2></div>
         <p class="txt">Изогнутый костяной клинок на волокнистой рукояти. Пробивает часть брони, а вязкий секрет на лезвии ненадолго замедляет цель. Симбиоз ему не нужен: костошип одинаково бьёт в любых руках.</p>
         <div class="bar-sub"><h3>Обычный фабрикатор</h3></div>
         <p class="txt">2 кальция + 1 органическое волокно + 1 инопланетная кровь → <em>Костошип</em><br><small>30 с · Оружие 35 (рекомендуемый навык)</small></p>
       </section>
 
+      <div class="duo" data-view="organs">
       <section class="panel" id="thalamus-gene">
         <div class="bar-title"><h2>Ген Таламуса</h2></div>
         <p class="txt">Уничтожьте мозг таламуса в заражённом обломке и очистите выпавший материал стабилоцином на исследовательском терминале. Вставьте очищенный ген в спайщик генов и наденьте спайщик через окно здоровья.</p>
@@ -620,8 +677,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Попадается при исследовании неопознанного генетического материала на исследовательском терминале, как и обычные гены. Вставьте его в спайщик генов, и во рту носителя вырастет длинный язык с крючьями.</p>
         <p class="txt">Клавиша атаки (<kbd>R</kbd> по умолчанию) выстреливает языком на 10 м. Он пробивает цель насквозь (до трёх частей тела), наносит рваные раны, кровотечение и контузию, оглушает и 2,5 секунды держит её, подтягивая к носителю. Потом язык сматывается обратно. Перезарядка <b>8 секунд</b>. На голове носителя растёт маленький отросток хаска. LuaCs для этого гена не нужен.</p>
       </section>
+      </div>
 
-      <section class="panel" id="slipsuit">
+      <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>Биогидрокостюм</h2></div>
         <p class="txt">Ванильный гидрокостюм, сросшийся с живой тканью биокостюма: ласты превратились в перепончатые плавники. Баллон не нужен: костюм сам даёт кислород и питается только инопланетной кровью.</p>
         <dl class="kv">
@@ -637,8 +695,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Гидрокостюм + основа биокостюма + 2 инопланетной крови → <em>Биогидрокостюм</em><br><small>60 с · Медицина 40</small></p>
       </section>
 
-      <section class="panel" id="leviathan">
+      <section class="panel" id="leviathan" data-view="suits">
         <div class="bar-title"><h2>Левиафан</h2></div>
+        <div class="flow">
         <div class="lead-row"><img src="img/leviathan_full.webp" alt="Левиафан" width="130" height="278" loading="lazy"><p class="txt">Живой глубоководный костюм в облике бледного безликого человека, выращенный поверх экзокостюма. Вместо топливного стержня в нём бьётся <b>Сердце бездны</b> (около 30 минут на одно), а инопланетная кровь даёт кислород и питает органы-оружие.</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>защита от давления</dd>
@@ -659,21 +718,24 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">3 шипа шипостая + 2 органических волокна + 2 инопланетной крови → <em>Игольный залп</em><br><small>60 с · Оружие 50</small></p>
         <p class="txt">Плавательный пузырь + 2 органических волокна + 2 инопланетной крови → <em>Кислотный плевок</em><br><small>50 с · Оружие 45</small></p>
         <p class="txt">Рецепты Иглострела и органов-оружия открывает талант <a href="#hunter">охотника за головами</a> «Живое оружие», рецепт Левиафана — «Сверхорганизм». В одиночной игре достаточно, чтобы талант был у любого члена экипажа, в мультиплеере — у того, кто собирает.</p>
+        </div>
       </section>
 
-      <section class="panel" id="organs">
+      <section class="panel" id="organs" data-view="organs">
         <div class="bar-title"><h2>Органы и протезы</h2></div>
         <p class="txt">Биопротезы приживаются вместо ампутированной руки или ноги.</p>
         <div class="bar-sub"><h3>Медицинский фабрикатор</h3></div>
+        <div class="organs-grid">
         <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Жаберная маска</b> — Живая маска с жабрами. Позволяет дышать под водой без баллона. От давления не защищает.</p><p class="txt">Плавательный пузырь + 2 органических волокна + инопланетная кровь → <em>Жаберная маска</em><br><small>30 с · Медицина 30</small></p></div></div>
         <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Питательная смесь</b> — 5 минут медленно заживляет раны и ожоги и снижает получаемый от них урон на 15%.</p><p class="txt">Молоко молоха + инопланетная кровь + 2 инопланетного мяса → <em>Питательная смесь</em><br><small>20 с · Медицина 25</small></p></div></div>
         <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Инопланетная биорука</b> — Бьёт в ближнем бою на 25% сильнее, но плохо держит оружие: прицел дрожит.</p><p class="txt">2 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная биорука</em><br><small>45 с · Медицина 40</small></p></div></div>
         <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Инопланетная бионога</b> — Плавание на 20% быстрее, на суше чуть медленнее обычной ноги.</p><p class="txt">3 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная бионога</em><br><small>45 с · Медицина 40</small></p></div></div>
         <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Выращенная рука</b> — Работает как родная, без штрафов.</p><p class="txt">2 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная рука</em><br><small>45 с · Медицина 50</small></p></div></div>
         <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Выращенная нога</b> — Работает как родная, без штрафов.</p><p class="txt">3 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная нога</em><br><small>45 с · Медицина 50</small></p></div></div>
+        </div>
       </section>
 
-      <section class="panel" id="righteous">
+      <section class="panel" id="righteous" data-view="world">
         <div class="bar-title"><h2>Праведники</h2></div>
         <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">Братство учёных и фанатиков биотехнологий, которые выращивают костюмы, органы и конечности. Делят с хозяевами примерно треть аванпостов и враждуют с Культом хаска. Среди них есть торговец и адепты с мелкими поручениями: сдать кровь, принести образцы, очистить станцию от хасков. С репутацией от <b>30</b> они дарят жаберную маску.</p></div>
         <div class="bar-sub"><h3>Контракты</h3></div>
@@ -694,10 +756,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Чтобы видеть на карте, где есть Праведники, поставьте мой отдельный мод <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>.</p>
       </section>
 
-      <section class="panel" id="hunter">
+      <section class="panel" id="hunter" data-view="world">
         <div class="bar-title"><h2>Охотник за головами</h2></div>
         <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">Роль и наёмник, которому платят за чужие головы, будь то люди или чудовища. Стреляет лучше охраны, крепче остальных и приходит со своим оружием.</p></div>
-        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Охотник за головами" width="300" height="927" loading="lazy"><figcaption><b>Охотник за головами</b>лётная куртка и дробовик</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Ищейка" width="300" height="1000" loading="lazy"><figcaption><b>Ищейка</b>разгрузка и пистолет-пулемёт</figcaption></figure></div>
+        <div class="hunt">
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Охотник за головами" width="220" height="700" loading="lazy"><figcaption><b>Охотник за головами</b>лётная куртка и дробовик</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Ищейка" width="245" height="700" loading="lazy"><figcaption><b>Ищейка</b>разгрузка и пистолет-пулемёт</figcaption></figure></div>
+        <div>
         <div class="bar-sub"><h3>Три ветки талантов</h3></div>
         <ul class="dots">
           <li><b>Гроза чудовищ</b> — урон по монстрам, трофеи с туш и плавание</li>
@@ -706,17 +770,22 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </ul>
         <div class="bar-sub"><h3>Как получить</h3></div>
         <p class="txt">В мультиплеере роль выбирается при создании персонажа. В кампании охотников можно нанять на аванпостах, где есть <a href="#righteous">Праведники</a>, при репутации с ними от <b>20</b>.</p>
+        </div>
+        </div>
       </section>
 
-      <section class="panel" id="monsters">
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="bar-title"><h2>Существа</h2></div>
+        <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Скрытень" width="760" height="435" loading="lazy"><h3>Скрытень</h3><div class="tags"><span>130 здоровья</span><span>Сложность от 15</span></div><p class="txt">Чёрный ребристый охотник с руками-серпами. Сонар его не видит. Если ранить, уйдёт в темноту, залечит раны и вернётся.</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Матёрый скрытень" width="760" height="460" loading="lazy"><h3>Матёрый скрытень</h3><div class="tags"><span>320 здоровья</span><span>Сложность от 35</span></div><p class="txt">Старая особь, багровая от возраста: четыре серпа и толстый панцирь. Уже не прячется.</p></div>
         <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="Хаск-скрытень" width="760" height="436" loading="lazy"><h3>Хаск-скрытень</h3><div class="tags"><span>170 здоровья</span><span>Сложность от 15</span></div><p class="txt">Оболочка скрытня, которой управляет хаск. Раны от него могут заразить.</p></div>
         <div class="beast" id="angler"><img src="img/angler.webp" alt="Удильщик" width="1100" height="232" loading="lazy"><h3>Удильщик</h3><div class="tags"><span>350 здоровья</span><span>Сложность от 35</span></div><p class="txt">Приманивает огоньком и не виден на сонаре. Из глотки вылетает вторая пара челюстей и тащит водолаза в пасть; язык можно перерубить.</p></div>
         <div class="beast" id="carrier"><img src="img/carrier.webp" alt="Носитель таламуса" width="1200" height="375" loading="lazy"><h3>Носитель таламуса</h3><div class="tags"><span>1500 здоровья</span><span>Сложность от 35</span></div><p class="txt">Обломок лодки, в котором пророс таламус. Таранит корпус костяным шипом и выпускает клетки. Обшивка держит удар, а мозг на корме нет. На аванпостах на него дают охоту за 3000 марок.</p></div>
+        </div>
       </section>
 
+      <div class="duo" data-view="beasts">
       <section class="panel" id="gebira">
         <div class="bar-title"><h2>Гебира</h2></div>
         <div class="gebira-art"><img src="img/gebira.webp" alt="Гебира" width="1200" height="359" loading="lazy"></div>
@@ -730,12 +799,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Неудачный эксперимент по выращиванию живого снаряжения: бледный костяной череп и плечи, тёмное ребристое тело, длинные ноги-клинки и шипы вдоль хребта. Выносливее химеры хаска (<b>900 здоровья</b>), но хаском не заражает и с хасками не дружит.</p>
         <p class="txt">С туши — инопланетная кровь, неизвестный генматериал. В кампании пока не появляется: <code>spawn KramerPrototype cursor</code>.</p>
       </section>
+      </div>
 
-      <section class="panel" id="changelog">
+      <section class="panel" id="changelog" data-view="log">
         <div class="bar-title"><h2>Хронология обновлений</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>Праведники, охотники за головами и новые чудовища</h3><time datetime="2026-12-30">30.12.2026</time> <span class="cur">текущая</span></div>
+            <details open><summary class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>Праведники, охотники за головами и новые чудовища</h3><time datetime="2026-12-30">30.12.2026</time> <span class="cur">текущая</span></summary>
             <ul class="tl-list">
               <li><span class="k add">Добавлено</span><span>Фракция «Праведники»: адепты и торговец на аванпостах, поручения и семь контрактов.</span></li>
               <li><span class="k add">Добавлено</span><span>Охотник за головами: новая роль с двумя наборами снаряжения и тремя ветками талантов. Охотников можно нанять у Праведников.</span></li>
@@ -746,9 +816,10 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">Изменено</span><span>Новый облик Левиафана, его оружия, Сердца бездны и Прототипа Крамера.</span></li>
               <li><span class="k chg">Изменено</span><span>Рецепты Левиафана, его оружия и Иглострела теперь открывают таланты охотника.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Биогидрокостюм и рецепты оружия</h3><time datetime="2026-11-29">29.11.2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Биогидрокостюм и рецепты оружия</h3><time datetime="2026-11-29">29.11.2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Добавлено</span><span>Биогидрокостюм: тёмно-синий гидрокостюм из живой ткани. Пока сыт кровью, носитель плавает наравне с ползуном.</span></li>
               <li><span class="k add">Добавлено</span><span>Рецепты Жала симбионта и Иглострела в фабрикаторе.</span></li>
@@ -762,17 +833,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">Изменено</span><span>Жало симбионта и Костошип временно отключены, пока дорабатывается их положение в руках.</span></li>
               <li><span class="k chg">Изменено</span><span>Ген блокиратора временно отключён до исправления.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>Новые спрайты оружия</h3><time datetime="2026-11-14">14.11.2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>Новые спрайты оружия</h3><time datetime="2026-11-14">14.11.2026</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">Изменено</span><span>Новые спрайты иглострела, жала симбионта и костошипа в ванильном стиле.</span></li>
               <li><span class="k chg">Изменено</span><span>Новый флакон гена Таламуса, собранный по образцу ванильных генов.</span></li>
               <li><span class="k chg">Изменено</span><span>Хват иглострела подогнан под новый спрайт.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>Костошип, гены и Гебира</h3><time datetime="2026-11-14">14.11.2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>Костошип, гены и Гебира</h3><time datetime="2026-11-14">14.11.2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Добавлено</span><span>Костошип: костяной клинок с рецептом в фабрикаторе.</span></li>
               <li><span class="k add">Добавлено</span><span>Ген Таламуса: убитые носителем враги восстают через 8 секунд и 5 минут сражаются на его стороне.</span></li>
@@ -783,24 +856,27 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k fix">Исправлено</span><span>Союзные NPC больше не атакуют восставших существ.</span></li>
               <li><span class="k fix">Исправлено</span><span>Ошибки LuaCs при воскрешении и выборе целей.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>Служебные обновления</h3><time datetime="2026-10-31">31.10.2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>Служебные обновления</h3><time datetime="2026-10-31">31.10.2026</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">Изменено</span><span>Три технические перезаливки в Workshop: правки манифеста мода и ссылка на вики в описании. Нового контента нет.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>Первая публикация</h3><time datetime="2026-10-31">31.10.2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>Первая публикация</h3><time datetime="2026-10-31">31.10.2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Добавлено</span><span>Биокостюм и цепочка его выращивания из генетического материала таламуса.</span></li>
               <li><span class="k add">Добавлено</span><span>Жало симбионта, Иглострел и игольная железа.</span></li>
             </ul>
+            </details>
           </li>
         </ol>
       </section>
 
-      <section class="panel" id="commands">
+      <section class="panel" id="commands" data-view="cmd">
         <div class="bar-title"><h2>Консольные команды</h2></div>
         <p class="txt">Консоль открывается клавишей <kbd>F3</kbd>. Вместо <code class="inline">inventory</code> можно писать <code class="inline">cursor</code>, тогда предмет появится под курсором.</p>
         <div class="cmds">
@@ -851,7 +927,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
     </div>
 
-    <aside class="col right">
+    <aside class="col right" data-view="home">
       <section class="panel about" id="about">
         <h3 class="panel-title">О моде</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="Шлем и торс Биокостюма: багровая органическая броня" width="128" height="128"></div>
@@ -925,6 +1001,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  function show(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
+    root.dataset.v = v;
+    tabs.forEach(function (a) {
+      var on = a.dataset.tab === v;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.langs a').forEach(function (a) { a.href = a.getAttribute('href').split('#')[0] + (id ? '#' + id : ''); });
+    if (scroll && el) el.scrollIntoView({ behavior: 'auto' });
+  }
+  var fromTab = false;
+  tabs.forEach(function (a) { a.addEventListener('click', function () { fromTab = true; setTimeout(function () { fromTab = false; }, 60); }); });
+  window.addEventListener('hashchange', function () { var t = fromTab; fromTab = false; show(!t); if (t) window.scrollTo({ top: 0, behavior: 'auto' }); });
+  show(!!location.hash);
+})();
 document.querySelectorAll('.copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var code = btn.parentElement.querySelector('code');
