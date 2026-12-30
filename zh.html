@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>if (!location.hash) document.documentElement.dataset.v = "home";</script>
 <style>
 .off{display:inline-block;margin-left:.35em;padding:.05em .45em;border:1px solid #8a6a2a;border-radius:3px;color:#d7b25a;font-size:.72em;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
 .offnote{color:#d7b25a}
@@ -36,7 +37,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--abyss); scroll-behavior: smooth; }
+html { background: var(--abyss); }
 body {
   margin: 0;
   background: var(--water);
@@ -367,6 +368,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
+/* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="home"] [data-view]:not([data-view="home"]),
+html[data-v="suits"] [data-view]:not([data-view="suits"]),
+html[data-v="arms"] [data-view]:not([data-view="arms"]),
+html[data-v="organs"] [data-view]:not([data-view="organs"]),
+html[data-v="world"] [data-view]:not([data-view="world"]),
+html[data-v="beasts"] [data-view]:not([data-view="beasts"]),
+html[data-v="log"] [data-view]:not([data-view="log"]),
+html[data-v="cmd"] [data-view]:not([data-view="cmd"]) { display: none; }
+html[data-v]:not([data-v="home"]) .content { grid-template-columns: minmax(0, 1fr); }
+.tabbar { flex-wrap: nowrap; }
+.tabs { flex-wrap: wrap; }
+.langs { flex: none; }
+.panel p.txt { max-width: 88ch; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.flow { columns: 2; column-gap: 32px; }
+.flow > * { break-inside: avoid; }
+.flow > .bar-sub { break-after: avoid; }
+.flow > .txt, .flow > .kv, .flow > .lead-row { margin-bottom: 10px; }
+.panel .flow > p.txt + p.txt { margin-top: 0; }
+.organs-grid, .beasts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.beasts-grid { gap: 18px 28px; }
+.beasts-grid .beast { align-content: start; padding: 0; border-top: 0; }
+.beasts-grid .beast img { height: 170px; object-fit: contain; }
+#gebira img, #kramer img { height: 170px; object-fit: contain; }
+.hunt { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: center; }
+.tl-list { margin-top: 6px; }
+.timeline { gap: 12px; }
+details > summary.tl-head { cursor: pointer; list-style: none; margin-bottom: 0; }
+details > summary.tl-head::-webkit-details-marker { display: none; }
+details > summary.tl-head::after { content: "+"; margin-left: auto; font: 600 15px/1 var(--mono); color: var(--amber); }
+details[open] > summary.tl-head::after { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.cmds { grid-template-columns: minmax(0, 1fr); }
+.cmds > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 24px; align-content: start; }
+.cmds .bar-sub { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .duo, .organs-grid, .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow { columns: 1; }
+  .hunt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .side { display: none; }
+  .tabbar { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .banner, .banner .gutter:first-child { min-height: 96px; }
+  .beasts-grid .beast img, #gebira img, #kramer img { height: auto; max-height: 170px; }
+}
+.banner .tabbar { min-height: 0; padding-block: 0; }
+.beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.beasts-grid .beast { grid-column: span 2; }
+.beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
+#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ico img { max-width: 100%; }
+.social-band { padding-block: 22px 18px; gap: 12px; }
+@media (max-width: 900px) {
+  .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .beasts-grid .beast:nth-child(n) { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .icons .ico b { font-size: 12px; hyphens: auto; }
+  #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
+  #weapons-table thead { display: none; }
+  #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #weapons-table td { padding: 3px 0; border: 0; }
+}
 </style>
 </head>
 <body>
@@ -388,8 +456,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="gutter tabbar">
     <div class="tabs">
-      <a class="on" href="#top">首页</a>
-      <a href="#commands">指令</a>
+      <a class="on" href="#top" data-tab="home">首页</a>
+      <a href="#suit-stats" data-tab="suits">套装</a>
+      <a href="#weapons-table" data-tab="arms">武器</a>
+      <a href="#organs" data-tab="organs">基因与器官</a>
+      <a href="#righteous" data-tab="world">世界</a>
+      <a href="#monsters" data-tab="beasts">生物</a>
+      <a href="#changelog" data-tab="log">版本</a>
+      <a href="#commands" data-tab="cmd">指令</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
     </div>
     <nav class="langs" aria-label="Language">
@@ -441,35 +515,17 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#gebira">格比拉</a>
       <a href="#kramer">克雷默原型</a>
     </nav>
-    <nav aria-label="制作">
-      <h4>制作</h4>
-      <a href="#grow">培育流程</a>
-      <a href="#materials">材料来源</a>
-    </nav>
-    <nav aria-label="工具">
-      <h4>工具</h4>
-      <a href="#commands">控制台指令</a>
-      <a href="#alpha">兼容性</a>
-      <a href="#changelog">更新日志</a>
-    </nav>
-    <nav aria-label="作者">
-      <h4>作者</h4>
-      <a href="https://t.me/markizio49" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://www.youtube.com/@Markizio49" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://github.com/markizio49" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://x.com/markizio49" target="_blank" rel="noopener">X (Twitter)</a>
-    </nav>
   </aside>
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome">
+      <section class="panel welcome" data-view="home">
         <h1>欢迎来到 <span>Biopunk for Barotrauma</span></h1>
         <p>木卫二深海的生物朋克：以异星血浆为食的活体服装与武器、培育的肢体、正义者派系、赏金猎人，以及声呐看不见的怪物。</p>
         <p class="ver">当前模组版本： <b>0.0.9 alpha</b> · 游戏 <b>1.15.41.0</b></p>
       </section>
 
-      <section class="panel" id="suit">
+      <section class="panel" id="suit" data-view="home">
         <div class="bar-title"><h2>装备</h2></div>
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>生物服</b></a>
@@ -490,7 +546,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="weapons">
+      <section class="panel" id="weapons" data-view="home">
         <div class="bar-title"><h2>共生武器</h2></div>
         <div class="icons">
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>共生毒刺</b></a>
@@ -508,7 +564,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="grow">
+      <section class="panel" id="grow" data-view="home">
         <div class="bar-title"><h2>培育</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>丘脑核心</b><small>掉落遗传物质</small></a>
@@ -524,7 +580,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <div class="trio">
+      <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">生物服</h3>
           <div class="bar-sub"><h3>属性</h3></div>
@@ -569,7 +625,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </section>
       </div>
 
-      <section class="panel" id="weapons-table">
+      <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>伤害与特性</h2></div>
         <div class="wtab">
           <table>
@@ -604,13 +660,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">针刺枪和器官武器的配方由<a href="#hunter">赏金猎人</a>天赋“活体武器”解锁，利维坦的配方由“超级生物”解锁。单人模式中任意船员拥有该天赋即可，多人模式中必须是制作者本人。</p>
       </section>
 
-      <section class="panel" id="bonespike">
+      <section class="panel" id="bonespike" data-view="arms">
         <div class="bar-title"><h2>骨棘刃</h2></div>
         <p class="txt">活体近战刀刃，可部分穿透护甲并短暂减缓目标。不需要装备生物服。</p>
         <div class="bar-sub"><h3>加工台</h3></div>
         <p class="txt">2 份钙 + 1 份有机纤维 + 1 份异星血浆 → <em>骨棘刃</em><br><small>30 秒 · 建议武器技能 35</small></p>
       </section>
 
+      <div class="duo" data-view="organs">
       <section class="panel" id="thalamus-gene">
         <div class="bar-title"><h2>丘脑基因</h2></div>
         <p class="txt">在受感染的沉船中摧毁丘脑核心，在研究台上用疗素提纯掉落的遗传物质。把提纯后的基因放入基因拼接器，然后在健康界面装备拼接器。</p>
@@ -623,8 +680,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">与普通基因一样，在研究站研究未鉴定的遗传物质时有机会获得。将它装入基因拼接器后，携带者口中会长出一条带钩的长舌。</p>
         <p class="txt">按攻击键（默认 <kbd>R</kbd>）向前射出舌头，射程 10 米。舌头会贯穿目标（最多三个部位），造成撕裂伤、出血和脑震荡，击晕目标并拖住 2.5 秒、拉向携带者，然后收回。冷却时间 <b>8 秒</b>。携带者头上会长出一根小画皮触须。该基因不需要 LuaCs。</p>
       </section>
+      </div>
 
-      <section class="panel" id="slipsuit">
+      <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>生物潜水服</h2></div>
         <p class="txt">与生物服活体组织融合的原版潜水服：脚蹼长成了带蹼的鳍。无需氧气瓶：潜水服自行供氧，只以外星血液为食。</p>
         <dl class="kv">
@@ -640,8 +698,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">潜水服 + 生物服基底 + 2 异星血浆 → <em>生物潜水服</em><br><small>60 秒 · 医疗 40</small></p>
       </section>
 
-      <section class="panel" id="leviathan">
+      <section class="panel" id="leviathan" data-view="suits">
         <div class="bar-title"><h2>利维坦</h2></div>
+        <div class="flow">
         <div class="lead-row"><img src="img/leviathan_full.webp" alt="利维坦" width="130" height="278" loading="lazy"><p class="txt">形如苍白无面人的深海活体服，在外骨骼上培育而成。原本放燃料棒的位置跳动着一颗<b>深渊之心</b>（每颗约 30 分钟），异星血浆提供氧气并为器官武器供能。</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>抗压深度</dd>
@@ -662,21 +721,24 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">3 脊刺之刺 + 2 有机纤维 + 2 异星血浆 → <em>针雨</em><br><small>60 秒 · 武器 50</small></p>
         <p class="txt">鱼鳔 + 2 有机纤维 + 2 异星血浆 → <em>酸液喷吐</em><br><small>50 秒 · 武器 45</small></p>
         <p class="txt">针刺枪和器官武器的配方由<a href="#hunter">赏金猎人</a>天赋“活体武器”解锁，利维坦的配方由“超级生物”解锁。单人模式中任意船员拥有该天赋即可，多人模式中必须是制作者本人。</p>
+        </div>
       </section>
 
-      <section class="panel" id="organs">
+      <section class="panel" id="organs" data-view="organs">
         <div class="bar-title"><h2>器官与义肢</h2></div>
         <p class="txt">生物义肢可移植到截肢的手臂或腿上。</p>
         <div class="bar-sub"><h3>医疗加工台</h3></div>
+        <div class="organs-grid">
         <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>鳃面罩</b>：带鳃的活体面罩。无需氧气瓶即可在水下呼吸，不能抵御水压。</p><p class="txt">鱼鳔 + 2 有机纤维 + 异星血浆 → <em>鳃面罩</em><br><small>30 秒 · 医疗 30</small></p></div></div>
         <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>营养混合物</b>：5 分钟内缓慢治愈创伤和烧伤，并使其伤害降低 15%。</p><p class="txt">莫洛克奶 + 异星血浆 + 2 异星肉 → <em>营养混合物</em><br><small>20 秒 · 医疗 25</small></p></div></div>
         <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>异星生物手臂</b>：近战伤害提高 25%，但持枪不稳：瞄准会晃动。</p><p class="txt">2 异星肉 + 2 钙 + 异星血浆 → <em>异星生物手臂</em><br><small>45 秒 · 医疗 40</small></p></div></div>
         <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>异星生物腿</b>：游泳速度提高 20%，在陆地上比正常腿稍慢。</p><p class="txt">3 异星肉 + 2 钙 + 异星血浆 → <em>异星生物腿</em><br><small>45 秒 · 医疗 40</small></p></div></div>
         <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>培育手臂</b>：与原来的手臂一样使用，没有惩罚。</p><p class="txt">2 人肉 + 2 钙 + 血袋 → <em>培育手臂</em><br><small>45 秒 · 医疗 50</small></p></div></div>
         <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>培育腿</b>：与原来的腿一样使用，没有惩罚。</p><p class="txt">3 人肉 + 2 钙 + 血袋 → <em>培育腿</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+        </div>
       </section>
 
-      <section class="panel" id="righteous">
+      <section class="panel" id="righteous" data-view="world">
         <div class="bar-title"><h2>正义者</h2></div>
         <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">由生物技术学者和狂热者组成的兄弟会，培育服装、器官和肢体。他们出现在约三分之一的前哨站，与画皮教会为敌。其中有商人，也有发布小委托的信徒：献血、带来样本、清除站内的画皮。声望达到 <b>30</b> 时，他们会赠送一副鳃面罩。</p></div>
         <div class="bar-sub"><h3>合约</h3></div>
@@ -697,10 +759,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">想在地图上看到哪里有正义者，可以安装我的另一个模组 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>。</p>
       </section>
 
-      <section class="panel" id="hunter">
+      <section class="panel" id="hunter" data-view="world">
         <div class="bar-title"><h2>赏金猎人</h2></div>
         <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">既是职业，也是可雇佣的佣兵，靠取人或怪物的首级领赏。枪法胜过安保人员，比其他人更结实，并自带武器。</p></div>
-        <div class="kits"><figure><img src="img/hunter_a.webp" alt="赏金猎人" width="300" height="927" loading="lazy"><figcaption><b>赏金猎人</b>飞行夹克与霰弹枪</figcaption></figure><figure><img src="img/hunter_b.webp" alt="追猎者" width="300" height="1000" loading="lazy"><figcaption><b>追猎者</b>战术背心与冲锋枪</figcaption></figure></div>
+        <div class="hunt">
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="赏金猎人" width="220" height="700" loading="lazy"><figcaption><b>赏金猎人</b>飞行夹克与霰弹枪</figcaption></figure><figure><img src="img/hunter_b.webp" alt="追猎者" width="245" height="700" loading="lazy"><figcaption><b>追猎者</b>战术背心与冲锋枪</figcaption></figure></div>
+        <div>
         <div class="bar-sub"><h3>三条天赋分支</h3></div>
         <ul class="dots">
           <li><b>屠兽者</b>：对怪物的伤害、尸体战利品和游泳</li>
@@ -709,17 +773,22 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </ul>
         <div class="bar-sub"><h3>如何获得</h3></div>
         <p class="txt">多人模式中在创建角色时选择该职业。战役中，可在有<a href="#righteous">正义者</a>的前哨站雇佣猎人，需要与他们的声望达到 <b>20</b>。</p>
+        </div>
+        </div>
       </section>
 
-      <section class="panel" id="monsters">
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="bar-title"><h2>生物</h2></div>
+        <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="潜伏者" width="760" height="435" loading="lazy"><h3>潜伏者</h3><div class="tags"><span>130 生命值</span><span>最低难度 15</span></div><p class="txt">长有镰刀状手臂的黑色棱纹猎手。声呐无法发现它。受伤后它会遁入黑暗，愈合后再度归来。</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="年长潜伏者" width="760" height="460" loading="lazy"><h3>年长潜伏者</h3><div class="tags"><span>320 生命值</span><span>最低难度 35</span></div><p class="txt">因年老而变得深红的个体：四把镰刀，厚重的外壳。它已不再躲藏。</p></div>
         <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="画皮潜伏者" width="760" height="436" loading="lazy"><h3>画皮潜伏者</h3><div class="tags"><span>170 生命值</span><span>最低难度 15</span></div><p class="txt">被画皮操控的潜伏者躯壳。它造成的伤口可能会感染。</p></div>
         <div class="beast" id="angler"><img src="img/angler.webp" alt="诱光鱼" width="1100" height="232" loading="lazy"><h3>诱光鱼</h3><div class="tags"><span>350 生命值</span><span>最低难度 35</span></div><p class="txt">用光点引诱猎物，声呐看不见它。第二副颌会从喉咙中弹出，把潜水员拖入口中；舌头可以被砍断。</p></div>
         <div class="beast" id="carrier"><img src="img/carrier.webp" alt="丘脑载体" width="1200" height="375" loading="lazy"><h3>丘脑载体</h3><div class="tags"><span>1500 生命值</span><span>最低难度 35</span></div><p class="txt">被丘脑长满的漂流残骸。它用骨刺撞击船体并释放细胞。外壳十分坚固，但尾部的大脑很脆弱。前哨站提供 3000 马克的猎杀任务。</p></div>
+        </div>
       </section>
 
+      <div class="duo" data-view="beasts">
       <section class="panel" id="gebira">
         <div class="bar-title"><h2>格比拉</h2></div>
         <div class="gebira-art"><img src="img/gebira.webp" alt="格比拉" width="1200" height="359" loading="lazy"></div>
@@ -733,12 +802,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">培育活体装备的失败实验：苍白的骨质头骨与肩部、深色带棱纹的身体、刀刃般的长腿和脊背上的尖刺。比画皮奇美拉更耐打（<b>生命值 900</b>），但不会传播画皮感染，也不与画皮为友。</p>
         <p class="txt">它的尸体可以取得异星血浆、未研究的遗传物质。目前不会在战役中出现：<code>spawn KramerPrototype cursor</code>。</p>
       </section>
+      </div>
 
-      <section class="panel" id="changelog">
+      <section class="panel" id="changelog" data-view="log">
         <div class="bar-title"><h2>更新时间线</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>正义者、赏金猎人与新怪物</h3><time datetime="2026-12-30">2026-12-30</time> <span class="cur">当前版本</span></div>
+            <details open><summary class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>正义者、赏金猎人与新怪物</h3><time datetime="2026-12-30">2026-12-30</time> <span class="cur">当前版本</span></summary>
             <ul class="tl-list">
               <li><span class="k add">新增</span><span>正义者派系：前哨站中的信徒与商人、小委托和七份合约。</span></li>
               <li><span class="k add">新增</span><span>赏金猎人：拥有两套装备和三条天赋分支的新职业。可从正义者处雇佣。</span></li>
@@ -749,9 +819,10 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">调整</span><span>利维坦及其武器、深渊之心和克雷默原型换上新外观。</span></li>
               <li><span class="k chg">调整</span><span>利维坦、其武器和针刺枪的配方现在由猎人天赋解锁。</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>生物潜水服与武器配方</h3><time datetime="2026-11-29">2026-11-29</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>生物潜水服与武器配方</h3><time datetime="2026-11-29">2026-11-29</time></summary>
             <ul class="tl-list">
               <li><span class="k add">新增</span><span>生物潜水服：由活体组织构成的深蓝色潜水服。以血液喂饱时，穿戴者游得和爬行者一样快。</span></li>
               <li><span class="k add">新增</span><span>共生毒刺和针刺枪的加工台配方。</span></li>
@@ -765,17 +836,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">调整</span><span>共生毒刺和骨棘刃暂时停用，正在重做持握位置。</span></li>
               <li><span class="k chg">调整</span><span>钩舌兽基因暂时停用，等待修复。</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>新的武器贴图</h3><time datetime="2026-11-14">2026-11-14</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>新的武器贴图</h3><time datetime="2026-11-14">2026-11-14</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">改动</span><span>针刺枪、共生毒刺和骨棘刃换上了原版风格的新贴图。</span></li>
               <li><span class="k chg">改动</span><span>丘脑基因瓶改为与原版基因一致的样式。</span></li>
               <li><span class="k chg">改动</span><span>针刺枪的握持位置已按新贴图调整。</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>骨棘刃、基因与格比拉</h3><time datetime="2026-11-14">2026-11-14</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>骨棘刃、基因与格比拉</h3><time datetime="2026-11-14">2026-11-14</time></summary>
             <ul class="tl-list">
               <li><span class="k add">新增</span><span>骨棘刃：可在制造机中制作的骨质利刃。</span></li>
               <li><span class="k add">新增</span><span>丘脑基因：被携带者击杀的敌人会在 8 秒后复活，并为其作战 5 分钟。</span></li>
@@ -786,24 +859,27 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k fix">修复</span><span>友方 NPC 不再攻击被复活的生物。</span></li>
               <li><span class="k fix">修复</span><span>修复复活和目标选择时的 LuaCs 错误。</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>维护更新</h3><time datetime="2026-10-31">2026-10-31</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>维护更新</h3><time datetime="2026-10-31">2026-10-31</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">改动</span><span>三次创意工坊技术性重新上传：修正模组清单，并在简介中加入维基链接。没有新内容。</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>首次发布</h3><time datetime="2026-10-31">2026-10-31</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>首次发布</h3><time datetime="2026-10-31">2026-10-31</time></summary>
             <ul class="tl-list">
               <li><span class="k add">新增</span><span>生物服及其以丘脑遗传物质为起点的培育链。</span></li>
               <li><span class="k add">新增</span><span>共生毒刺、针刺枪和针腺。</span></li>
             </ul>
+            </details>
           </li>
         </ol>
       </section>
 
-      <section class="panel" id="commands">
+      <section class="panel" id="commands" data-view="cmd">
         <div class="bar-title"><h2>控制台指令</h2></div>
         <p class="txt">按 <kbd>F3</kbd>打开控制台。把 <code class="inline">inventory</code> 换成 <code class="inline">cursor</code>，物品就会出现在光标处。</p>
         <div class="cmds">
@@ -854,7 +930,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
     </div>
 
-    <aside class="col right">
+    <aside class="col right" data-view="home">
       <section class="panel about" id="about">
         <h3 class="panel-title">关于模组</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="生物服头盔和躯干：深红色的有机装甲" width="128" height="128"></div>
@@ -928,6 +1004,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  function show(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
+    root.dataset.v = v;
+    tabs.forEach(function (a) {
+      var on = a.dataset.tab === v;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.langs a').forEach(function (a) { a.href = a.getAttribute('href').split('#')[0] + (id ? '#' + id : ''); });
+    if (scroll && el) el.scrollIntoView({ behavior: 'auto' });
+  }
+  var fromTab = false;
+  tabs.forEach(function (a) { a.addEventListener('click', function () { fromTab = true; setTimeout(function () { fromTab = false; }, 60); }); });
+  window.addEventListener('hashchange', function () { var t = fromTab; fromTab = false; show(!t); if (t) window.scrollTo({ top: 0, behavior: 'auto' }); });
+  show(!!location.hash);
+})();
 document.querySelectorAll('.copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var code = btn.parentElement.querySelector('code');

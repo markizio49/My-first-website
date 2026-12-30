@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>if (!location.hash) document.documentElement.dataset.v = "home";</script>
 <style>
 .off{display:inline-block;margin-left:.35em;padding:.05em .45em;border:1px solid #8a6a2a;border-radius:3px;color:#d7b25a;font-size:.72em;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
 .offnote{color:#d7b25a}
@@ -36,7 +37,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--abyss); scroll-behavior: smooth; }
+html { background: var(--abyss); }
 body {
   margin: 0;
   background: var(--water);
@@ -367,6 +368,73 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ img { justify-self: center; max-width: 72px; max-height: 88px; width: auto; height: auto; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
+/* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="home"] [data-view]:not([data-view="home"]),
+html[data-v="suits"] [data-view]:not([data-view="suits"]),
+html[data-v="arms"] [data-view]:not([data-view="arms"]),
+html[data-v="organs"] [data-view]:not([data-view="organs"]),
+html[data-v="world"] [data-view]:not([data-view="world"]),
+html[data-v="beasts"] [data-view]:not([data-view="beasts"]),
+html[data-v="log"] [data-view]:not([data-view="log"]),
+html[data-v="cmd"] [data-view]:not([data-view="cmd"]) { display: none; }
+html[data-v]:not([data-v="home"]) .content { grid-template-columns: minmax(0, 1fr); }
+.tabbar { flex-wrap: nowrap; }
+.tabs { flex-wrap: wrap; }
+.langs { flex: none; }
+.panel p.txt { max-width: 88ch; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.flow { columns: 2; column-gap: 32px; }
+.flow > * { break-inside: avoid; }
+.flow > .bar-sub { break-after: avoid; }
+.flow > .txt, .flow > .kv, .flow > .lead-row { margin-bottom: 10px; }
+.panel .flow > p.txt + p.txt { margin-top: 0; }
+.organs-grid, .beasts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.beasts-grid { gap: 18px 28px; }
+.beasts-grid .beast { align-content: start; padding: 0; border-top: 0; }
+.beasts-grid .beast img { height: 170px; object-fit: contain; }
+#gebira img, #kramer img { height: 170px; object-fit: contain; }
+.hunt { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: center; }
+.tl-list { margin-top: 6px; }
+.timeline { gap: 12px; }
+details > summary.tl-head { cursor: pointer; list-style: none; margin-bottom: 0; }
+details > summary.tl-head::-webkit-details-marker { display: none; }
+details > summary.tl-head::after { content: "+"; margin-left: auto; font: 600 15px/1 var(--mono); color: var(--amber); }
+details[open] > summary.tl-head::after { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.cmds { grid-template-columns: minmax(0, 1fr); }
+.cmds > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 24px; align-content: start; }
+.cmds .bar-sub { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .duo, .organs-grid, .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow { columns: 1; }
+  .hunt { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .side { display: none; }
+  .tabbar { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .banner, .banner .gutter:first-child { min-height: 96px; }
+  .beasts-grid .beast img, #gebira img, #kramer img { height: auto; max-height: 170px; }
+}
+.banner .tabbar { min-height: 0; padding-block: 0; }
+.beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.beasts-grid .beast { grid-column: span 2; }
+.beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
+#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ico img { max-width: 100%; }
+.social-band { padding-block: 22px 18px; gap: 12px; }
+@media (max-width: 900px) {
+  .beasts-grid { grid-template-columns: minmax(0, 1fr); }
+  .beasts-grid .beast:nth-child(n) { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .icons .ico b { font-size: 12px; hyphens: auto; }
+  #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
+  #weapons-table thead { display: none; }
+  #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  #weapons-table td { padding: 3px 0; border: 0; }
+}
 </style>
 </head>
 <body>
@@ -385,8 +453,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
   </div>
   <div class="gutter tabbar">
     <div class="tabs">
-      <a class="on" href="#top">Main page</a>
-      <a href="#commands">Commands</a>
+      <a class="on" href="#top" data-tab="home">Main page</a>
+      <a href="#suit-stats" data-tab="suits">Suits</a>
+      <a href="#weapons-table" data-tab="arms">Weapons</a>
+      <a href="#organs" data-tab="organs">Genes and organs</a>
+      <a href="#righteous" data-tab="world">World</a>
+      <a href="#monsters" data-tab="beasts">Creatures</a>
+      <a href="#changelog" data-tab="log">Versions</a>
+      <a href="#commands" data-tab="cmd">Commands</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
     </div>
     <nav class="langs" aria-label="Language">
@@ -438,35 +512,17 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       <a href="#gebira">Gebira</a>
       <a href="#kramer">Kramer Prototype</a>
     </nav>
-    <nav aria-label="Crafting">
-      <h4>Crafting</h4>
-      <a href="#grow">Growth chain</a>
-      <a href="#materials">Where to get materials</a>
-    </nav>
-    <nav aria-label="Tools">
-      <h4>Tools</h4>
-      <a href="#commands">Console commands</a>
-      <a href="#alpha">Compatibility</a>
-      <a href="#changelog">Changelog</a>
-    </nav>
-    <nav aria-label="Author">
-      <h4>Author</h4>
-      <a href="https://t.me/markizio49" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://www.youtube.com/@Markizio49" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://github.com/markizio49" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://x.com/markizio49" target="_blank" rel="noopener">X (Twitter)</a>
-    </nav>
   </aside>
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome">
+      <section class="panel welcome" data-view="home">
         <h1>Welcome to <span>Biopunk for Barotrauma</span></h1>
         <p>Biopunk at the bottom of Europa: living suits and weapons fed on alien blood, grown limbs, the Righteous faction, bounty hunters, and monsters that sonar cannot see.</p>
         <p class="ver">Current mod version: <b>0.0.9 alpha</b> · game <b>1.15.41.0</b></p>
       </section>
 
-      <section class="panel" id="suit">
+      <section class="panel" id="suit" data-view="home">
         <div class="bar-title"><h2>Gear</h2></div>
         <div class="icons">
           <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Biosuit</b></a>
@@ -487,7 +543,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="weapons">
+      <section class="panel" id="weapons" data-view="home">
         <div class="bar-title"><h2>Symbiote weapons</h2></div>
         <div class="icons">
           <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Symbiote Stinger</b></a>
@@ -505,7 +561,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <section class="panel" id="grow">
+      <section class="panel" id="grow" data-view="home">
         <div class="bar-title"><h2>Growing</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>Thalamus Brain</b><small>drops genetic material</small></a>
@@ -521,7 +577,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </div>
       </section>
 
-      <div class="trio">
+      <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">Biosuit</h3>
           <div class="bar-sub"><h3>Stats</h3></div>
@@ -566,7 +622,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </section>
       </div>
 
-      <section class="panel" id="weapons-table">
+      <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>Damage and properties</h2></div>
         <div class="wtab">
           <table>
@@ -601,13 +657,14 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">The Needler and organ weapon recipes are unlocked by the <a href="#hunter">Bounty Hunter</a> talent Living Weapon, the Leviathan recipe by Superorganism. In single player anyone in the crew can have the talent; in multiplayer it must be the person crafting.</p>
       </section>
 
-      <section class="panel" id="bonespike">
+      <section class="panel" id="bonespike" data-view="arms">
         <div class="bar-title"><h2>Bonespike</h2></div>
         <p class="txt">A living melee blade that partially penetrates armor and briefly slows the target. It works without a Biosuit.</p>
         <div class="bar-sub"><h3>Fabricator</h3></div>
         <p class="txt">2 Calcium + 1 Organic Fiber + 1 Alien Blood → <em>Bonespike</em><br><small>30 s · Weapons 35 recommended</small></p>
       </section>
 
+      <div class="duo" data-view="organs">
       <section class="panel" id="thalamus-gene">
         <div class="bar-title"><h2>Thalamus Gene</h2></div>
         <p class="txt">Destroy a Thalamus Brain in an infested wreck and refine the material it drops with stabilozine at a Research Station. Insert the refined gene into a Gene Splicer and equip the splicer in the health interface.</p>
@@ -620,8 +677,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Found when researching unidentified genetic material at a research station, like the regular genes. Load it into a gene splicer and the carrier grows a long, barbed tongue.</p>
         <p class="txt">The attack key (<kbd>R</kbd> by default) shoots the tongue up to 10 m. It pierces the target (up to three limbs), causes lacerations, bleeding and concussion, stuns it and holds it for 2.5 seconds, dragging it towards the carrier, then reels back. Cooldown: <b>8 seconds</b>. A small husk appendage grows on the carrier’s head. This gene does not need LuaCs.</p>
       </section>
+      </div>
 
-      <section class="panel" id="slipsuit">
+      <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>Bio-Slipsuit</h2></div>
         <p class="txt">A vanilla slipsuit fused with living biosuit tissue: its flippers have grown into webbed fins. No oxygen tank needed: the suit supplies oxygen itself and feeds only on alien blood.</p>
         <dl class="kv">
@@ -637,8 +695,9 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">Slipsuit + Biosuit Base + 2 Alien Blood → <em>Bio-Slipsuit</em><br><small>60 s · Medical 40</small></p>
       </section>
 
-      <section class="panel" id="leviathan">
+      <section class="panel" id="leviathan" data-view="suits">
         <div class="bar-title"><h2>Leviathan</h2></div>
+        <div class="flow">
         <div class="lead-row"><img src="img/leviathan_full.webp" alt="Leviathan" width="130" height="278" loading="lazy"><p class="txt">A living deep-sea suit in the shape of a pale, faceless man, grown over an exosuit. An <b>Abyssal Heart</b> beats where the fuel rod would go (about 30 minutes each), and alien blood provides oxygen and feeds its organ weapons.</p></div>
         <dl class="kv">
           <dt>7500</dt><dd>pressure protection</dd>
@@ -659,21 +718,24 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">3 Spineling Spikes + 2 Organic Fiber + 2 Alien Blood → <em>Needle Volley</em><br><small>60 s · Weapons 50</small></p>
         <p class="txt">Swim Bladder + 2 Organic Fiber + 2 Alien Blood → <em>Acid Spit</em><br><small>50 s · Weapons 45</small></p>
         <p class="txt">The Needler and organ weapon recipes are unlocked by the <a href="#hunter">Bounty Hunter</a> talent Living Weapon, the Leviathan recipe by Superorganism. In single player anyone in the crew can have the talent; in multiplayer it must be the person crafting.</p>
+        </div>
       </section>
 
-      <section class="panel" id="organs">
+      <section class="panel" id="organs" data-view="organs">
         <div class="bar-title"><h2>Organs and prosthetics</h2></div>
         <p class="txt">Bioprosthetics graft on in place of an amputated arm or leg.</p>
         <div class="bar-sub"><h3>Medical Fabricator</h3></div>
+        <div class="organs-grid">
         <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Gill Mask</b> — A living mask with gills. Lets you breathe underwater without a tank. Does not protect against pressure.</p><p class="txt">Swim Bladder + 2 Organic Fiber + Alien Blood → <em>Gill Mask</em><br><small>30 s · Medical 30</small></p></div></div>
         <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Nutrient Mix</b> — For 5 minutes it slowly heals wounds and burns and reduces damage from them by 15%.</p><p class="txt">Moloch Milk + Alien Blood + 2 Alien Meat → <em>Nutrient Mix</em><br><small>20 s · Medical 25</small></p></div></div>
         <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Alien Bio-Arm</b> — Hits 25% harder in melee, but holds weapons poorly: aiming wobbles.</p><p class="txt">2 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Arm</em><br><small>45 s · Medical 40</small></p></div></div>
         <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Alien Bio-Leg</b> — Swims 20% faster, walks slightly slower than a natural leg.</p><p class="txt">3 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Leg</em><br><small>45 s · Medical 40</small></p></div></div>
         <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Grown Arm</b> — Works like the original, with no penalties.</p><p class="txt">2 Human Meat + 2 Calcium + Blood Pack → <em>Grown Arm</em><br><small>45 s · Medical 50</small></p></div></div>
         <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Grown Leg</b> — Works like the original, with no penalties.</p><p class="txt">3 Human Meat + 2 Calcium + Blood Pack → <em>Grown Leg</em><br><small>45 s · Medical 50</small></p></div></div>
+        </div>
       </section>
 
-      <section class="panel" id="righteous">
+      <section class="panel" id="righteous" data-view="world">
         <div class="bar-title"><h2>The Righteous</h2></div>
         <div class="lead-row"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"><p class="txt">A brotherhood of biotech scholars and zealots who grow suits, organs and limbs. They share about a third of outposts with the owners and feud with the Church of Husk. They have a merchant, and adepts with small errands: donate blood, bring samples, clear husks from the station. At reputation <b>30</b> they give you a Gill Mask.</p></div>
         <div class="bar-sub"><h3>Contracts</h3></div>
@@ -694,10 +756,12 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">To see on the map where the Righteous are, install my separate mod <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866371378" target="_blank" rel="noopener">Factions Interface</a>.</p>
       </section>
 
-      <section class="panel" id="hunter">
+      <section class="panel" id="hunter" data-view="world">
         <div class="bar-title"><h2>Bounty Hunter</h2></div>
         <div class="lead-row"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"><p class="txt">A role and a hireable mercenary paid for heads, human or monster. Shoots better than security, is tougher than the rest, and brings his own gun.</p></div>
-        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Bounty Hunter" width="300" height="927" loading="lazy"><figcaption><b>Bounty Hunter</b>flight jacket and shotgun</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Bloodhound" width="300" height="1000" loading="lazy"><figcaption><b>Bloodhound</b>tactical vest and SMG</figcaption></figure></div>
+        <div class="hunt">
+        <div class="kits"><figure><img src="img/hunter_a.webp" alt="Bounty Hunter" width="220" height="700" loading="lazy"><figcaption><b>Bounty Hunter</b>flight jacket and shotgun</figcaption></figure><figure><img src="img/hunter_b.webp" alt="Bloodhound" width="245" height="700" loading="lazy"><figcaption><b>Bloodhound</b>tactical vest and SMG</figcaption></figure></div>
+        <div>
         <div class="bar-sub"><h3>Three talent branches</h3></div>
         <ul class="dots">
           <li><b>Beast Slayer</b> — damage to monsters, trophies from carcasses, and swimming</li>
@@ -706,17 +770,22 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         </ul>
         <div class="bar-sub"><h3>How to get one</h3></div>
         <p class="txt">In multiplayer, pick the role when creating a character. In the campaign, hunters can be hired at outposts where <a href="#righteous">the Righteous</a> are present, once your reputation with them reaches <b>20</b>.</p>
+        </div>
+        </div>
       </section>
 
-      <section class="panel" id="monsters">
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="bar-title"><h2>Creatures</h2></div>
+        <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Lurker" width="760" height="435" loading="lazy"><h3>Lurker</h3><div class="tags"><span>130 health</span><span>Difficulty from 15</span></div><p class="txt">A black, ribbed hunter with scythe arms. Sonar cannot see it. Wound it and it slips into the dark, heals, and comes back.</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Elder Lurker" width="760" height="460" loading="lazy"><h3>Elder Lurker</h3><div class="tags"><span>320 health</span><span>Difficulty from 35</span></div><p class="txt">An old specimen, crimson with age: four scythes and a thick shell. It no longer bothers to hide.</p></div>
         <div class="beast" id="lurker-husk"><img src="img/lurker_husk.webp" alt="Husked Lurker" width="760" height="436" loading="lazy"><h3>Husked Lurker</h3><div class="tags"><span>170 health</span><span>Difficulty from 15</span></div><p class="txt">The shell of a lurker, driven by a husk. Its wounds can infect.</p></div>
         <div class="beast" id="angler"><img src="img/angler.webp" alt="Lurefish" width="1100" height="232" loading="lazy"><h3>Lurefish</h3><div class="tags"><span>350 health</span><span>Difficulty from 35</span></div><p class="txt">Lures you with a light and stays off the sonar. A second pair of jaws shoots from its throat to drag divers in; the tongue can be cut.</p></div>
         <div class="beast" id="carrier"><img src="img/carrier.webp" alt="Thalamus Carrier" width="1200" height="375" loading="lazy"><h3>Thalamus Carrier</h3><div class="tags"><span>1500 health</span><span>Difficulty from 35</span></div><p class="txt">A drifting wreck with a thalamus grown through it. It rams hulls with a bone spike and releases cells. The plating shrugs off hits; the brain at the stern does not. Outposts offer a 3000 mk hunt for it.</p></div>
+        </div>
       </section>
 
+      <div class="duo" data-view="beasts">
       <section class="panel" id="gebira">
         <div class="bar-title"><h2>Gebira</h2></div>
         <div class="gebira-art"><img src="img/gebira.webp" alt="Gebira" width="1200" height="359" loading="lazy"></div>
@@ -730,12 +799,13 @@ footer { border-top: 1px solid var(--line); background: #060304; }
         <p class="txt">A failed experiment in growing living gear: a pale bony skull and shoulders, a dark ribbed body, long blade-like legs and spikes along its spine. Tougher than a husk chimera (<b>900 health</b>), but it doesn't carry the husk infection and isn't friendly with husks.</p>
         <p class="txt">Its carcass yields alien blood, unresearched genetic material. It doesn't appear in the campaign yet: <code>spawn KramerPrototype cursor</code>.</p>
       </section>
+      </div>
 
-      <section class="panel" id="changelog">
+      <section class="panel" id="changelog" data-view="log">
         <div class="bar-title"><h2>Update timeline</h2></div>
         <ol class="timeline">
           <li class="now">
-            <div class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>The Righteous, bounty hunters and new monsters</h3><time datetime="2026-12-30">30 Dec 2026</time> <span class="cur">current</span></div>
+            <details open><summary class="tl-head"><span class="ver-tag">0.0.9 alpha</span><h3>The Righteous, bounty hunters and new monsters</h3><time datetime="2026-12-30">30 Dec 2026</time> <span class="cur">current</span></summary>
             <ul class="tl-list">
               <li><span class="k add">Added</span><span>The Righteous faction: adepts and a merchant at outposts, errands and seven contracts.</span></li>
               <li><span class="k add">Added</span><span>Bounty Hunter: a new role with two loadouts and three talent branches. Hunters can be hired from the Righteous.</span></li>
@@ -746,9 +816,10 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">Changed</span><span>New look for the Leviathan, its weapons, the Abyssal Heart and the Kramer Prototype.</span></li>
               <li><span class="k chg">Changed</span><span>Recipes for the Leviathan, its weapons and the Needler are now unlocked by hunter talents.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Bio-Slipsuit and weapon recipes</h3><time datetime="2026-11-29">29 Nov 2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.7 alpha</span><h3>Bio-Slipsuit and weapon recipes</h3><time datetime="2026-11-29">29 Nov 2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Added</span><span>Bio-Slipsuit: a dark blue slipsuit of living tissue. While fed with blood, its wearer swims as fast as a crawler.</span></li>
               <li><span class="k add">Added</span><span>Fabricator recipes for the Symbiont Stinger and the Needler.</span></li>
@@ -762,17 +833,19 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k chg">Changed</span><span>The Symbiote Stinger and the Bonespike are temporarily disabled while their in-hand position is reworked.</span></li>
               <li><span class="k chg">Changed</span><span>The Latcher gene is temporarily disabled until it is fixed.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>New weapon sprites</h3><time datetime="2026-11-14">14 Nov 2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.6 alpha</span><h3>New weapon sprites</h3><time datetime="2026-11-14">14 Nov 2026</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">Changed</span><span>New Needler, Symbiote Stinger and Bonespike sprites in the vanilla style.</span></li>
               <li><span class="k chg">Changed</span><span>New Thalamus Gene vial modelled on the vanilla genes.</span></li>
               <li><span class="k chg">Changed</span><span>Needler grip adjusted to fit the new sprite.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>Bonespike, genes and Gebira</h3><time datetime="2026-11-14">14 Nov 2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.5 alpha</span><h3>Bonespike, genes and Gebira</h3><time datetime="2026-11-14">14 Nov 2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Added</span><span>Bonespike: a bone blade with a fabricator recipe.</span></li>
               <li><span class="k add">Added</span><span>Thalamus Gene: enemies killed by the carrier rise after 8 seconds and fight on their side for 5 minutes.</span></li>
@@ -783,24 +856,27 @@ footer { border-top: 1px solid var(--line); background: #060304; }
               <li><span class="k fix">Fixed</span><span>Allied NPCs no longer attack raised creatures.</span></li>
               <li><span class="k fix">Fixed</span><span>LuaCs errors during reanimation and target selection.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>Maintenance uploads</h3><time datetime="2026-10-31">31 Oct 2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.2 – 0.0.4</span><h3>Maintenance uploads</h3><time datetime="2026-10-31">31 Oct 2026</time></summary>
             <ul class="tl-list">
               <li><span class="k chg">Changed</span><span>Three technical Workshop re-uploads: mod manifest fixes and a wiki link in the description. No new content.</span></li>
             </ul>
+            </details>
           </li>
           <li>
-            <div class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>First release</h3><time datetime="2026-10-31">31 Oct 2026</time></div>
+            <details><summary class="tl-head"><span class="ver-tag">0.0.1 alpha</span><h3>First release</h3><time datetime="2026-10-31">31 Oct 2026</time></summary>
             <ul class="tl-list">
               <li><span class="k add">Added</span><span>The Biosuit and its growth chain from Thalamus genetic material.</span></li>
               <li><span class="k add">Added</span><span>Symbiote Stinger, Needler and Needle Gland.</span></li>
             </ul>
+            </details>
           </li>
         </ol>
       </section>
 
-      <section class="panel" id="commands">
+      <section class="panel" id="commands" data-view="cmd">
         <div class="bar-title"><h2>Console commands</h2></div>
         <p class="txt">Open the console with <kbd>F3</kbd>. Replace <code class="inline">inventory</code> with <code class="inline">cursor</code> to spawn the item under your cursor.</p>
         <div class="cmds">
@@ -851,7 +927,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
       </section>
     </div>
 
-    <aside class="col right">
+    <aside class="col right" data-view="home">
       <section class="panel about" id="about">
         <h3 class="panel-title">About</h3>
         <div class="lead-pic"><img src="img/suit.png" alt="Biosuit helmet and torso: crimson organic armour" width="128" height="128"></div>
@@ -925,6 +1001,25 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 </footer>
 
 <script>
+(function () {
+  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  function show(scroll) {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
+    root.dataset.v = v;
+    tabs.forEach(function (a) {
+      var on = a.dataset.tab === v;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.langs a').forEach(function (a) { a.href = a.getAttribute('href').split('#')[0] + (id ? '#' + id : ''); });
+    if (scroll && el) el.scrollIntoView({ behavior: 'auto' });
+  }
+  var fromTab = false;
+  tabs.forEach(function (a) { a.addEventListener('click', function () { fromTab = true; setTimeout(function () { fromTab = false; }, 60); }); });
+  window.addEventListener('hashchange', function () { var t = fromTab; fromTab = false; show(!t); if (t) window.scrollTo({ top: 0, behavior: 'auto' }); });
+  show(!!location.hash);
+})();
 document.querySelectorAll('.copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var code = btn.parentElement.querySelector('code');
