@@ -455,6 +455,11 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 @media (max-width: 560px) {
   .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.fig-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.fig-row > img { width: auto; height: 300px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+#suit-stats .fig-row > img { height: 230px; }
+#suit-stats .fig-row { margin-bottom: 12px; }
+@media (max-width: 560px) { .fig-row { gap: 12px; } .fig-row > img { height: 210px; align-self: start; } }
 </style>
 </head>
 <body>
@@ -622,12 +627,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">生物服</h3>
           <div class="bar-sub"><h3>属性</h3></div>
+          <div class="fig-row"><img src="img/suit_full.webp" alt="生物服" width="94" height="300">
           <dl class="kv">
             <dt>+8%</dt><dd>移动速度（生物服吃饱时）</dd>
             <dt>−30%</dt><dd>受到的伤害：创伤、出血、烧伤、中毒、辐射</dd>
             <dt>7000</dt><dd>抗压能力，等同于 <b>PUCS防护服</b></dd>
             <dt>约5分钟</dt><dd>每瓶血浆（水下）</dd>
           </dl>
+          </div>
           <div class="bar-sub" id="breath"><h3>呼吸</h3></div>
           <ul class="dots">
             <li>周围有空气时，生物服 <b>不消耗血浆</b></li>
@@ -735,6 +742,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
       <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>生物潜水服</h2></div>
+        <div class="fig-row"><img src="img/slipsuit_full.webp" alt="生物潜水服" width="94" height="300" loading="lazy">
+        <div>
         <p class="txt">与生物服活体组织融合的原版潜水服：脚蹼长成了带蹼的鳍。无需氧气瓶：潜水服自行供氧，只以外星血液为食。</p>
         <dl class="kv">
           <dt>+350%</dt><dd>喂饱时的游泳速度：与爬行者相当</dd>
@@ -745,6 +754,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <dt>−20%</dt><dd>行走速度：鳍在陆地上碍事</dd>
         </dl>
         <p class="txt">没有血液时，潜水服会吞噬穿戴者：<b>每 2 秒造成 2 点内伤</b>。喂饱时，共生毒刺和针刺枪可与它配合使用。</p>
+        </div>
+        </div>
         <div class="bar-sub"><h3>加工台</h3></div>
         <p class="txt">潜水服 + 生物服基底 + 2 异星血浆 → <em>生物潜水服</em><br><small>60 秒 · 医疗 40</small></p>
       </section>

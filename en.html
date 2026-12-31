@@ -455,6 +455,11 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 @media (max-width: 560px) {
   .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.fig-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.fig-row > img { width: auto; height: 300px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+#suit-stats .fig-row > img { height: 230px; }
+#suit-stats .fig-row { margin-bottom: 12px; }
+@media (max-width: 560px) { .fig-row { gap: 12px; } .fig-row > img { height: 210px; align-self: start; } }
 </style>
 </head>
 <body>
@@ -619,12 +624,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">Biosuit</h3>
           <div class="bar-sub"><h3>Stats</h3></div>
+          <div class="fig-row"><img src="img/suit_full.webp" alt="Biosuit" width="94" height="300">
           <dl class="kv">
             <dt>+8%</dt><dd>movement speed while the suit is fed</dd>
             <dt>−30%</dt><dd>damage taken: wounds, bleeding, burns, poison, radiation</dd>
             <dt>7000</dt><dd>pressure protection, same as the <b>PUCS</b></dd>
             <dt>~5 min</dt><dd>per blood vial under water</dd>
           </dl>
+          </div>
           <div class="bar-sub" id="breath"><h3>Breathing</h3></div>
           <ul class="dots">
             <li>While there is air around, the suit <b>uses no blood</b></li>
@@ -732,6 +739,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
       <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>Bio-Slipsuit</h2></div>
+        <div class="fig-row"><img src="img/slipsuit_full.webp" alt="Bio-Slipsuit" width="94" height="300" loading="lazy">
+        <div>
         <p class="txt">A vanilla slipsuit fused with living biosuit tissue: its flippers have grown into webbed fins. No oxygen tank needed: the suit supplies oxygen itself and feeds only on alien blood.</p>
         <dl class="kv">
           <dt>+350%</dt><dd>swimming speed while fed: as fast as a crawler</dd>
@@ -742,6 +751,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <dt>−20%</dt><dd>walking speed: the fins get in the way on land</dd>
         </dl>
         <p class="txt">Without blood the suit feeds on its wearer: <b>2 internal damage every 2 seconds</b>. While it is fed, the Symbiont Stinger and the Needler work with it.</p>
+        </div>
+        </div>
         <div class="bar-sub"><h3>Fabricator</h3></div>
         <p class="txt">Slipsuit + Biosuit Base + 2 Alien Blood → <em>Bio-Slipsuit</em><br><small>60 s · Medical 40</small></p>
       </section>
