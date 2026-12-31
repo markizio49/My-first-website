@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 /* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="gear"] [data-view]:not([data-view="gear"]),
 html[data-v="home"] [data-view]:not([data-view="home"]),
 html[data-v="suits"] [data-view]:not([data-view="suits"]),
 html[data-v="arms"] [data-view]:not([data-view="arms"]),
@@ -419,8 +420,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .beasts-grid .beast { grid-column: span 2; }
 .beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
-#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ico img { max-width: 100%; }
 .social-band { padding-block: 22px 18px; gap: 12px; }
 @media (max-width: 900px) {
@@ -428,12 +427,33 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .beasts-grid .beast:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 560px) {
-  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .icons .ico b { font-size: 12px; hyphens: auto; }
   #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
   #weapons-table thead { display: none; }
   #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   #weapons-table td { padding: 3px 0; border: 0; }
+}
+/* ---------- category lists ---------- */
+.side h4 a { display: block; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+.side h4 a::after { content: "›"; float: right; margin-right: 10px; opacity: .75; }
+.side h4 a:hover, .side h4 a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.icons.list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.icons.list .ico { border: 1px solid var(--line); border-radius: 4px; padding: 14px 8px 12px; align-content: start; }
+.icons.list .ico:hover { border-color: var(--amber); }
+.icons.list.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.icons.list.wide .pic { height: 96px; }
+.icons.list.wide img { max-height: 96px; max-width: 100%; }
+.icons.list.sect { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.back { justify-self: start; font-size: 14px; }
+.welcome .btn { justify-self: center; }
+.welcome .more { margin: 0; }
+.upd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.upd-head b { font-family: var(--mono); font-size: 14px; color: var(--flesh-soft); }
+.upd-head h3 { font-size: 17px; font-weight: 700; color: var(--bone); }
+.upd-head time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.organ:target, .beast:target, tr:target > td { background: rgba(217, 160, 91, .08); }
+@media (max-width: 560px) {
+  .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -454,11 +474,10 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   <div class="gutter tabbar">
     <div class="tabs">
       <a class="on" href="#top" data-tab="home">Inicio</a>
-      <a href="#suit-stats" data-tab="suits">Trajes</a>
-      <a href="#weapons-table" data-tab="arms">Armas</a>
-      <a href="#organs" data-tab="organs">Genes y órganos</a>
-      <a href="#righteous" data-tab="world">Mundo</a>
-      <a href="#monsters" data-tab="beasts">Criaturas</a>
+      <a href="#gear" data-tab="gear">Equipo</a>
+      <a href="#weapons" data-tab="arms">Armas</a>
+      <a href="#world" data-tab="world">Mundo</a>
+      <a href="#beasts" data-tab="beasts">Criaturas</a>
       <a href="#changelog" data-tab="log">Versiones</a>
       <a href="#commands" data-tab="cmd">Comandos</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
@@ -475,15 +494,16 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 <div class="shell">
   <aside class="side">
     <nav aria-label="Mod">
-      <h4>Mod</h4>
+      <h4><a href="#top" data-tab="home">Mod</a></h4>
       <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam Workshop</a>
       <a href="#about">Sobre el mod</a>
+      <a href="#latest">Última actualización</a>
       <a href="#alpha">Estado de la alfa</a>
       <a href="#author">Autor</a>
     </nav>
     <nav aria-label="Equipo">
-      <h4>Equipo</h4>
-      <a href="#suit">Biotraje</a>
+      <h4><a href="#gear" data-tab="gear">Equipo</a></h4>
+      <a href="#suit-stats">Biotraje</a>
       <a href="#breath">Respiración y sangre</a>
       <a href="#slipsuit">Biotraje de buceo</a>
       <a href="#leviathan">Leviatán</a>
@@ -493,19 +513,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <a href="#latcher-gene">Gen del latcher</a>
     </nav>
     <nav aria-label="Armas">
-      <h4>Armas</h4>
-      <a href="#weapons">Aguijón simbionte</a>
-      <a href="#weapons">Lanzaagujas</a>
-      <a href="#weapons">Glándula de agujas</a>
+      <h4><a href="#weapons" data-tab="arms">Armas</a></h4>
+      <a href="#stinger">Aguijón simbionte</a>
+      <a href="#needler">Lanzaagujas</a>
+      <a href="#gland">Glándula de agujas</a>
       <a href="#bonespike">Espina Ósea</a>
     </nav>
     <nav aria-label="Mundo">
-      <h4>Mundo</h4>
+      <h4><a href="#world" data-tab="world">Mundo</a></h4>
       <a href="#righteous">Los Justos</a>
       <a href="#hunter">Cazarrecompensas</a>
     </nav>
     <nav aria-label="Criaturas">
-      <h4>Criaturas</h4>
+      <h4><a href="#beasts" data-tab="beasts">Criaturas</a></h4>
       <a href="#lurker">Acechador</a>
       <a href="#angler">Pez señuelo</a>
       <a href="#carrier">Portador del tálamo</a>
@@ -516,52 +536,67 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome" data-view="home">
+
+
+
+
+      <section class="panel welcome" id="about" data-view="home">
         <h1>Bienvenido a <span>Biopunk for Barotrauma</span></h1>
         <p>Biopunk en el fondo de Europa: trajes y armas vivas que se alimentan de sangre alienígena, extremidades cultivadas, la facción de Los Justos, cazarrecompensas y monstruos que el sonar no ve.</p>
+        <p>El mod añade equipo vivo a Barotrauma. El Biotraje se cultiva a partir de material genético de tálamo y se alimenta con sangre alienígena; a cambio da oxígeno, velocidad y protección. Las armas simbiontes solo muestran toda su fuerza en manos de quien lleva un traje bien alimentado.</p>
+        <p>Reanimar enemigos con el <a href="#thalamus-gene">Gen de Tálamo</a> y el icono del cazador en la lista de contratación requieren LuaCs. Todo lo demás funciona sin él.</p>
         <p class="ver">Versión actual del mod: <b>0.0.9 alpha</b> · juego <b>1.15.41.0</b></p>
+        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Suscribirse en Steam Workshop</a>
+        <a class="more" href="#grow">Cómo empezar</a>
       </section>
 
-      <section class="panel" id="suit" data-view="home">
+      <section class="panel" id="latest" data-view="home">
+        <div class="bar-title"><h2>Última actualización</h2></div>
+        <div class="upd-head"><b>0.0.9 alpha</b><h3>Los Justos, cazarrecompensas y nuevos monstruos</h3><time datetime="2026-12-30">30.12.2026</time></div>
+            <ul class="tl-list">
+              <li><span class="k add">Añadido</span><span>Facción de Los Justos: adeptos y un mercader en los puestos avanzados, encargos y siete contratos.</span></li>
+              <li><span class="k add">Añadido</span><span>Cazarrecompensas: un nuevo rol con dos equipamientos y tres ramas de talentos. Se pueden contratar a través de Los Justos.</span></li>
+              <li><span class="k add">Añadido</span><span>Cinco monstruos: Acechador, Acechador anciano, Acechador husk, Pez señuelo y Portador del tálamo, este con su propia misión de caza.</span></li>
+              <li><span class="k add">Añadido</span><span>Bioprótesis: brazos y piernas alienígenas y humanos cultivados.</span></li>
+              <li><span class="k add">Añadido</span><span>Máscara de branquias, Mezcla nutritiva y Hoja de hueso.</span></li>
+              <li><span class="k chg">Cambiado</span><span>El Aguijón simbionte, la Espina Ósea y el gen del latcher vuelven al juego.</span></li>
+              <li><span class="k chg">Cambiado</span><span>Nuevo aspecto del Leviatán, sus armas, el Corazón abisal y el Prototipo de Kramer.</span></li>
+              <li><span class="k chg">Cambiado</span><span>Las recetas del Leviatán, sus armas y el Lanzaagujas ahora se desbloquean con talentos de cazador.</span></li>
+            </ul>
+        <a class="more" href="#changelog">Cronología completa</a>
+      </section>
+
+      <section class="panel" id="sections" data-view="home">
+        <div class="bar-title"><h2>Secciones</h2></div>
+        <div class="icons list sect">
+          <a class="ico" href="#gear"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Equipo</b></a>
+          <a class="ico" href="#weapons"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Armas</b></a>
+          <a class="ico" href="#world"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>Mundo</b></a>
+          <a class="ico" href="#beasts"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Criaturas</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="gear" data-view="gear">
         <div class="bar-title"><h2>Equipo</h2></div>
-        <div class="icons">
-          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Biotraje</b></a>
-          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Biotraje de buceo</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Leviatán</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Embrión</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Base del traje</b></a>
-          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Gen de Tálamo</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Máscara de branquias</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Bioprótesis</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Mezcla nutritiva</b></a>
-        </div>
-        <div class="strip">
-          <a href="#suit-stats">Características</a>
-          <a href="#breath">Respiración</a>
-          <a href="#breath">Alimentación con sangre</a>
-          <a href="#grow">Cultivo</a>
-        </div>
-      </section>
-
-      <section class="panel" id="weapons" data-view="home">
-        <div class="bar-title"><h2>Armas simbiontes</h2></div>
-        <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Aguijón simbionte</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Lanzaagujas</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Glándula de agujas</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Espina Ósea</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Hoja de hueso</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Andanada de agujas</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Escupitajo ácido</b></a>
-        </div>
-        <div class="strip">
-          <a href="#weapons-table">Daño</a>
-          <a href="#weapons-table">Simbiosis</a>
-          <a href="#materials">Conseguir la glándula</a>
+        <div class="icons list">
+          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Biotraje</b></a>
+          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118" loading="lazy"></span><b>Biotraje de buceo</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123" loading="lazy"></span><b>Leviatán</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_heart.png" alt="" width="74" height="105" loading="lazy"></span><b>Corazón abisal</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46" loading="lazy"></span><b>Embrión</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50" loading="lazy"></span><b>Base del traje</b></a>
+          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64" loading="lazy"></span><b>Gen de Tálamo</b></a>
+          <a class="ico" href="#latcher-gene"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56" loading="lazy"></span><b>Gen del latcher</b></a>
+          <a class="ico" href="#gillmask"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Máscara de branquias</b></a>
+          <a class="ico" href="#nutrientmix"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Mezcla nutritiva</b></a>
+          <a class="ico" href="#alienarm"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Biobrazo alienígena</b></a>
+          <a class="ico" href="#alienleg"><span class="pic"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"></span><b>Biopierna alienígena</b></a>
+          <a class="ico" href="#humanarm"><span class="pic"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Brazo cultivado</b></a>
+          <a class="ico" href="#humanleg"><span class="pic"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"></span><b>Pierna cultivada</b></a>
         </div>
       </section>
 
-      <section class="panel" id="grow" data-view="home">
+      <section class="panel" id="grow" data-view="gear">
         <div class="bar-title"><h2>Cultivo</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>Cerebro de Tálamo</b><small>suelta material genético</small></a>
@@ -576,6 +611,9 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <a href="#commands">Probar por consola</a>
         </div>
       </section>
+
+      <a class="back" href="#gear" data-view="suits">← Todo el equipo</a>
+      <a class="back" href="#gear" data-view="organs">← Todo el equipo</a>
 
       <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
@@ -622,6 +660,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </section>
       </div>
 
+      <section class="panel" id="weapons" data-view="arms">
+        <div class="bar-title"><h2>Armas</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#stinger"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27" loading="lazy"></span><b>Aguijón simbionte</b></a>
+          <a class="ico" href="#needler"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Lanzaagujas</b></a>
+          <a class="ico" href="#gland"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59" loading="lazy"></span><b>Glándula de agujas</b></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72" loading="lazy"></span><b>Espina Ósea</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Hoja de hueso</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Andanada de agujas</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Escupitajo ácido</b></a>
+        </div>
+      </section>
+
       <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>Daño y propiedades</h2></div>
         <div class="wtab">
@@ -633,17 +684,17 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
                 <td><div class="tags"><span>laceraciones 16</span><span>hemorragia 10</span><span>penetración de armadura 22%</span></div></td>
                 <td>Hoja viva de combate cuerpo a cuerpo. Penetra parcialmente la armadura y ralentiza brevemente al objetivo. Funciona sin Biotraje.</td>
               </tr>
-              <tr>
+              <tr id="stinger">
                 <td><b>Aguijón simbionte</b><br>cuerpo a cuerpo</td>
                 <td><div class="tags"><span>laceraciones 10</span><span>hemorragia 6</span><span>aturdimiento 0.2</span></div></td>
                 <td>En manos del portador de un biotraje alimentado golpea <b>2,5 veces</b> más fuerte (25 / 15) y cada golpe bombea la sangre de la víctima al frasco del traje.</td>
               </tr>
-              <tr>
+              <tr id="needler">
                 <td><b>Lanzaagujas</b><br>a distancia</td>
                 <td><div class="tags"><span>laceraciones 7</span><span>hemorragia 7</span><span>quemadura por ácido 3</span></div></td>
                 <td>Dispara desde la Glándula de agujas. Con la glándula vacía no dispara</td>
               </tr>
-              <tr>
+              <tr id="gland">
                 <td><b>Glándula de agujas</b><br>cargador</td>
                 <td><div class="tags"><span>20 agujas</span></div></td>
                 <td>En un Lanzaagujas en manos del portador de un traje alimentado, hace crecer una aguja cada 6 s; cada aguja cuesta <b>2 de sangre</b> del vial. Una glándula vacía se regenera en el fabricador con sangre alienígena.</td>
@@ -726,12 +777,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <p class="txt">Las bioprótesis se injertan en lugar de un brazo o una pierna amputados.</p>
         <div class="bar-sub"><h3>Fabricador médico</h3></div>
         <div class="organs-grid">
-        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Máscara de branquias</b>: Una máscara viva con branquias. Permite respirar bajo el agua sin bombona. No protege contra la presión.</p><p class="txt">Vejiga natatoria + 2 fibras orgánicas + sangre alienígena → <em>Máscara de branquias</em><br><small>30 s · Medicina 30</small></p></div></div>
-        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Mezcla nutritiva</b>: Durante 5 minutos cura poco a poco heridas y quemaduras y reduce su daño un 15%.</p><p class="txt">Leche de moloch + sangre alienígena + 2 carne alienígena → <em>Mezcla nutritiva</em><br><small>20 s · Medicina 25</small></p></div></div>
-        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Biobrazo alienígena</b>: Golpea un 25% más fuerte cuerpo a cuerpo, pero sujeta mal las armas: la mira tiembla.</p><p class="txt">2 carne alienígena + 2 calcio + sangre alienígena → <em>Biobrazo alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
-        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Biopierna alienígena</b>: Nada un 20% más rápido y camina algo más lento que una pierna normal.</p><p class="txt">3 carne alienígena + 2 calcio + sangre alienígena → <em>Biopierna alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
-        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Brazo cultivado</b>: Funciona como el original, sin penalizaciones.</p><p class="txt">2 carne humana + 2 calcio + bolsa de sangre → <em>Brazo cultivado</em><br><small>45 s · Medicina 50</small></p></div></div>
-        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Pierna cultivada</b>: Funciona como la original, sin penalizaciones.</p><p class="txt">3 carne humana + 2 calcio + bolsa de sangre → <em>Pierna cultivada</em><br><small>45 s · Medicina 50</small></p></div></div>
+        <div class="organ" id="gillmask"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Máscara de branquias</b>: Una máscara viva con branquias. Permite respirar bajo el agua sin bombona. No protege contra la presión.</p><p class="txt">Vejiga natatoria + 2 fibras orgánicas + sangre alienígena → <em>Máscara de branquias</em><br><small>30 s · Medicina 30</small></p></div></div>
+        <div class="organ" id="nutrientmix"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Mezcla nutritiva</b>: Durante 5 minutos cura poco a poco heridas y quemaduras y reduce su daño un 15%.</p><p class="txt">Leche de moloch + sangre alienígena + 2 carne alienígena → <em>Mezcla nutritiva</em><br><small>20 s · Medicina 25</small></p></div></div>
+        <div class="organ" id="alienarm"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Biobrazo alienígena</b>: Golpea un 25% más fuerte cuerpo a cuerpo, pero sujeta mal las armas: la mira tiembla.</p><p class="txt">2 carne alienígena + 2 calcio + sangre alienígena → <em>Biobrazo alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
+        <div class="organ" id="alienleg"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Biopierna alienígena</b>: Nada un 20% más rápido y camina algo más lento que una pierna normal.</p><p class="txt">3 carne alienígena + 2 calcio + sangre alienígena → <em>Biopierna alienígena</em><br><small>45 s · Medicina 40</small></p></div></div>
+        <div class="organ" id="humanarm"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Brazo cultivado</b>: Funciona como el original, sin penalizaciones.</p><p class="txt">2 carne humana + 2 calcio + bolsa de sangre → <em>Brazo cultivado</em><br><small>45 s · Medicina 50</small></p></div></div>
+        <div class="organ" id="humanleg"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Pierna cultivada</b>: Funciona como la original, sin penalizaciones.</p><p class="txt">3 carne humana + 2 calcio + bolsa de sangre → <em>Pierna cultivada</em><br><small>45 s · Medicina 50</small></p></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="world" data-view="world">
+        <div class="bar-title"><h2>Mundo</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#righteous"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>Los Justos</b></a>
+          <a class="ico" href="#hunter"><span class="pic"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"></span><b>Cazarrecompensas</b></a>
         </div>
       </section>
 
@@ -774,8 +833,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </div>
       </section>
 
-      <section class="panel" id="monsters" data-view="beasts">
+      <section class="panel" id="beasts" data-view="beasts">
         <div class="bar-title"><h2>Criaturas</h2></div>
+        <div class="icons list wide">
+          <a class="ico" href="#lurker"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Acechador</b></a>
+          <a class="ico" href="#lurker-elder"><span class="pic"><img src="img/lurker_elder.webp" alt="" width="760" height="460" loading="lazy"></span><b>Acechador anciano</b></a>
+          <a class="ico" href="#lurker-husk"><span class="pic"><img src="img/lurker_husk.webp" alt="" width="760" height="436" loading="lazy"></span><b>Acechador husk</b></a>
+          <a class="ico" href="#angler"><span class="pic"><img src="img/angler.webp" alt="" width="1100" height="232" loading="lazy"></span><b>Pez señuelo</b></a>
+          <a class="ico" href="#carrier"><span class="pic"><img src="img/carrier.webp" alt="" width="1200" height="375" loading="lazy"></span><b>Portador del tálamo</b></a>
+          <a class="ico" href="#gebira"><span class="pic"><img src="img/gebira.webp" alt="" width="1200" height="359" loading="lazy"></span><b>Gebira</b></a>
+          <a class="ico" href="#kramer"><span class="pic"><img src="img/kramer.webp" alt="" width="760" height="470" loading="lazy"></span><b>Prototipo de Kramer</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Acechador" width="760" height="435" loading="lazy"><h3>Acechador</h3><div class="tags"><span>130 de vida</span><span>Dificultad desde 15</span></div><p class="txt">Un cazador negro y acanalado con brazos como guadañas. El sonar no lo detecta. Si lo hieres, se desvanece en la oscuridad, se cura y vuelve.</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Acechador anciano" width="760" height="460" loading="lazy"><h3>Acechador anciano</h3><div class="tags"><span>320 de vida</span><span>Dificultad desde 35</span></div><p class="txt">Un viejo ejemplar, carmesí por la edad: cuatro guadañas y un caparazón grueso. Ya no se molesta en esconderse.</p></div>
@@ -928,14 +999,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     </div>
 
     <aside class="col right" data-view="home">
-      <section class="panel about" id="about">
-        <h3 class="panel-title">Sobre el mod</h3>
-        <div class="lead-pic"><img src="img/suit.png" alt="Casco y torso del Biotraje: armadura orgánica carmesí" width="128" height="128"></div>
-        <p class="txt">En Europa, las armaduras vivas se cultivan a partir de material genético, y la Espina Ósea se fabrica con calcio, fibra orgánica y sangre alienígena.</p>
-        <p class="txt">Reanimar enemigos con el <a href="#thalamus-gene">Gen de Tálamo</a> y el icono del cazador en la lista de contratación requieren LuaCs. Todo lo demás funciona sin él.</p>
-        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Suscribirse en Steam Workshop</a>
-        <a class="more" href="#grow">Cómo empezar</a>
-      </section>
 
       <section class="panel" id="author">
         <h3 class="panel-title">Autor</h3>
@@ -954,17 +1017,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </ul>
       </section>
 
-      <section class="panel" id="latest">
-        <h3 class="panel-title">Última versión</h3>
-        <div class="log">
-          <div class="entry">
-            <b>0.0.9 alpha</b>
-            <time datetime="2026-12-30">30.12.2026</time>
-            <p>Los Justos, cazarrecompensas, cinco monstruos y bioprótesis.</p>
-          </div>
-        </div>
-        <a class="more" href="#changelog">Cronología completa</a>
-      </section>
     </aside>
   </main>
 </div>
@@ -1002,13 +1054,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 <script>
 (function () {
-  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  var root = document.documentElement, tabs = document.querySelectorAll('a[data-tab]');
   function show(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var id = decodeURIComponent(location.hash.slice(1)); id = { suit: 'gear', monsters: 'beasts' }[id] || id;
+    var el = id && id !== 'top' && document.getElementById(id);
     var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
     root.dataset.v = v;
     tabs.forEach(function (a) {
-      var on = a.dataset.tab === v;
+      var on = a.dataset.tab === ({ suits: 'gear', organs: 'gear' }[v] || v);
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });

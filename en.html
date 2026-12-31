@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 /* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="gear"] [data-view]:not([data-view="gear"]),
 html[data-v="home"] [data-view]:not([data-view="home"]),
 html[data-v="suits"] [data-view]:not([data-view="suits"]),
 html[data-v="arms"] [data-view]:not([data-view="arms"]),
@@ -419,8 +420,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .beasts-grid .beast { grid-column: span 2; }
 .beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
-#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ico img { max-width: 100%; }
 .social-band { padding-block: 22px 18px; gap: 12px; }
 @media (max-width: 900px) {
@@ -428,12 +427,33 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .beasts-grid .beast:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 560px) {
-  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .icons .ico b { font-size: 12px; hyphens: auto; }
   #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
   #weapons-table thead { display: none; }
   #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   #weapons-table td { padding: 3px 0; border: 0; }
+}
+/* ---------- category lists ---------- */
+.side h4 a { display: block; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+.side h4 a::after { content: "›"; float: right; margin-right: 10px; opacity: .75; }
+.side h4 a:hover, .side h4 a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.icons.list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.icons.list .ico { border: 1px solid var(--line); border-radius: 4px; padding: 14px 8px 12px; align-content: start; }
+.icons.list .ico:hover { border-color: var(--amber); }
+.icons.list.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.icons.list.wide .pic { height: 96px; }
+.icons.list.wide img { max-height: 96px; max-width: 100%; }
+.icons.list.sect { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.back { justify-self: start; font-size: 14px; }
+.welcome .btn { justify-self: center; }
+.welcome .more { margin: 0; }
+.upd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.upd-head b { font-family: var(--mono); font-size: 14px; color: var(--flesh-soft); }
+.upd-head h3 { font-size: 17px; font-weight: 700; color: var(--bone); }
+.upd-head time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.organ:target, .beast:target, tr:target > td { background: rgba(217, 160, 91, .08); }
+@media (max-width: 560px) {
+  .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -454,11 +474,10 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   <div class="gutter tabbar">
     <div class="tabs">
       <a class="on" href="#top" data-tab="home">Main page</a>
-      <a href="#suit-stats" data-tab="suits">Suits</a>
-      <a href="#weapons-table" data-tab="arms">Weapons</a>
-      <a href="#organs" data-tab="organs">Genes and organs</a>
-      <a href="#righteous" data-tab="world">World</a>
-      <a href="#monsters" data-tab="beasts">Creatures</a>
+      <a href="#gear" data-tab="gear">Gear</a>
+      <a href="#weapons" data-tab="arms">Weapons</a>
+      <a href="#world" data-tab="world">World</a>
+      <a href="#beasts" data-tab="beasts">Creatures</a>
       <a href="#changelog" data-tab="log">Versions</a>
       <a href="#commands" data-tab="cmd">Commands</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
@@ -475,15 +494,16 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 <div class="shell">
   <aside class="side">
     <nav aria-label="Mod">
-      <h4>Mod</h4>
+      <h4><a href="#top" data-tab="home">Mod</a></h4>
       <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam Workshop</a>
       <a href="#about">About</a>
+      <a href="#latest">Latest update</a>
       <a href="#alpha">Alpha status</a>
       <a href="#author">Author</a>
     </nav>
     <nav aria-label="Gear">
-      <h4>Gear</h4>
-      <a href="#suit">Biosuit</a>
+      <h4><a href="#gear" data-tab="gear">Gear</a></h4>
+      <a href="#suit-stats">Biosuit</a>
       <a href="#breath">Breathing and blood</a>
       <a href="#slipsuit">Bio-Slipsuit</a>
       <a href="#leviathan">Leviathan</a>
@@ -493,19 +513,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <a href="#latcher-gene">Latcher Gene</a>
     </nav>
     <nav aria-label="Weapons">
-      <h4>Weapons</h4>
-      <a href="#weapons">Symbiote Stinger</a>
-      <a href="#weapons">Needler</a>
-      <a href="#weapons">Needle Gland</a>
+      <h4><a href="#weapons" data-tab="arms">Weapons</a></h4>
+      <a href="#stinger">Symbiote Stinger</a>
+      <a href="#needler">Needler</a>
+      <a href="#gland">Needle Gland</a>
       <a href="#bonespike">Bonespike</a>
     </nav>
     <nav aria-label="World">
-      <h4>World</h4>
+      <h4><a href="#world" data-tab="world">World</a></h4>
       <a href="#righteous">The Righteous</a>
       <a href="#hunter">Bounty Hunter</a>
     </nav>
     <nav aria-label="Creatures">
-      <h4>Creatures</h4>
+      <h4><a href="#beasts" data-tab="beasts">Creatures</a></h4>
       <a href="#lurker">Lurker</a>
       <a href="#angler">Lurefish</a>
       <a href="#carrier">Thalamus Carrier</a>
@@ -516,52 +536,67 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome" data-view="home">
+
+
+
+
+      <section class="panel welcome" id="about" data-view="home">
         <h1>Welcome to <span>Biopunk for Barotrauma</span></h1>
         <p>Biopunk at the bottom of Europa: living suits and weapons fed on alien blood, grown limbs, the Righteous faction, bounty hunters, and monsters that sonar cannot see.</p>
+        <p>The mod adds living equipment to Barotrauma. The Biosuit is grown from thalamus genetic material and fed alien blood; in return it gives you oxygen, speed and protection. Symbiote weapons reach full strength only in the hands of someone wearing a fed suit.</p>
+        <p>Reviving enemies with the <a href="#thalamus-gene">Thalamus Gene</a> and the hunter’s icon in the hire list need LuaCs. Everything else works without it.</p>
         <p class="ver">Current mod version: <b>0.0.9 alpha</b> · game <b>1.15.41.0</b></p>
+        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Subscribe on Steam Workshop</a>
+        <a class="more" href="#grow">How to start</a>
       </section>
 
-      <section class="panel" id="suit" data-view="home">
+      <section class="panel" id="latest" data-view="home">
+        <div class="bar-title"><h2>Latest update</h2></div>
+        <div class="upd-head"><b>0.0.9 alpha</b><h3>The Righteous, bounty hunters and new monsters</h3><time datetime="2026-12-30">30 Dec 2026</time></div>
+            <ul class="tl-list">
+              <li><span class="k add">Added</span><span>The Righteous faction: adepts and a merchant at outposts, errands and seven contracts.</span></li>
+              <li><span class="k add">Added</span><span>Bounty Hunter: a new role with two loadouts and three talent branches. Hunters can be hired from the Righteous.</span></li>
+              <li><span class="k add">Added</span><span>Five monsters: Lurker, Elder Lurker, Husked Lurker, Lurefish, and the Thalamus Carrier with its own hunt mission.</span></li>
+              <li><span class="k add">Added</span><span>Bioprosthetics: alien and grown human arms and legs.</span></li>
+              <li><span class="k add">Added</span><span>Gill Mask, Nutrient Mix and Bone Blade.</span></li>
+              <li><span class="k chg">Changed</span><span>The Symbiote Stinger, the Bonespike and the Latcher Gene are back in the game.</span></li>
+              <li><span class="k chg">Changed</span><span>New look for the Leviathan, its weapons, the Abyssal Heart and the Kramer Prototype.</span></li>
+              <li><span class="k chg">Changed</span><span>Recipes for the Leviathan, its weapons and the Needler are now unlocked by hunter talents.</span></li>
+            </ul>
+        <a class="more" href="#changelog">Full timeline</a>
+      </section>
+
+      <section class="panel" id="sections" data-view="home">
+        <div class="bar-title"><h2>Sections</h2></div>
+        <div class="icons list sect">
+          <a class="ico" href="#gear"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Gear</b></a>
+          <a class="ico" href="#weapons"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Weapons</b></a>
+          <a class="ico" href="#world"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>World</b></a>
+          <a class="ico" href="#beasts"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Creatures</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="gear" data-view="gear">
         <div class="bar-title"><h2>Gear</h2></div>
-        <div class="icons">
-          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Biosuit</b></a>
-          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Bio-Slipsuit</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Leviathan</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Embryo</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Suit base</b></a>
-          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Thalamus Gene</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Gill Mask</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Bioprosthetics</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Nutrient Mix</b></a>
-        </div>
-        <div class="strip">
-          <a href="#suit-stats">Stats</a>
-          <a href="#breath">Breathing</a>
-          <a href="#breath">Blood feeding</a>
-          <a href="#grow">Growing</a>
-        </div>
-      </section>
-
-      <section class="panel" id="weapons" data-view="home">
-        <div class="bar-title"><h2>Symbiote weapons</h2></div>
-        <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Symbiote Stinger</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Needler</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Needle Gland</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Bonespike</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Bone Blade</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Needle Volley</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Acid Spit</b></a>
-        </div>
-        <div class="strip">
-          <a href="#weapons-table">Damage</a>
-          <a href="#weapons-table">Symbiosis</a>
-          <a href="#materials">Getting a gland</a>
+        <div class="icons list">
+          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Biosuit</b></a>
+          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118" loading="lazy"></span><b>Bio-Slipsuit</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123" loading="lazy"></span><b>Leviathan</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_heart.png" alt="" width="74" height="105" loading="lazy"></span><b>Abyss Heart</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46" loading="lazy"></span><b>Embryo</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50" loading="lazy"></span><b>Suit base</b></a>
+          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64" loading="lazy"></span><b>Thalamus Gene</b></a>
+          <a class="ico" href="#latcher-gene"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56" loading="lazy"></span><b>Latcher Gene</b></a>
+          <a class="ico" href="#gillmask"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Gill Mask</b></a>
+          <a class="ico" href="#nutrientmix"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Nutrient Mix</b></a>
+          <a class="ico" href="#alienarm"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Alien Bio-Arm</b></a>
+          <a class="ico" href="#alienleg"><span class="pic"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"></span><b>Alien Bio-Leg</b></a>
+          <a class="ico" href="#humanarm"><span class="pic"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Grown Arm</b></a>
+          <a class="ico" href="#humanleg"><span class="pic"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"></span><b>Grown Leg</b></a>
         </div>
       </section>
 
-      <section class="panel" id="grow" data-view="home">
+      <section class="panel" id="grow" data-view="gear">
         <div class="bar-title"><h2>Growing</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>Thalamus Brain</b><small>drops genetic material</small></a>
@@ -576,6 +611,9 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <a href="#commands">Test via console</a>
         </div>
       </section>
+
+      <a class="back" href="#gear" data-view="suits">← All gear</a>
+      <a class="back" href="#gear" data-view="organs">← All gear</a>
 
       <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
@@ -622,6 +660,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </section>
       </div>
 
+      <section class="panel" id="weapons" data-view="arms">
+        <div class="bar-title"><h2>Weapons</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#stinger"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27" loading="lazy"></span><b>Symbiote Stinger</b></a>
+          <a class="ico" href="#needler"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Needler</b></a>
+          <a class="ico" href="#gland"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59" loading="lazy"></span><b>Needle Gland</b></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72" loading="lazy"></span><b>Bonespike</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Bone Blade</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Needle Volley</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Acid Spit</b></a>
+        </div>
+      </section>
+
       <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>Damage and properties</h2></div>
         <div class="wtab">
@@ -633,17 +684,17 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
                 <td><div class="tags"><span>lacerations 16</span><span>bleeding 10</span><span>armor penetration 22%</span></div></td>
                 <td>A living melee blade that partially penetrates armor and briefly slows the target. It works without a Biosuit.</td>
               </tr>
-              <tr>
+              <tr id="stinger">
                 <td><b>Symbiote Stinger</b><br>melee</td>
                 <td><div class="tags"><span>lacerations 10</span><span>bleeding 6</span><span>stun 0.2</span></div></td>
                 <td>Wielded by the wearer of a fed Biosuit it hits <b>2.5 times</b> harder (25 / 15), and every strike pumps the victim's blood into the suit's vial.</td>
               </tr>
-              <tr>
+              <tr id="needler">
                 <td><b>Needler</b><br>ranged</td>
                 <td><div class="tags"><span>lacerations 7</span><span>bleeding 7</span><span>acid burn 3</span></div></td>
                 <td>Fires from a needle gland. Will not fire with an empty gland</td>
               </tr>
-              <tr>
+              <tr id="gland">
                 <td><b>Needle Gland</b><br>magazine</td>
                 <td><div class="tags"><span>20 needles</span></div></td>
                 <td>In a Needler held by a fed suit’s wearer it grows a needle every 6 s; each needle costs <b>2 blood</b> from the vial. Regrow an empty gland in a fabricator with alien blood.</td>
@@ -726,12 +777,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <p class="txt">Bioprosthetics graft on in place of an amputated arm or leg.</p>
         <div class="bar-sub"><h3>Medical Fabricator</h3></div>
         <div class="organs-grid">
-        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Gill Mask</b> — A living mask with gills. Lets you breathe underwater without a tank. Does not protect against pressure.</p><p class="txt">Swim Bladder + 2 Organic Fiber + Alien Blood → <em>Gill Mask</em><br><small>30 s · Medical 30</small></p></div></div>
-        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Nutrient Mix</b> — For 5 minutes it slowly heals wounds and burns and reduces damage from them by 15%.</p><p class="txt">Moloch Milk + Alien Blood + 2 Alien Meat → <em>Nutrient Mix</em><br><small>20 s · Medical 25</small></p></div></div>
-        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Alien Bio-Arm</b> — Hits 25% harder in melee, but holds weapons poorly: aiming wobbles.</p><p class="txt">2 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Arm</em><br><small>45 s · Medical 40</small></p></div></div>
-        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Alien Bio-Leg</b> — Swims 20% faster, walks slightly slower than a natural leg.</p><p class="txt">3 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Leg</em><br><small>45 s · Medical 40</small></p></div></div>
-        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Grown Arm</b> — Works like the original, with no penalties.</p><p class="txt">2 Human Meat + 2 Calcium + Blood Pack → <em>Grown Arm</em><br><small>45 s · Medical 50</small></p></div></div>
-        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Grown Leg</b> — Works like the original, with no penalties.</p><p class="txt">3 Human Meat + 2 Calcium + Blood Pack → <em>Grown Leg</em><br><small>45 s · Medical 50</small></p></div></div>
+        <div class="organ" id="gillmask"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Gill Mask</b> — A living mask with gills. Lets you breathe underwater without a tank. Does not protect against pressure.</p><p class="txt">Swim Bladder + 2 Organic Fiber + Alien Blood → <em>Gill Mask</em><br><small>30 s · Medical 30</small></p></div></div>
+        <div class="organ" id="nutrientmix"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Nutrient Mix</b> — For 5 minutes it slowly heals wounds and burns and reduces damage from them by 15%.</p><p class="txt">Moloch Milk + Alien Blood + 2 Alien Meat → <em>Nutrient Mix</em><br><small>20 s · Medical 25</small></p></div></div>
+        <div class="organ" id="alienarm"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Alien Bio-Arm</b> — Hits 25% harder in melee, but holds weapons poorly: aiming wobbles.</p><p class="txt">2 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Arm</em><br><small>45 s · Medical 40</small></p></div></div>
+        <div class="organ" id="alienleg"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Alien Bio-Leg</b> — Swims 20% faster, walks slightly slower than a natural leg.</p><p class="txt">3 Alien Meat + 2 Calcium + Alien Blood → <em>Alien Bio-Leg</em><br><small>45 s · Medical 40</small></p></div></div>
+        <div class="organ" id="humanarm"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Grown Arm</b> — Works like the original, with no penalties.</p><p class="txt">2 Human Meat + 2 Calcium + Blood Pack → <em>Grown Arm</em><br><small>45 s · Medical 50</small></p></div></div>
+        <div class="organ" id="humanleg"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Grown Leg</b> — Works like the original, with no penalties.</p><p class="txt">3 Human Meat + 2 Calcium + Blood Pack → <em>Grown Leg</em><br><small>45 s · Medical 50</small></p></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="world" data-view="world">
+        <div class="bar-title"><h2>World</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#righteous"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>The Righteous</b></a>
+          <a class="ico" href="#hunter"><span class="pic"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"></span><b>Bounty Hunter</b></a>
         </div>
       </section>
 
@@ -774,8 +833,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </div>
       </section>
 
-      <section class="panel" id="monsters" data-view="beasts">
+      <section class="panel" id="beasts" data-view="beasts">
         <div class="bar-title"><h2>Creatures</h2></div>
+        <div class="icons list wide">
+          <a class="ico" href="#lurker"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Lurker</b></a>
+          <a class="ico" href="#lurker-elder"><span class="pic"><img src="img/lurker_elder.webp" alt="" width="760" height="460" loading="lazy"></span><b>Elder Lurker</b></a>
+          <a class="ico" href="#lurker-husk"><span class="pic"><img src="img/lurker_husk.webp" alt="" width="760" height="436" loading="lazy"></span><b>Husked Lurker</b></a>
+          <a class="ico" href="#angler"><span class="pic"><img src="img/angler.webp" alt="" width="1100" height="232" loading="lazy"></span><b>Lurefish</b></a>
+          <a class="ico" href="#carrier"><span class="pic"><img src="img/carrier.webp" alt="" width="1200" height="375" loading="lazy"></span><b>Thalamus Carrier</b></a>
+          <a class="ico" href="#gebira"><span class="pic"><img src="img/gebira.webp" alt="" width="1200" height="359" loading="lazy"></span><b>Gebira</b></a>
+          <a class="ico" href="#kramer"><span class="pic"><img src="img/kramer.webp" alt="" width="760" height="470" loading="lazy"></span><b>Kramer Prototype</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Lurker" width="760" height="435" loading="lazy"><h3>Lurker</h3><div class="tags"><span>130 health</span><span>Difficulty from 15</span></div><p class="txt">A black, ribbed hunter with scythe arms. Sonar cannot see it. Wound it and it slips into the dark, heals, and comes back.</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Elder Lurker" width="760" height="460" loading="lazy"><h3>Elder Lurker</h3><div class="tags"><span>320 health</span><span>Difficulty from 35</span></div><p class="txt">An old specimen, crimson with age: four scythes and a thick shell. It no longer bothers to hide.</p></div>
@@ -928,14 +999,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     </div>
 
     <aside class="col right" data-view="home">
-      <section class="panel about" id="about">
-        <h3 class="panel-title">About</h3>
-        <div class="lead-pic"><img src="img/suit.png" alt="Biosuit helmet and torso: crimson organic armour" width="128" height="128"></div>
-        <p class="txt">On Europa, living armor grows from genetic material, and Bonespike is fabricated from calcium, organic fiber, and alien blood.</p>
-        <p class="txt">Reviving enemies with the <a href="#thalamus-gene">Thalamus Gene</a> and the hunter’s icon in the hire list need LuaCs. Everything else works without it.</p>
-        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Subscribe on Steam Workshop</a>
-        <a class="more" href="#grow">How to start</a>
-      </section>
 
       <section class="panel" id="author">
         <h3 class="panel-title">Author</h3>
@@ -954,17 +1017,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </ul>
       </section>
 
-      <section class="panel" id="latest">
-        <h3 class="panel-title">Latest version</h3>
-        <div class="log">
-          <div class="entry">
-            <b>0.0.9 alpha</b>
-            <time datetime="2026-12-30">30 Dec 2026</time>
-            <p>The Righteous, bounty hunters, five monsters and bioprosthetics.</p>
-          </div>
-        </div>
-        <a class="more" href="#changelog">Full timeline</a>
-      </section>
     </aside>
   </main>
 </div>
@@ -1002,13 +1054,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 <script>
 (function () {
-  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  var root = document.documentElement, tabs = document.querySelectorAll('a[data-tab]');
   function show(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var id = decodeURIComponent(location.hash.slice(1)); id = { suit: 'gear', monsters: 'beasts' }[id] || id;
+    var el = id && id !== 'top' && document.getElementById(id);
     var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
     root.dataset.v = v;
     tabs.forEach(function (a) {
-      var on = a.dataset.tab === v;
+      var on = a.dataset.tab === ({ suits: 'gear', organs: 'gear' }[v] || v);
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
