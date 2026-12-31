@@ -455,6 +455,11 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 @media (max-width: 560px) {
   .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.fig-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.fig-row > img { width: auto; height: 300px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+#suit-stats .fig-row > img { height: 230px; }
+#suit-stats .fig-row { margin-bottom: 12px; }
+@media (max-width: 560px) { .fig-row { gap: 12px; } .fig-row > img { height: 210px; align-self: start; } }
 </style>
 </head>
 <body>
@@ -619,12 +624,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">Биокостюм</h3>
           <div class="bar-sub"><h3>Характеристики</h3></div>
+          <div class="fig-row"><img src="img/suit_full.webp" alt="Биокостюм" width="94" height="300">
           <dl class="kv">
             <dt>+8%</dt><dd>к скорости, пока костюм сыт</dd>
             <dt>−30%</dt><dd>урона: раны, кровотечение, ожоги, яд, радиация</dd>
             <dt>7000</dt><dd>защита от давления, как у <b>УЗК</b></dd>
             <dt>~5 мин</dt><dd>на флакон крови под водой</dd>
           </dl>
+          </div>
           <div class="bar-sub" id="breath"><h3>Дыхание</h3></div>
           <ul class="dots">
             <li>Пока вокруг есть воздух, костюм <b>не тратит кровь</b></li>
@@ -732,6 +739,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
       <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>Биогидрокостюм</h2></div>
+        <div class="fig-row"><img src="img/slipsuit_full.webp" alt="Биогидрокостюм" width="94" height="300" loading="lazy">
+        <div>
         <p class="txt">Ванильный гидрокостюм, сросшийся с живой тканью биокостюма: ласты превратились в перепончатые плавники. Баллон не нужен: костюм сам даёт кислород и питается только инопланетной кровью.</p>
         <dl class="kv">
           <dt>+350%</dt><dd>к скорости плавания, пока костюм сыт: наравне с ползуном</dd>
@@ -742,6 +751,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <dt>−20%</dt><dd>к ходьбе: плавники мешают на суше</dd>
         </dl>
         <p class="txt">Без крови костюм питается носителем: <b>2 ед. внутреннего урона каждые 2 секунды</b>. Пока костюм сыт, с ним работают Жало симбионта и Иглострел.</p>
+        </div>
+        </div>
         <div class="bar-sub"><h3>Обычный фабрикатор</h3></div>
         <p class="txt">Гидрокостюм + основа биокостюма + 2 инопланетной крови → <em>Биогидрокостюм</em><br><small>60 с · Медицина 40</small></p>
       </section>

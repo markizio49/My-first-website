@@ -455,6 +455,11 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 @media (max-width: 560px) {
   .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.fig-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.fig-row > img { width: auto; height: 300px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+#suit-stats .fig-row > img { height: 230px; }
+#suit-stats .fig-row { margin-bottom: 12px; }
+@media (max-width: 560px) { .fig-row { gap: 12px; } .fig-row > img { height: 210px; align-self: start; } }
 </style>
 </head>
 <body>
@@ -619,12 +624,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <section class="panel" id="suit-stats">
           <h3 class="panel-title">Biotraje</h3>
           <div class="bar-sub"><h3>Características</h3></div>
+          <div class="fig-row"><img src="img/suit_full.webp" alt="Biotraje" width="94" height="300">
           <dl class="kv">
             <dt>+8%</dt><dd>de velocidad mientras el traje está alimentado</dd>
             <dt>−30%</dt><dd>de daño recibido: heridas, hemorragia, quemaduras, veneno, radiación</dd>
             <dt>7000</dt><dd>protección contra la presión, igual que el <b>TPUC</b></dd>
             <dt>~5 min</dt><dd>por vial de sangre bajo el agua</dd>
           </dl>
+          </div>
           <div class="bar-sub" id="breath"><h3>Respiración</h3></div>
           <ul class="dots">
             <li>Mientras haya aire alrededor, el traje <b>no gasta sangre</b></li>
@@ -732,6 +739,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
       <section class="panel" id="slipsuit" data-view="suits">
         <div class="bar-title"><h2>Biotraje de buceo</h2></div>
+        <div class="fig-row"><img src="img/slipsuit_full.webp" alt="Biotraje de buceo" width="94" height="300" loading="lazy">
+        <div>
         <p class="txt">Un traje de buceo con aletas fusionado con tejido vivo del biotraje: sus aletas se han convertido en membranas palmeadas. No necesita bombona: el traje da oxígeno por sí mismo y solo se alimenta de sangre alienígena.</p>
         <dl class="kv">
           <dt>+350%</dt><dd>a la velocidad de nado mientras está alimentado: como un reptador</dd>
@@ -742,6 +751,8 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <dt>−20%</dt><dd>a la velocidad al caminar: las aletas estorban en tierra</dd>
         </dl>
         <p class="txt">Sin sangre, el traje se alimenta de su portador: <b>2 de daño interno cada 2 segundos</b>. Mientras está alimentado, el Aguijón simbionte y el Lanzaagujas funcionan con él.</p>
+        </div>
+        </div>
         <div class="bar-sub"><h3>Fabricador</h3></div>
         <p class="txt">Traje de buceo con aletas + base de biotraje + 2 sangre alienígena → <em>Biotraje de buceo</em><br><small>60 s · Medicina 40</small></p>
       </section>
