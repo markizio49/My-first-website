@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 /* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="gear"] [data-view]:not([data-view="gear"]),
 html[data-v="home"] [data-view]:not([data-view="home"]),
 html[data-v="suits"] [data-view]:not([data-view="suits"]),
 html[data-v="arms"] [data-view]:not([data-view="arms"]),
@@ -419,8 +420,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .beasts-grid .beast { grid-column: span 2; }
 .beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
-#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ico img { max-width: 100%; }
 .social-band { padding-block: 22px 18px; gap: 12px; }
 @media (max-width: 900px) {
@@ -428,12 +427,33 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .beasts-grid .beast:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 560px) {
-  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .icons .ico b { font-size: 12px; hyphens: auto; }
   #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
   #weapons-table thead { display: none; }
   #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   #weapons-table td { padding: 3px 0; border: 0; }
+}
+/* ---------- category lists ---------- */
+.side h4 a { display: block; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+.side h4 a::after { content: "›"; float: right; margin-right: 10px; opacity: .75; }
+.side h4 a:hover, .side h4 a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.icons.list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.icons.list .ico { border: 1px solid var(--line); border-radius: 4px; padding: 14px 8px 12px; align-content: start; }
+.icons.list .ico:hover { border-color: var(--amber); }
+.icons.list.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.icons.list.wide .pic { height: 96px; }
+.icons.list.wide img { max-height: 96px; max-width: 100%; }
+.icons.list.sect { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.back { justify-self: start; font-size: 14px; }
+.welcome .btn { justify-self: center; }
+.welcome .more { margin: 0; }
+.upd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.upd-head b { font-family: var(--mono); font-size: 14px; color: var(--flesh-soft); }
+.upd-head h3 { font-size: 17px; font-weight: 700; color: var(--bone); }
+.upd-head time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.organ:target, .beast:target, tr:target > td { background: rgba(217, 160, 91, .08); }
+@media (max-width: 560px) {
+  .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -454,11 +474,10 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   <div class="gutter tabbar">
     <div class="tabs">
       <a class="on" href="#top" data-tab="home">Главная</a>
-      <a href="#suit-stats" data-tab="suits">Костюмы</a>
-      <a href="#weapons-table" data-tab="arms">Оружие</a>
-      <a href="#organs" data-tab="organs">Гены и органы</a>
-      <a href="#righteous" data-tab="world">Мир</a>
-      <a href="#monsters" data-tab="beasts">Существа</a>
+      <a href="#gear" data-tab="gear">Снаряжение</a>
+      <a href="#weapons" data-tab="arms">Оружие</a>
+      <a href="#world" data-tab="world">Мир</a>
+      <a href="#beasts" data-tab="beasts">Существа</a>
       <a href="#changelog" data-tab="log">Версии</a>
       <a href="#commands" data-tab="cmd">Команды</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
@@ -475,15 +494,16 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 <div class="shell">
   <aside class="side">
     <nav aria-label="Мод">
-      <h4>Мод</h4>
+      <h4><a href="#top" data-tab="home">Мод</a></h4>
       <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam Workshop</a>
       <a href="#about">О моде</a>
+      <a href="#latest">Последнее обновление</a>
       <a href="#alpha">Статус альфы</a>
       <a href="#author">Автор</a>
     </nav>
     <nav aria-label="Снаряжение">
-      <h4>Снаряжение</h4>
-      <a href="#suit">Биокостюм</a>
+      <h4><a href="#gear" data-tab="gear">Снаряжение</a></h4>
+      <a href="#suit-stats">Биокостюм</a>
       <a href="#breath">Дыхание и кровь</a>
       <a href="#slipsuit">Биогидрокостюм</a>
       <a href="#leviathan">Левиафан</a>
@@ -493,19 +513,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <a href="#latcher-gene">Ген блокиратора</a>
     </nav>
     <nav aria-label="Оружие">
-      <h4>Оружие</h4>
-      <a href="#weapons">Жало симбионта</a>
-      <a href="#weapons">Иглострел</a>
-      <a href="#weapons">Игольная железа</a>
+      <h4><a href="#weapons" data-tab="arms">Оружие</a></h4>
+      <a href="#stinger">Жало симбионта</a>
+      <a href="#needler">Иглострел</a>
+      <a href="#gland">Игольная железа</a>
       <a href="#bonespike">Костошип</a>
     </nav>
     <nav aria-label="Мир">
-      <h4>Мир</h4>
+      <h4><a href="#world" data-tab="world">Мир</a></h4>
       <a href="#righteous">Праведники</a>
       <a href="#hunter">Охотник за головами</a>
     </nav>
     <nav aria-label="Существа">
-      <h4>Существа</h4>
+      <h4><a href="#beasts" data-tab="beasts">Существа</a></h4>
       <a href="#lurker">Скрытень</a>
       <a href="#angler">Удильщик</a>
       <a href="#carrier">Носитель таламуса</a>
@@ -516,52 +536,67 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome" data-view="home">
+
+
+
+
+      <section class="panel welcome" id="about" data-view="home">
         <h1>Добро пожаловать в <span>Biopunk for Barotrauma</span></h1>
         <p>Биопанк на дне Европы: живые костюмы и оружие на инопланетной крови, выращенные конечности, фракция Праведников, охотники за головами и чудовища, которых не видит сонар.</p>
+        <p>Мод добавляет в Barotrauma живое снаряжение. Биокостюм выращивают из генетического материала таламуса и кормят инопланетной кровью, а он взамен даёт кислород, скорость и защиту. Оружие симбионта раскрывается только в руках носителя сытого костюма.</p>
+        <p>Для воскрешения врагов <a href="#thalamus-gene">геном Таламуса</a> и значка охотника в списке найма нужен LuaCs. Всё остальное работает без него.</p>
         <p class="ver">Текущая версия мода: <b>0.0.9 alpha</b> · игра <b>1.15.41.0</b></p>
+        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Подписаться в Steam Workshop</a>
+        <a class="more" href="#grow">Как начать</a>
       </section>
 
-      <section class="panel" id="suit" data-view="home">
+      <section class="panel" id="latest" data-view="home">
+        <div class="bar-title"><h2>Последнее обновление</h2></div>
+        <div class="upd-head"><b>0.0.9 alpha</b><h3>Праведники, охотники за головами и новые чудовища</h3><time datetime="2026-12-30">30.12.2026</time></div>
+            <ul class="tl-list">
+              <li><span class="k add">Добавлено</span><span>Фракция «Праведники»: адепты и торговец на аванпостах, поручения и семь контрактов.</span></li>
+              <li><span class="k add">Добавлено</span><span>Охотник за головами: новая роль с двумя наборами снаряжения и тремя ветками талантов. Охотников можно нанять у Праведников.</span></li>
+              <li><span class="k add">Добавлено</span><span>Пять чудовищ: Скрытень, Матёрый скрытень, Хаск-скрытень, Удильщик и Носитель таламуса с отдельным заданием на охоту.</span></li>
+              <li><span class="k add">Добавлено</span><span>Биопротезы: инопланетные и выращенные человеческие руки и ноги.</span></li>
+              <li><span class="k add">Добавлено</span><span>Жаберная маска, Питательная смесь и Костяной клинок.</span></li>
+              <li><span class="k chg">Изменено</span><span>Жало симбионта, Костошип и Ген блокиратора снова в игре.</span></li>
+              <li><span class="k chg">Изменено</span><span>Новый облик Левиафана, его оружия, Сердца бездны и Прототипа Крамера.</span></li>
+              <li><span class="k chg">Изменено</span><span>Рецепты Левиафана, его оружия и Иглострела теперь открывают таланты охотника.</span></li>
+            </ul>
+        <a class="more" href="#changelog">Вся хронология</a>
+      </section>
+
+      <section class="panel" id="sections" data-view="home">
+        <div class="bar-title"><h2>Разделы</h2></div>
+        <div class="icons list sect">
+          <a class="ico" href="#gear"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Снаряжение</b></a>
+          <a class="ico" href="#weapons"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Оружие</b></a>
+          <a class="ico" href="#world"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>Мир</b></a>
+          <a class="ico" href="#beasts"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Существа</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="gear" data-view="gear">
         <div class="bar-title"><h2>Снаряжение</h2></div>
-        <div class="icons">
-          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>Биокостюм</b></a>
-          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>Биогидрокостюм</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>Левиафан</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>Зародыш</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>Основа костюма</b></a>
-          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>Ген Таламуса</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Жаберная маска</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Биопротезы</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Питательная смесь</b></a>
-        </div>
-        <div class="strip">
-          <a href="#suit-stats">Характеристики</a>
-          <a href="#breath">Дыхание</a>
-          <a href="#breath">Питание кровью</a>
-          <a href="#grow">Выращивание</a>
-        </div>
-      </section>
-
-      <section class="panel" id="weapons" data-view="home">
-        <div class="bar-title"><h2>Оружие симбионта</h2></div>
-        <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>Жало симбионта</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>Иглострел</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>Игольная железа</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>Костошип</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Костяной клинок</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Игольный залп</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Кислотный плевок</b></a>
-        </div>
-        <div class="strip">
-          <a href="#weapons-table">Урон</a>
-          <a href="#weapons-table">Симбиоз</a>
-          <a href="#materials">Добыча железы</a>
+        <div class="icons list">
+          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>Биокостюм</b></a>
+          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118" loading="lazy"></span><b>Биогидрокостюм</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123" loading="lazy"></span><b>Левиафан</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_heart.png" alt="" width="74" height="105" loading="lazy"></span><b>Сердце бездны</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46" loading="lazy"></span><b>Зародыш</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50" loading="lazy"></span><b>Основа костюма</b></a>
+          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64" loading="lazy"></span><b>Ген Таламуса</b></a>
+          <a class="ico" href="#latcher-gene"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56" loading="lazy"></span><b>Ген блокиратора</b></a>
+          <a class="ico" href="#gillmask"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>Жаберная маска</b></a>
+          <a class="ico" href="#nutrientmix"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>Питательная смесь</b></a>
+          <a class="ico" href="#alienarm"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Инопланетная биорука</b></a>
+          <a class="ico" href="#alienleg"><span class="pic"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"></span><b>Инопланетная бионога</b></a>
+          <a class="ico" href="#humanarm"><span class="pic"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"></span><b>Выращенная рука</b></a>
+          <a class="ico" href="#humanleg"><span class="pic"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"></span><b>Выращенная нога</b></a>
         </div>
       </section>
 
-      <section class="panel" id="grow" data-view="home">
+      <section class="panel" id="grow" data-view="gear">
         <div class="bar-title"><h2>Выращивание</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>Мозг таламуса</b><small>выпадает генматериал</small></a>
@@ -576,6 +611,9 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <a href="#commands">Тест через консоль</a>
         </div>
       </section>
+
+      <a class="back" href="#gear" data-view="suits">← Всё снаряжение</a>
+      <a class="back" href="#gear" data-view="organs">← Всё снаряжение</a>
 
       <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
@@ -622,6 +660,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </section>
       </div>
 
+      <section class="panel" id="weapons" data-view="arms">
+        <div class="bar-title"><h2>Оружие</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#stinger"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27" loading="lazy"></span><b>Жало симбионта</b></a>
+          <a class="ico" href="#needler"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>Иглострел</b></a>
+          <a class="ico" href="#gland"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59" loading="lazy"></span><b>Игольная железа</b></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72" loading="lazy"></span><b>Костошип</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>Костяной клинок</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>Игольный залп</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>Кислотный плевок</b></a>
+        </div>
+      </section>
+
       <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>Урон и свойства</h2></div>
         <div class="wtab">
@@ -633,17 +684,17 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
                 <td><div class="tags"><span>рваные раны 16</span><span>кровотечение 10</span><span>пробивание брони 22%</span><span>замедление 10</span></div></td>
                 <td>Пробивает часть брони и ненадолго замедляет цель. Биокостюм ему не нужен.</td>
               </tr>
-              <tr>
+              <tr id="stinger">
                 <td><b>Жало симбионта</b><br>ближний бой</td>
                 <td><div class="tags"><span>рваные раны 10</span><span>кровотечение 6</span><span>оглушение 0.2</span></div></td>
                 <td>В руках носителя сытого биокостюма бьёт в <b>2,5 раза</b> сильнее (25 / 15) и с каждым ударом перекачивает кровь жертвы во флакон костюма.</td>
               </tr>
-              <tr>
+              <tr id="needler">
                 <td><b>Иглострел</b><br>дальний бой</td>
                 <td><div class="tags"><span>рваные раны 7</span><span>кровотечение 7</span><span>кислотный ожог 3</span></div></td>
                 <td>Стреляет костяными иглами из игольной железы. С пустой железой молчит.</td>
               </tr>
-              <tr>
+              <tr id="gland">
                 <td><b>Игольная железа</b><br>магазин</td>
                 <td><div class="tags"><span>20 игл</span></div></td>
                 <td>В иглостреле у носителя сытого костюма отращивает по игле каждые 6 с, каждая игла стоит <b>2 ед. крови</b> из флакона. Пустую можно перерастить в фабрикаторе с инопланетной кровью.</td>
@@ -726,12 +777,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <p class="txt">Биопротезы приживаются вместо ампутированной руки или ноги.</p>
         <div class="bar-sub"><h3>Медицинский фабрикатор</h3></div>
         <div class="organs-grid">
-        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Жаберная маска</b> — Живая маска с жабрами. Позволяет дышать под водой без баллона. От давления не защищает.</p><p class="txt">Плавательный пузырь + 2 органических волокна + инопланетная кровь → <em>Жаберная маска</em><br><small>30 с · Медицина 30</small></p></div></div>
-        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Питательная смесь</b> — 5 минут медленно заживляет раны и ожоги и снижает получаемый от них урон на 15%.</p><p class="txt">Молоко молоха + инопланетная кровь + 2 инопланетного мяса → <em>Питательная смесь</em><br><small>20 с · Медицина 25</small></p></div></div>
-        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Инопланетная биорука</b> — Бьёт в ближнем бою на 25% сильнее, но плохо держит оружие: прицел дрожит.</p><p class="txt">2 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная биорука</em><br><small>45 с · Медицина 40</small></p></div></div>
-        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Инопланетная бионога</b> — Плавание на 20% быстрее, на суше чуть медленнее обычной ноги.</p><p class="txt">3 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная бионога</em><br><small>45 с · Медицина 40</small></p></div></div>
-        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Выращенная рука</b> — Работает как родная, без штрафов.</p><p class="txt">2 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная рука</em><br><small>45 с · Медицина 50</small></p></div></div>
-        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Выращенная нога</b> — Работает как родная, без штрафов.</p><p class="txt">3 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная нога</em><br><small>45 с · Медицина 50</small></p></div></div>
+        <div class="organ" id="gillmask"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>Жаберная маска</b> — Живая маска с жабрами. Позволяет дышать под водой без баллона. От давления не защищает.</p><p class="txt">Плавательный пузырь + 2 органических волокна + инопланетная кровь → <em>Жаберная маска</em><br><small>30 с · Медицина 30</small></p></div></div>
+        <div class="organ" id="nutrientmix"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>Питательная смесь</b> — 5 минут медленно заживляет раны и ожоги и снижает получаемый от них урон на 15%.</p><p class="txt">Молоко молоха + инопланетная кровь + 2 инопланетного мяса → <em>Питательная смесь</em><br><small>20 с · Медицина 25</small></p></div></div>
+        <div class="organ" id="alienarm"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Инопланетная биорука</b> — Бьёт в ближнем бою на 25% сильнее, но плохо держит оружие: прицел дрожит.</p><p class="txt">2 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная биорука</em><br><small>45 с · Медицина 40</small></p></div></div>
+        <div class="organ" id="alienleg"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>Инопланетная бионога</b> — Плавание на 20% быстрее, на суше чуть медленнее обычной ноги.</p><p class="txt">3 инопланетного мяса + 2 кальция + инопланетная кровь → <em>Инопланетная бионога</em><br><small>45 с · Медицина 40</small></p></div></div>
+        <div class="organ" id="humanarm"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>Выращенная рука</b> — Работает как родная, без штрафов.</p><p class="txt">2 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная рука</em><br><small>45 с · Медицина 50</small></p></div></div>
+        <div class="organ" id="humanleg"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>Выращенная нога</b> — Работает как родная, без штрафов.</p><p class="txt">3 человеческого мяса + 2 кальция + пакет крови → <em>Выращенная нога</em><br><small>45 с · Медицина 50</small></p></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="world" data-view="world">
+        <div class="bar-title"><h2>Мир</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#righteous"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>Праведники</b></a>
+          <a class="ico" href="#hunter"><span class="pic"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"></span><b>Охотник за головами</b></a>
         </div>
       </section>
 
@@ -774,8 +833,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </div>
       </section>
 
-      <section class="panel" id="monsters" data-view="beasts">
+      <section class="panel" id="beasts" data-view="beasts">
         <div class="bar-title"><h2>Существа</h2></div>
+        <div class="icons list wide">
+          <a class="ico" href="#lurker"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>Скрытень</b></a>
+          <a class="ico" href="#lurker-elder"><span class="pic"><img src="img/lurker_elder.webp" alt="" width="760" height="460" loading="lazy"></span><b>Матёрый скрытень</b></a>
+          <a class="ico" href="#lurker-husk"><span class="pic"><img src="img/lurker_husk.webp" alt="" width="760" height="436" loading="lazy"></span><b>Хаск-скрытень</b></a>
+          <a class="ico" href="#angler"><span class="pic"><img src="img/angler.webp" alt="" width="1100" height="232" loading="lazy"></span><b>Удильщик</b></a>
+          <a class="ico" href="#carrier"><span class="pic"><img src="img/carrier.webp" alt="" width="1200" height="375" loading="lazy"></span><b>Носитель таламуса</b></a>
+          <a class="ico" href="#gebira"><span class="pic"><img src="img/gebira.webp" alt="" width="1200" height="351" loading="lazy"></span><b>Гебира</b></a>
+          <a class="ico" href="#kramer"><span class="pic"><img src="img/kramer.webp" alt="" width="760" height="470" loading="lazy"></span><b>Прототип Крамера</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="Скрытень" width="760" height="435" loading="lazy"><h3>Скрытень</h3><div class="tags"><span>130 здоровья</span><span>Сложность от 15</span></div><p class="txt">Чёрный ребристый охотник с руками-серпами. Сонар его не видит. Если ранить, уйдёт в темноту, залечит раны и вернётся.</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="Матёрый скрытень" width="760" height="460" loading="lazy"><h3>Матёрый скрытень</h3><div class="tags"><span>320 здоровья</span><span>Сложность от 35</span></div><p class="txt">Старая особь, багровая от возраста: четыре серпа и толстый панцирь. Уже не прячется.</p></div>
@@ -788,7 +859,7 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <div class="duo" data-view="beasts">
       <section class="panel" id="gebira">
         <div class="bar-title"><h2>Гебира</h2></div>
-        <div class="gebira-art"><img src="img/gebira.webp" alt="Гебира" width="1200" height="359" loading="lazy"></div>
+        <div class="gebira-art"><img src="img/gebira.webp" alt="Гебира" width="1200" height="351" loading="lazy"></div>
         <p class="txt">Длинный змей бездны с плавниками-лентами. Кружит вокруг подлодки, раз за разом бьёт в корпус и утаскивает водолазов, оказавшихся за бортом. Встречается только в бездне, на маршрутах со сложностью от 20.</p>
         <p class="txt">С туши можно забрать инопланетную кровь, плавательный пузырь и неизвестный генматериал.</p>
       </section>
@@ -928,14 +999,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     </div>
 
     <aside class="col right" data-view="home">
-      <section class="panel about" id="about">
-        <h3 class="panel-title">О моде</h3>
-        <div class="lead-pic"><img src="img/suit.png" alt="Шлем и торс Биокостюма: багровая органическая броня" width="128" height="128"></div>
-        <p class="txt">Мод добавляет в Barotrauma живое снаряжение. Биокостюм выращивают из генетического материала таламуса и кормят инопланетной кровью, а он взамен даёт кислород, скорость и защиту. Оружие симбионта раскрывается только в руках носителя сытого костюма.</p>
-        <p class="txt">Для воскрешения врагов <a href="#thalamus-gene">геном Таламуса</a> и значка охотника в списке найма нужен LuaCs. Всё остальное работает без него.</p>
-        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Подписаться в Steam Workshop</a>
-        <a class="more" href="#grow">Как начать</a>
-      </section>
 
       <section class="panel" id="author">
         <h3 class="panel-title">Автор</h3>
@@ -954,17 +1017,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </ul>
       </section>
 
-      <section class="panel" id="latest">
-        <h3 class="panel-title">Последняя версия</h3>
-        <div class="log">
-          <div class="entry">
-            <b>0.0.9 alpha</b>
-            <time datetime="2026-12-30">30.12.2026</time>
-            <p>Праведники, охотники за головами, пять чудовищ и биопротезы.</p>
-          </div>
-        </div>
-        <a class="more" href="#changelog">Вся хронология</a>
-      </section>
     </aside>
   </main>
 </div>
@@ -1002,13 +1054,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 <script>
 (function () {
-  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  var root = document.documentElement, tabs = document.querySelectorAll('a[data-tab]');
   function show(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var id = decodeURIComponent(location.hash.slice(1)); id = { suit: 'gear', monsters: 'beasts' }[id] || id;
+    var el = id && id !== 'top' && document.getElementById(id);
     var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
     root.dataset.v = v;
     tabs.forEach(function (a) {
-      var on = a.dataset.tab === v;
+      var on = a.dataset.tab === ({ suits: 'gear', organs: 'gear' }[v] || v);
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });

@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--line); background: #060304; }
 .organ .txt { margin: 0; }
 @media (max-width: 560px) { .contracts table { min-width: 0; width: 100%; } .contracts th, .contracts td { padding: 8px 5px; font-size: 13px; letter-spacing: 0; overflow-wrap: anywhere; hyphens: auto; } .contracts th { font-size: 10px; text-transform: none; } .contracts td:nth-child(n+3) { white-space: nowrap; } .kits img { height: 220px; } .lead-row { grid-template-columns: 72px minmax(0, 1fr); } .lead-row img { width: 72px; height: auto; } }
 /* ---------- views: one tab is shown at a time (without JS everything stays visible) ---------- */
+html[data-v="gear"] [data-view]:not([data-view="gear"]),
 html[data-v="home"] [data-view]:not([data-view="home"]),
 html[data-v="suits"] [data-view]:not([data-view="suits"]),
 html[data-v="arms"] [data-view]:not([data-view="arms"]),
@@ -419,8 +420,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .beasts-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .beasts-grid .beast { grid-column: span 2; }
 .beasts-grid .beast:nth-child(n+4) { grid-column: span 3; }
-#suit .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#weapons .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ico img { max-width: 100%; }
 .social-band { padding-block: 22px 18px; gap: 12px; }
 @media (max-width: 900px) {
@@ -428,12 +427,33 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .beasts-grid .beast:nth-child(n) { grid-column: auto; }
 }
 @media (max-width: 560px) {
-  #suit .icons, #weapons .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .icons .ico b { font-size: 12px; hyphens: auto; }
   #weapons-table table, #weapons-table tbody, #weapons-table tr, #weapons-table td { display: block; }
   #weapons-table thead { display: none; }
   #weapons-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   #weapons-table td { padding: 3px 0; border: 0; }
+}
+/* ---------- category lists ---------- */
+.side h4 a { display: block; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; }
+.side h4 a::after { content: "›"; float: right; margin-right: 10px; opacity: .75; }
+.side h4 a:hover, .side h4 a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.icons.list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.icons.list .ico { border: 1px solid var(--line); border-radius: 4px; padding: 14px 8px 12px; align-content: start; }
+.icons.list .ico:hover { border-color: var(--amber); }
+.icons.list.wide { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.icons.list.wide .pic { height: 96px; }
+.icons.list.wide img { max-height: 96px; max-width: 100%; }
+.icons.list.sect { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.back { justify-self: start; font-size: 14px; }
+.welcome .btn { justify-self: center; }
+.welcome .more { margin: 0; }
+.upd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.upd-head b { font-family: var(--mono); font-size: 14px; color: var(--flesh-soft); }
+.upd-head h3 { font-size: 17px; font-weight: 700; color: var(--bone); }
+.upd-head time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.organ:target, .beast:target, tr:target > td { background: rgba(217, 160, 91, .08); }
+@media (max-width: 560px) {
+  .icons.list, .icons.list.wide, .icons.list.sect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -457,11 +477,10 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   <div class="gutter tabbar">
     <div class="tabs">
       <a class="on" href="#top" data-tab="home">首页</a>
-      <a href="#suit-stats" data-tab="suits">套装</a>
-      <a href="#weapons-table" data-tab="arms">武器</a>
-      <a href="#organs" data-tab="organs">基因与器官</a>
-      <a href="#righteous" data-tab="world">世界</a>
-      <a href="#monsters" data-tab="beasts">生物</a>
+      <a href="#gear" data-tab="gear">装备</a>
+      <a href="#weapons" data-tab="arms">武器</a>
+      <a href="#world" data-tab="world">世界</a>
+      <a href="#beasts" data-tab="beasts">生物</a>
       <a href="#changelog" data-tab="log">版本</a>
       <a href="#commands" data-tab="cmd">指令</a>
       <a class="ext" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam</a>
@@ -478,15 +497,16 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 <div class="shell">
   <aside class="side">
     <nav aria-label="模组">
-      <h4>模组</h4>
+      <h4><a href="#top" data-tab="home">模组</a></h4>
       <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">Steam Workshop</a>
       <a href="#about">关于模组</a>
+      <a href="#latest">最新更新</a>
       <a href="#alpha">Alpha 状态</a>
       <a href="#author">作者</a>
     </nav>
     <nav aria-label="装备">
-      <h4>装备</h4>
-      <a href="#suit">生物服</a>
+      <h4><a href="#gear" data-tab="gear">装备</a></h4>
+      <a href="#suit-stats">生物服</a>
       <a href="#breath">呼吸与血液</a>
       <a href="#slipsuit">生物潜水服</a>
       <a href="#leviathan">利维坦</a>
@@ -496,19 +516,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <a href="#latcher-gene">Latcher 基因</a>
     </nav>
     <nav aria-label="武器">
-      <h4>武器</h4>
-      <a href="#weapons">共生毒刺</a>
-      <a href="#weapons">针刺枪</a>
-      <a href="#weapons">针腺</a>
+      <h4><a href="#weapons" data-tab="arms">武器</a></h4>
+      <a href="#stinger">共生毒刺</a>
+      <a href="#needler">针刺枪</a>
+      <a href="#gland">针腺</a>
       <a href="#bonespike">骨棘刃</a>
     </nav>
     <nav aria-label="世界">
-      <h4>世界</h4>
+      <h4><a href="#world" data-tab="world">世界</a></h4>
       <a href="#righteous">正义者</a>
       <a href="#hunter">赏金猎人</a>
     </nav>
     <nav aria-label="生物">
-      <h4>生物</h4>
+      <h4><a href="#beasts" data-tab="beasts">生物</a></h4>
       <a href="#lurker">潜伏者</a>
       <a href="#angler">诱光鱼</a>
       <a href="#carrier">丘脑载体</a>
@@ -519,52 +539,67 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
   <main class="content">
     <div class="col">
-      <section class="panel welcome" data-view="home">
+
+
+
+
+      <section class="panel welcome" id="about" data-view="home">
         <h1>欢迎来到 <span>Biopunk for Barotrauma</span></h1>
         <p>木卫二深海的生物朋克：以异星血浆为食的活体服装与武器、培育的肢体、正义者派系、赏金猎人，以及声呐看不见的怪物。</p>
+        <p>本模组为 Barotrauma 加入活体装备。生物服由丘脑的遗传物质培育而成，以外星血液喂养，并回馈氧气、速度与防护。共生武器只有在穿着饱食生物服的人手中才能发挥全部威力。</p>
+        <p>用<a href="#thalamus-gene">丘脑基因</a>复活敌人，以及雇佣列表中的猎人图标需要 LuaCs。其余内容无需它即可运行。</p>
         <p class="ver">当前模组版本： <b>0.0.9 alpha</b> · 游戏 <b>1.15.41.0</b></p>
+        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">在 Steam 创意工坊订阅</a>
+        <a class="more" href="#grow">如何开始</a>
       </section>
 
-      <section class="panel" id="suit" data-view="home">
+      <section class="panel" id="latest" data-view="home">
+        <div class="bar-title"><h2>最新更新</h2></div>
+        <div class="upd-head"><b>0.0.9 alpha</b><h3>正义者、赏金猎人与新怪物</h3><time datetime="2026-12-30">2026-12-30</time></div>
+            <ul class="tl-list">
+              <li><span class="k add">新增</span><span>正义者派系：前哨站中的信徒与商人、小委托和七份合约。</span></li>
+              <li><span class="k add">新增</span><span>赏金猎人：拥有两套装备和三条天赋分支的新职业。可从正义者处雇佣。</span></li>
+              <li><span class="k add">新增</span><span>五种怪物：潜伏者、年长潜伏者、画皮潜伏者、诱光鱼，以及带有专属猎杀任务的丘脑载体。</span></li>
+              <li><span class="k add">新增</span><span>生物义肢：异星的和培育的人类手臂与腿。</span></li>
+              <li><span class="k add">新增</span><span>鳃面罩、营养混合物和骨刃。</span></li>
+              <li><span class="k chg">调整</span><span>共生毒刺、骨棘刃和 Latcher 基因重新回到游戏中。</span></li>
+              <li><span class="k chg">调整</span><span>利维坦及其武器、深渊之心和克雷默原型换上新外观。</span></li>
+              <li><span class="k chg">调整</span><span>利维坦、其武器和针刺枪的配方现在由猎人天赋解锁。</span></li>
+            </ul>
+        <a class="more" href="#changelog">完整更新记录</a>
+      </section>
+
+      <section class="panel" id="sections" data-view="home">
+        <div class="bar-title"><h2>分类</h2></div>
+        <div class="icons list sect">
+          <a class="ico" href="#gear"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>装备</b></a>
+          <a class="ico" href="#weapons"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>武器</b></a>
+          <a class="ico" href="#world"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>世界</b></a>
+          <a class="ico" href="#beasts"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>生物</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="gear" data-view="gear">
         <div class="bar-title"><h2>装备</h2></div>
-        <div class="icons">
-          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128"></span><b>生物服</b></a>
-          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118"></span><b>生物潜水服</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123"></span><b>利维坦</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46"></span><b>胚胎</b></a>
-          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50"></span><b>生物服基底</b></a>
-          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64"></span><b>丘脑基因</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>鳃面罩</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>生物义肢</b></a>
-          <a class="ico" href="#organs"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>营养混合物</b></a>
-        </div>
-        <div class="strip">
-          <a href="#suit-stats">属性</a>
-          <a href="#breath">呼吸</a>
-          <a href="#breath">血液供给</a>
-          <a href="#grow">培育</a>
-        </div>
-      </section>
-
-      <section class="panel" id="weapons" data-view="home">
-        <div class="bar-title"><h2>共生武器</h2></div>
-        <div class="icons">
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27"></span><b>共生毒刺</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64"></span><b>针刺枪</b></a>
-          <a class="ico" href="#weapons-table"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59"></span><b>针腺</b></a>
-          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72"></span><b>骨棘刃</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>骨刃</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>针雨</b></a>
-          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>酸液喷吐</b></a>
-        </div>
-        <div class="strip">
-          <a href="#weapons-table">伤害</a>
-          <a href="#weapons-table">共生</a>
-          <a href="#materials">获取针腺</a>
+        <div class="icons list">
+          <a class="ico" href="#suit-stats"><span class="pic"><img src="img/suit.png" alt="" width="128" height="128" loading="lazy"></span><b>生物服</b></a>
+          <a class="ico" href="#slipsuit"><span class="pic"><img src="img/slipsuit.png" alt="" width="120" height="118" loading="lazy"></span><b>生物潜水服</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/leviathan.png" alt="" width="90" height="123" loading="lazy"></span><b>利维坦</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_heart.png" alt="" width="74" height="105" loading="lazy"></span><b>深渊之心</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/embryo.png" alt="" width="50" height="46" loading="lazy"></span><b>胚胎</b></a>
+          <a class="ico" href="#grow"><span class="pic"><img src="img/base.png" alt="" width="166" height="50" loading="lazy"></span><b>生物服基底</b></a>
+          <a class="ico" href="#thalamus-gene"><span class="pic"><img src="img/gene.png" alt="" width="64" height="64" loading="lazy"></span><b>丘脑基因</b></a>
+          <a class="ico" href="#latcher-gene"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56" loading="lazy"></span><b>Latcher 基因</b></a>
+          <a class="ico" href="#gillmask"><span class="pic"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"></span><b>鳃面罩</b></a>
+          <a class="ico" href="#nutrientmix"><span class="pic"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"></span><b>营养混合物</b></a>
+          <a class="ico" href="#alienarm"><span class="pic"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"></span><b>异星生物手臂</b></a>
+          <a class="ico" href="#alienleg"><span class="pic"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"></span><b>异星生物腿</b></a>
+          <a class="ico" href="#humanarm"><span class="pic"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"></span><b>培育手臂</b></a>
+          <a class="ico" href="#humanleg"><span class="pic"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"></span><b>培育腿</b></a>
         </div>
       </section>
 
-      <section class="panel" id="grow" data-view="home">
+      <section class="panel" id="grow" data-view="gear">
         <div class="bar-title"><h2>培育</h2></div>
         <div class="icons chain">
           <a class="ico" href="#recipes"><span class="pic"><img src="img/gene_raw.png" alt="" width="55" height="56"></span><b>丘脑核心</b><small>掉落遗传物质</small></a>
@@ -579,6 +614,9 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
           <a href="#commands">用控制台测试</a>
         </div>
       </section>
+
+      <a class="back" href="#gear" data-view="suits">← 全部装备</a>
+      <a class="back" href="#gear" data-view="organs">← 全部装备</a>
 
       <div class="trio" data-view="suits">
         <section class="panel" id="suit-stats">
@@ -625,6 +663,19 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </section>
       </div>
 
+      <section class="panel" id="weapons" data-view="arms">
+        <div class="bar-title"><h2>武器</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#stinger"><span class="pic"><img src="img/stinger.png" alt="" width="194" height="27" loading="lazy"></span><b>共生毒刺</b></a>
+          <a class="ico" href="#needler"><span class="pic"><img src="img/needler.png" alt="" width="164" height="64" loading="lazy"></span><b>针刺枪</b></a>
+          <a class="ico" href="#gland"><span class="pic"><img src="img/gland.png" alt="" width="50" height="59" loading="lazy"></span><b>针腺</b></a>
+          <a class="ico" href="#bonespike"><span class="pic"><img src="img/bonespike.png" alt="" width="239" height="72" loading="lazy"></span><b>骨棘刃</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_blade.png" alt="" width="258" height="55" loading="lazy"></span><b>骨刃</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_volley.png" alt="" width="278" height="101" loading="lazy"></span><b>针雨</b></a>
+          <a class="ico" href="#leviathan"><span class="pic"><img src="img/levi_acid.png" alt="" width="257" height="97" loading="lazy"></span><b>酸液喷吐</b></a>
+        </div>
+      </section>
+
       <section class="panel" id="weapons-table" data-view="arms">
         <div class="bar-title"><h2>伤害与特性</h2></div>
         <div class="wtab">
@@ -636,17 +687,17 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
                 <td><div class="tags"><span>撕裂伤 16</span><span>流血 10</span><span>护甲穿透 22%</span></div></td>
                 <td>活体近战刀刃，可部分穿透护甲并短暂减缓目标。不需要装备生物服。</td>
               </tr>
-              <tr>
+              <tr id="stinger">
                 <td><b>共生毒刺</b><br>近战</td>
                 <td><div class="tags"><span>撕裂伤 10</span><span>出血 6</span><span>眩晕 0.2</span></div></td>
                 <td>在穿着已喂饱生物服的人手中，伤害提高到 <b>2.5 倍</b>（25 / 15），每次命中都会把受害者的血液抽入生物服的血瓶。</td>
               </tr>
-              <tr>
+              <tr id="needler">
                 <td><b>针刺枪</b><br>远程</td>
                 <td><div class="tags"><span>撕裂伤 7</span><span>出血 7</span><span>酸性烧伤 3</span></div></td>
                 <td>从针腺发射。针腺为空时无法射击</td>
               </tr>
-              <tr>
+              <tr id="gland">
                 <td><b>针腺</b><br>弹匣</td>
                 <td><div class="tags"><span>20 根针</span></div></td>
                 <td>装在已喂饱潜水服的穿戴者手中的针刺枪里时，每 6 秒长出 1 根针，每根针消耗血瓶中的 <b>2 点血液</b>。空的针腺可在加工台用异星血浆重新培育。</td>
@@ -729,12 +780,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         <p class="txt">生物义肢可移植到截肢的手臂或腿上。</p>
         <div class="bar-sub"><h3>医疗加工台</h3></div>
         <div class="organs-grid">
-        <div class="organ"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>鳃面罩</b>：带鳃的活体面罩。无需氧气瓶即可在水下呼吸，不能抵御水压。</p><p class="txt">鱼鳔 + 2 有机纤维 + 异星血浆 → <em>鳃面罩</em><br><small>30 秒 · 医疗 30</small></p></div></div>
-        <div class="organ"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>营养混合物</b>：5 分钟内缓慢治愈创伤和烧伤，并使其伤害降低 15%。</p><p class="txt">莫洛克奶 + 异星血浆 + 2 异星肉 → <em>营养混合物</em><br><small>20 秒 · 医疗 25</small></p></div></div>
-        <div class="organ"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>异星生物手臂</b>：近战伤害提高 25%，但持枪不稳：瞄准会晃动。</p><p class="txt">2 异星肉 + 2 钙 + 异星血浆 → <em>异星生物手臂</em><br><small>45 秒 · 医疗 40</small></p></div></div>
-        <div class="organ"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>异星生物腿</b>：游泳速度提高 20%，在陆地上比正常腿稍慢。</p><p class="txt">3 异星肉 + 2 钙 + 异星血浆 → <em>异星生物腿</em><br><small>45 秒 · 医疗 40</small></p></div></div>
-        <div class="organ"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>培育手臂</b>：与原来的手臂一样使用，没有惩罚。</p><p class="txt">2 人肉 + 2 钙 + 血袋 → <em>培育手臂</em><br><small>45 秒 · 医疗 50</small></p></div></div>
-        <div class="organ"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>培育腿</b>：与原来的腿一样使用，没有惩罚。</p><p class="txt">3 人肉 + 2 钙 + 血袋 → <em>培育腿</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+        <div class="organ" id="gillmask"><img src="img/gillmask.png" alt="" width="57" height="62" loading="lazy"><div><p class="txt"><b>鳃面罩</b>：带鳃的活体面罩。无需氧气瓶即可在水下呼吸，不能抵御水压。</p><p class="txt">鱼鳔 + 2 有机纤维 + 异星血浆 → <em>鳃面罩</em><br><small>30 秒 · 医疗 30</small></p></div></div>
+        <div class="organ" id="nutrientmix"><img src="img/nutrientmix.png" alt="" width="56" height="56" loading="lazy"><div><p class="txt"><b>营养混合物</b>：5 分钟内缓慢治愈创伤和烧伤，并使其伤害降低 15%。</p><p class="txt">莫洛克奶 + 异星血浆 + 2 异星肉 → <em>营养混合物</em><br><small>20 秒 · 医疗 25</small></p></div></div>
+        <div class="organ" id="alienarm"><img src="img/alienarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>异星生物手臂</b>：近战伤害提高 25%，但持枪不稳：瞄准会晃动。</p><p class="txt">2 异星肉 + 2 钙 + 异星血浆 → <em>异星生物手臂</em><br><small>45 秒 · 医疗 40</small></p></div></div>
+        <div class="organ" id="alienleg"><img src="img/alienleg.png" alt="" width="49" height="122" loading="lazy"><div><p class="txt"><b>异星生物腿</b>：游泳速度提高 20%，在陆地上比正常腿稍慢。</p><p class="txt">3 异星肉 + 2 钙 + 异星血浆 → <em>异星生物腿</em><br><small>45 秒 · 医疗 40</small></p></div></div>
+        <div class="organ" id="humanarm"><img src="img/humanarm.png" alt="" width="25" height="88" loading="lazy"><div><p class="txt"><b>培育手臂</b>：与原来的手臂一样使用，没有惩罚。</p><p class="txt">2 人肉 + 2 钙 + 血袋 → <em>培育手臂</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+        <div class="organ" id="humanleg"><img src="img/humanleg.png" alt="" width="50" height="122" loading="lazy"><div><p class="txt"><b>培育腿</b>：与原来的腿一样使用，没有惩罚。</p><p class="txt">3 人肉 + 2 钙 + 血袋 → <em>培育腿</em><br><small>45 秒 · 医疗 50</small></p></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="world" data-view="world">
+        <div class="bar-title"><h2>世界</h2></div>
+        <div class="icons list">
+          <a class="ico" href="#righteous"><span class="pic"><img src="img/righteous.png" alt="" width="104" height="113" loading="lazy"></span><b>正义者</b></a>
+          <a class="ico" href="#hunter"><span class="pic"><img src="img/hunter.png" alt="" width="119" height="122" loading="lazy"></span><b>赏金猎人</b></a>
         </div>
       </section>
 
@@ -777,8 +836,20 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </div>
       </section>
 
-      <section class="panel" id="monsters" data-view="beasts">
+      <section class="panel" id="beasts" data-view="beasts">
         <div class="bar-title"><h2>生物</h2></div>
+        <div class="icons list wide">
+          <a class="ico" href="#lurker"><span class="pic"><img src="img/lurker.webp" alt="" width="760" height="435" loading="lazy"></span><b>潜伏者</b></a>
+          <a class="ico" href="#lurker-elder"><span class="pic"><img src="img/lurker_elder.webp" alt="" width="760" height="460" loading="lazy"></span><b>年长潜伏者</b></a>
+          <a class="ico" href="#lurker-husk"><span class="pic"><img src="img/lurker_husk.webp" alt="" width="760" height="436" loading="lazy"></span><b>画皮潜伏者</b></a>
+          <a class="ico" href="#angler"><span class="pic"><img src="img/angler.webp" alt="" width="1100" height="232" loading="lazy"></span><b>诱光鱼</b></a>
+          <a class="ico" href="#carrier"><span class="pic"><img src="img/carrier.webp" alt="" width="1200" height="375" loading="lazy"></span><b>丘脑载体</b></a>
+          <a class="ico" href="#gebira"><span class="pic"><img src="img/gebira.webp" alt="" width="1200" height="351" loading="lazy"></span><b>格比拉</b></a>
+          <a class="ico" href="#kramer"><span class="pic"><img src="img/kramer.webp" alt="" width="760" height="470" loading="lazy"></span><b>克雷默原型</b></a>
+        </div>
+      </section>
+
+      <section class="panel" id="monsters" data-view="beasts">
         <div class="beasts-grid">
         <div class="beast" id="lurker"><img src="img/lurker.webp" alt="潜伏者" width="760" height="435" loading="lazy"><h3>潜伏者</h3><div class="tags"><span>130 生命值</span><span>最低难度 15</span></div><p class="txt">长有镰刀状手臂的黑色棱纹猎手。声呐无法发现它。受伤后它会遁入黑暗，愈合后再度归来。</p></div>
         <div class="beast" id="lurker-elder"><img src="img/lurker_elder.webp" alt="年长潜伏者" width="760" height="460" loading="lazy"><h3>年长潜伏者</h3><div class="tags"><span>320 生命值</span><span>最低难度 35</span></div><p class="txt">因年老而变得深红的个体：四把镰刀，厚重的外壳。它已不再躲藏。</p></div>
@@ -791,7 +862,7 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       <div class="duo" data-view="beasts">
       <section class="panel" id="gebira">
         <div class="bar-title"><h2>格比拉</h2></div>
-        <div class="gebira-art"><img src="img/gebira.webp" alt="格比拉" width="1200" height="359" loading="lazy"></div>
+        <div class="gebira-art"><img src="img/gebira.webp" alt="格比拉" width="1200" height="351" loading="lazy"></div>
         <p class="txt">栖息在深渊里的巨型海蛇，长着飘带状鳍。它在深处绕着潜艇游动，并叼走艇外的潜水员。</p>
         <p class="txt">它的尸体可以取得异星血浆、鱼鳔和未研究的遗传物质。</p>
       </section>
@@ -931,14 +1002,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
     </div>
 
     <aside class="col right" data-view="home">
-      <section class="panel about" id="about">
-        <h3 class="panel-title">关于模组</h3>
-        <div class="lead-pic"><img src="img/suit.png" alt="生物服头盔和躯干：深红色的有机装甲" width="128" height="128"></div>
-        <p class="txt">在木卫二，活体护甲由遗传物质培育，骨棘刃则由钙、有机纤维和异星血浆制成。</p>
-        <p class="txt">用<a href="#thalamus-gene">丘脑基因</a>复活敌人，以及雇佣列表中的猎人图标需要 LuaCs。其余内容无需它即可运行。</p>
-        <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3830730588" target="_blank" rel="noopener">在 Steam 创意工坊订阅</a>
-        <a class="more" href="#grow">如何开始</a>
-      </section>
 
       <section class="panel" id="author">
         <h3 class="panel-title">作者</h3>
@@ -957,17 +1020,6 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
         </ul>
       </section>
 
-      <section class="panel" id="latest">
-        <h3 class="panel-title">最新版本</h3>
-        <div class="log">
-          <div class="entry">
-            <b>0.0.9 alpha</b>
-            <time datetime="2026-12-30">2026-12-30</time>
-            <p>正义者、赏金猎人、五种怪物和生物义肢。</p>
-          </div>
-        </div>
-        <a class="more" href="#changelog">完整时间线</a>
-      </section>
     </aside>
   </main>
 </div>
@@ -1005,13 +1057,14 @@ summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 <script>
 (function () {
-  var root = document.documentElement, tabs = document.querySelectorAll('.tabs a[data-tab]');
+  var root = document.documentElement, tabs = document.querySelectorAll('a[data-tab]');
   function show(scroll) {
-    var id = decodeURIComponent(location.hash.slice(1)), el = id && id !== 'top' && document.getElementById(id);
+    var id = decodeURIComponent(location.hash.slice(1)); id = { suit: 'gear', monsters: 'beasts' }[id] || id;
+    var el = id && id !== 'top' && document.getElementById(id);
     var box = el && el.closest('[data-view]'), v = box ? box.dataset.view : (id === 'socials' ? root.dataset.v : 'home');
     root.dataset.v = v;
     tabs.forEach(function (a) {
-      var on = a.dataset.tab === v;
+      var on = a.dataset.tab === ({ suits: 'gear', organs: 'gear' }[v] || v);
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
